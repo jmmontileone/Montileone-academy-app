@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Montileone Academy Online Homeschool</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top brandbar">
+  <div class="brandbar-in">
+    <div>
+      <div class="brand-name">Montileone Academy <span class="brand-oh">Online Homeschool</span></div>
+      <div class="brand-sub">Grades 2&ndash;6 &middot; $14.99 per student / month &middot; 3-day free trial</div>
+    </div>
+    <div class="who"></div>
+  </div>
+  <nav class="mainnav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a href="/blog.html" class="active">Blog</a><a href="/signup.html">Sign Up</a></nav>
+</header>
+<main class="wrap">
+  <div class="card gingham"><div class="hero"><h1>Blog</h1>
+  <p class="lede">Updates from Joanie at Montileone Academy Online Homeschool — what's new, what's coming, and what's happening in the app.</p></div></div>
+  <div id="posts"><p>Loading…</p></div>
+</main>
+<footer class="foot"><p>Montileone Academy Online Homeschool &middot; Grades 2, 3, 4, 5, and 6 &middot; Real homeschool lessons for Grades 2, 3, 4, 5, and 6 — Math, Reading &amp; Writing, Science, and Social Studies, 180 days. Each student has their own login, and progress and grades are tracked separately per student.</p></footer>
+<script>
+'use strict';
+var esc = function (s) { return String(s ?? '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+fetch('/api/blog').then(function (r) { return r.json(); }).then(function (d) {
+  var box = document.getElementById('posts');
+  var posts = (d && d.posts) || [];
+  if (!posts.length) {
+    box.innerHTML = '<div class="card"><p>No posts yet — check back soon. Joanie posts updates here.</p></div>';
+    return;
+  }
+  box.innerHTML = posts.map(function (p) {
+    var when = new Date(p.created_at).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    return '<article class="card blog-post"><h2>' + esc(p.title) + '</h2><p class="tag">' + esc(when) + '</p><p>' + esc(p.body) + '</p></article>';
+  }).join('');
+}).catch(function () {
+  document.getElementById('posts').innerHTML = '<div class="card"><p>Could not load the blog right now. Please try again in a bit.</p></div>';
+});
+</script>
+</body>
+</html>

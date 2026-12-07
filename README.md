@@ -1,4 +1,4 @@
-# Montileone Academy — real app (Grades 2–6)
+# Montileone Academy Online Homeschool — real app (Grades 2–6)
 
 A real, chargeable homeschool app for Grades 2, 3, 4, 5, and 6, rebuilt outside Muse
 from the per-grade content exports (`server/grade2-content.json`, `server/grade3-content.json`,
@@ -39,7 +39,26 @@ in this app.
   default password; login is refused until it is set). Read-only dashboard:
   all parents and students with grades, trial/subscription status, days and
   units done, and latest test results, plus a content browser for every
-  grade/subject/unit with answers shown. See "Admin (owner only)" below.
+  grade/subject/unit with answers shown. The admin dashboard also has the
+  **blog** — Joanie writes posts there and they show up on the public Blog
+  page (`/blog.html`). See "Admin (owner only)" and "Blog" below.
+
+## Blog — updates for families
+
+The public Blog page is at **`/blog.html`** (linked in the nav on every
+page). Anyone can read it; nobody can comment or post except Joanie.
+
+- Posts live in the database (`blog_posts` table — created by `db.js` on
+  both Postgres and the local SQLite fallback), newest first, each with a
+  title, a date, and the post text. No comments, no reader accounts.
+- The blog starts empty — no posts are seeded. Until Joanie writes one,
+  the page says plainly that no posts are there yet.
+- **How Joanie posts:** sign in as admin at `/admin.html`, open the
+  **Blog** tab, write a title and the post, and click **Publish post**.
+  The same tab lists her posts with **Edit** and **Delete** buttons.
+  Public API: `GET /api/blog` (anyone). Admin-only:
+  `POST /api/admin/blog`, `PUT /api/admin/blog/:id`,
+  `DELETE /api/admin/blog/:id`.
 
 ## Admin (owner only) — members and content
 
@@ -66,7 +85,8 @@ parent/student sessions cannot open any `/api/admin/*` endpoint (401).
 - **Read-only** — the admin dashboard has no way to edit or delete members
   or content. It never shows any password, password hash, or salt, and
   never returns PayPal secrets (only the PayPal mode, whether a plan is
-  set, and the plan ID).
+  set, and the plan ID). The one exception is the **Blog** tab, where
+  Joanie can create, edit, and delete her own blog posts (see "Blog").
 
 ### Setting the admin password (Joanie does this herself, in Render)
 

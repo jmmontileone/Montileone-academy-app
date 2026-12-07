@@ -54,7 +54,7 @@ async function showMembers() {
   <div class="card"><h2>At a glance</h2>
   <p><span class="pill">${sum.totalParents} parents</span><span class="pill">${sum.totalStudents} students</span><span class="pill">${sum.activeSubscriptions} subscribed</span><span class="pill">${sum.approvedPendingFirstCharge} subscribed — first charge coming</span><span class="pill">${sum.trialsInProgress} on free trial</span><span class="pill">${sum.trialsEndedLocked} trial ended / locked</span></p>
   <p>Students per grade: ${perGrade}</p>
-  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button></p></div>
+  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button> <button class="ghost" onclick="showBlog()">Blog</button></p></div>
   ${members.parents.map(parentCard).join('') || '<div class="card">No parents have signed up yet.</div>'}`);
 }
 function parentCard(p) {
@@ -78,7 +78,7 @@ async function showContent() {
   const g0 = contentOverview.grades[0];
   show(`<div class="card"><h1>Content</h1>
   <p>Everything in the lessons, by grade, subject, and unit — teaching text, worked examples, questions, and tests, with the correct answers shown so you can check them. Read-only.</p>
-  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button></p></div>
+  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button> <button class="ghost" onclick="showBlog()">Blog</button></p></div>
   <div class="card"><h2>Pick a lesson</h2>
   <label>Grade</label><select id="cgrade" onchange="contentSubjects()">${contentOverview.grades.map(g => `<option value="${g.grade}">${esc(g.gradeLabel)}</option>`).join('')}</select>
   <label>Subject</label><select id="csubject" onchange="contentUnits()"></select>
@@ -140,6 +140,53 @@ function activityHtml(act, title) {
   if (act.writeChecklist) h += '<ul>' + act.writeChecklist.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>';
   return h;
 }
+// ---------- blog ----------
+// Only the admin can write. Posts show up on the public Blog page
+// (/blog.html) for families to read — no comments, no reader accounts.
+async function showBlog() {
+  let posts = [];
+  try { posts = (await api('/api/blog')).posts || []; } catch (e) { return show(msg(esc(e.message))); }
+  show(`<div class="card"><h1>Blog</h1>
+  <p>Write a post for families — it shows up on the public Blog page, newest first. Only you can post here.</p>
+  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button> <button class="ghost" onclick="showBlog()">Blog</button> <a href="/blog.html" target="_blank" rel="noopener"><button class="ghost">View the public blog</button></a></p></div>
+  <div class="card"><h2 id="blog-form-title">Write a new post</h2><div id="berr"></div>
+  <label>Title</label><input id="btitle" placeholder="e.g. What is new this week">
+  <label>Post</label><textarea id="bbody" rows="8" placeholder="Write your update for families here…"></textarea>
+  <input type="hidden" id="bid" value="">
+  <button onclick="saveBlogPost()">Publish post</button> <button class="ghost" onclick="showBlog()">Clear</button></div>
+  <div id="bloglist">${posts.map(blogRow).join('') || '<div class="card">No posts yet.</div>'}</div>`);
+}
+function blogRow(p) {
+  return `<div class="card blog-post"><h3>${esc(p.title)}</h3><p class="tag">${fmtDate(p.created_at)}</p><p>${esc(p.body)}</p><p><button class="ghost" onclick="editBlogPost(${p.id})">Edit</button> <button class="ghost" onclick="deleteBlogPost(${p.id})">Delete</button></p></div>`;
+}
+window.saveBlogPost = async () => {
+  const id = document.getElementById('bid').value;
+  const title = document.getElementById('btitle').value.trim();
+  const body = document.getElementById('bbody').value.trim();
+  try {
+    if (id) await api('/api/admin/blog/' + id, { method: 'PUT', body: JSON.stringify({ title, body }) });
+    else await api('/api/admin/blog', { method: 'POST', body: JSON.stringify({ title, body }) });
+    showBlog();
+  } catch (e) { document.getElementById('berr').innerHTML = msg(esc(e.message)); }
+};
+window.editBlogPost = async (id) => {
+  try {
+    const posts = (await api('/api/blog')).posts || [];
+    const p = posts.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('bid').value = p.id;
+    document.getElementById('btitle').value = p.title;
+    document.getElementById('bbody').value = p.body;
+    document.getElementById('blog-form-title').textContent = 'Edit post';
+    document.getElementById('btitle').scrollIntoView();
+  } catch (e) { show(msg(esc(e.message))); }
+};
+window.deleteBlogPost = async (id) => {
+  if (!window.confirm('Delete this post? It will disappear from the public blog.')) return;
+  try { await api('/api/admin/blog/' + id, { method: 'DELETE' }); showBlog(); }
+  catch (e) { show(msg(esc(e.message))); }
+};
+
 function unitHtml(u) {
   let h = `<div class="card"><h2>${esc(u.gradeLabel)} — ${esc(u.label)} Unit ${u.unit}: ${esc(u.title)}</h2>
   <p><span class="pill">${esc(u.strand || '')}</span><span class="pill">${esc(u.focus || '')}</span><span class="pill">Days ${esc(u.days || '')}</span></p>

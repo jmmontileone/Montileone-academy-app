@@ -79,6 +79,13 @@ const PG_DDL = [
     student_id INTEGER NOT NULL, item_key TEXT NOT NULL, title TEXT NOT NULL,
     logged_at TEXT NOT NULL, UNIQUE (student_id, item_key)
   )`,
+  // Owner blog: Joanie posts updates for families. Public can read;
+  // only the admin can write (see /api/admin/blog in server.js).
+  `CREATE TABLE IF NOT EXISTS blog_posts (
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL, body TEXT NOT NULL,
+    created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  )`,
 ];
 
 const SQLITE_DDL = PG_DDL.map(s => s.replace('SERIAL PRIMARY KEY', 'INTEGER PRIMARY KEY AUTOINCREMENT'));

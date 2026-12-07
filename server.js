@@ -1,4 +1,4 @@
-// Montileone Academy — Grades 2, 3, 4, 5, and 6
+// Montileone Academy Online Homeschool — Grades 2, 3, 4, 5, and 6
 // Real app: parent signup, per-student logins, per-student progress/grades,
 // lessons/quizzes/tests from the per-grade exported content, PayPal $14.99/student/month.
 // Stripe is NOT used (account locked out Dec 2026). Free tier: Render web service.
@@ -551,6 +551,41 @@ app.get('/api/admin/content/unit/:grade/:subject/:unit', requireAdmin, (req, res
   });
 });
 
+// ---- blog ----
+// Public blog: anyone can read. Only the admin (Joanie) can write —
+// posts are created/edited/deleted from the admin dashboard (/admin.html).
+// The blog starts empty; no posts are seeded or invented.
+app.get('/api/blog', asyncH(async (req, res) => {
+  const posts = await db.all('SELECT id, title, body, created_at, updated_at FROM blog_posts ORDER BY created_at DESC, id DESC');
+  res.json({ posts });
+}));
+app.post('/api/admin/blog', requireAdmin, asyncH(async (req, res) => {
+  const title = String((req.body || {}).title || '').trim();
+  const body = String((req.body || {}).body || '').trim();
+  if (!title || !body) return res.status(400).json({ error: 'A blog post needs a title and some text.' });
+  if (title.length > 200) return res.status(400).json({ error: 'Title is too long — keep it under 200 characters.' });
+  if (body.length > 20000) return res.status(400).json({ error: 'Post is too long — keep it under 20,000 characters.' });
+  const r = await db.run('INSERT INTO blog_posts (title, body, created_at, updated_at) VALUES ($1, $2, $3, $4) RETURNING id',
+    [title, body, nowIso(), nowIso()]);
+  res.json({ ok: true, id: Number(r.id) });
+}));
+app.put('/api/admin/blog/:id', requireAdmin, asyncH(async (req, res) => {
+  const title = String((req.body || {}).title || '').trim();
+  const body = String((req.body || {}).body || '').trim();
+  if (!title || !body) return res.status(400).json({ error: 'A blog post needs a title and some text.' });
+  if (title.length > 200) return res.status(400).json({ error: 'Title is too long — keep it under 200 characters.' });
+  if (body.length > 20000) return res.status(400).json({ error: 'Post is too long — keep it under 20,000 characters.' });
+  const existing = await db.get('SELECT id FROM blog_posts WHERE id = $1', [Number(req.params.id)]);
+  if (!existing) return res.status(404).json({ error: 'Post not found.' });
+  await db.run('UPDATE blog_posts SET title = $1, body = $2, updated_at = $3 WHERE id = $4',
+    [title, body, nowIso(), Number(req.params.id)]);
+  res.json({ ok: true, id: Number(req.params.id) });
+}));
+app.delete('/api/admin/blog/:id', requireAdmin, asyncH(async (req, res) => {
+  await db.run('DELETE FROM blog_posts WHERE id = $1', [Number(req.params.id)]);
+  res.json({ ok: true });
+}));
+
 // ---- PayPal ($14.99/student/month). No Stripe anywhere in this app. ----
 function paypalBase() {
   return (process.env.PAYPAL_MODE || 'sandbox').toLowerCase() === 'live'
@@ -662,5 +697,5 @@ app.use((err, req, res, next) => { console.error(err); res.status(500).json({ er
 // Start only after the database is ready (tables created, connection
 // checked) — otherwise the first request would hit a missing table.
 db.init().then(() => {
-  app.listen(PORT, () => console.log('Montileone Academy (Grades 2-6) listening on port ' + PORT + ' (' + (db.usePostgres ? 'Postgres' : 'SQLite fallback') + ')'));
+  app.listen(PORT, () => console.log('Montileone Academy Online Homeschool (Grades 2-6) listening on port ' + PORT + ' (' + (db.usePostgres ? 'Postgres' : 'SQLite fallback') + ')'));
 }).catch((err) => { console.error('Database failed to start:', err); process.exit(1); });
