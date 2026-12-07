@@ -64,3 +64,29 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 .tabs button.on{background:var(--rose-deep);color:#fff}
 a{color:var(--rose-deep)}
 @media(max-width:640px){.mascot-strip{flex-direction:column;text-align:center}.mascot-strip .mascot-img{width:96px;height:96px}h1{font-size:1.7rem}}
+/* Lesson video + picture panels */
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vis{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;background:var(--sage-soft);border:1.5px solid #d5e2c8;border-radius:14px;padding:14px;margin:10px 0}
+.vis-col{text-align:center;min-width:70px}
+.vis-big{font-size:20px;letter-spacing:2px;color:var(--rose-deep);word-break:break-all}
+.vis-row{font-size:20px;letter-spacing:2px}
+.vis-num{font-weight:800;color:var(--rose-deep)}
+.coin{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#f6d365;border:2px solid #c08a1e;font-size:11px;font-weight:800;margin:2px}
+.coin.d{background:#e8e8e8;border-color:#999}
+.coin.n{background:#f9c5d5;border-color:#e58aa5}
+.coin.p{background:#f0a35e;border-color:#b06a1e}
+.vis-clock{width:140px;height:140px}
+.vis-array{display:grid;gap:4px;max-width:320px}
+.vis-cell{font-size:22px;text-align:center}
+.vis-frac{display:flex;width:100%;max-width:320px;height:34px;border:2px solid var(--rose-deep);border-radius:8px;overflow:hidden}
+.vis-seg{flex:1;border-right:1px solid var(--rose-deep);background:#fff}
+.vis-seg.on{background:var(--rose)}
+.vis-bar-row{display:flex;align-items:center;gap:8px;width:100%}
+.vis-bar-label{min-width:110px;font-weight:700}
+.vis-bar{display:inline-block;height:18px;background:var(--sage);border-radius:6px}
+.vis-panel{flex:1;min-width:110px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.vis-icon{font-size:28px}
+.vis-venn{display:flex;justify-content:center;width:100%}
+.vis-circle{width:130px;height:130px;border-radius:50%;border:2.5px solid var(--rose);background:rgba(229,138,165,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.vis-circle.right{margin-left:-30px;background:rgba(127,160,122,.25);border-color:var(--sage)}

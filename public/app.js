@@ -237,7 +237,56 @@ window.readingView = async () => {
 window.logBook = async (key, title) => { await api('/api/me/reading', { method: 'POST', body: JSON.stringify({ itemKey: key, title }) }); readingView(); };
 window.handwritingView = () => {
   show(`<div class="card"><h1>Handwriting practice</h1><p>${esc(overview.handwriting.bandLabel)}</p><button onclick="studentDash()">Back to lessons</button>
-  ${overview.handwriting.sheets.map(s => `<div class="card"><h3>${esc(s.title)} (${esc(s.style)})</h3><p>${esc(s.intro)}</p>${(s.lines || []).map(l => `<p style="font-family:cursive;font-size:20px;border-bottom:1px solid #ccc;padding:6px 0">${esc(l.text || l.line || '')}</p>`).join('')}</div>`).join('')}</div>`);
+  ${overview.handwriting.sheets.map(s => { const f = s.style === 'cursive' ? 'cursive' : '"Comic Sans MS","Chalkboard SE","Segoe Print",sans-serif'; return `<div class="card"><h3>${esc(s.title)} (${esc(s.style)})</h3><p>${esc(s.intro)}</p>${(s.lines || []).map(l => `<p style="font-family:${f};font-size:20px;border-bottom:1px solid #ccc;padding:6px 0">${esc(l.text || l.line || '')}</p>`).join('')}</div>`; }).join('')}</div>`);
+};
+
+// Draw the picture panels stored in a worked example's visual block.
+// Kinds: placeValue, blocks, coins, clock, array, fraction, barGraph, diagram, venn.
+window.renderVisual = (v) => {
+  if (!v || !v.kind) return '';
+  const num = (n, ch) => ch.repeat(Math.max(0, Math.min(12, n || 0)));
+  switch (v.kind) {
+    case 'placeValue': {
+      const col = (label, count, ch) => `<div class="vis-col"><div class="vis-big">${num(count, ch)}</div><div>${esc(label)}: ${count}</div></div>`;
+      return `<div class="vis">${col('Hundreds', v.hundreds, '▮')}${col('Tens', v.tens, '▬')}${col('Ones', v.ones, '▪')}</div>`;
+    }
+    case 'blocks': {
+      const row = (n) => { const tens = Math.floor(n / 10), ones = n % 10; return `<span class="vis-num">${n}</span> ` + num(tens, '▬') + ' ' + num(ones, '▪'); };
+      return `<div class="vis"><div class="vis-row">${row(v.a)} <b>${esc(v.op || '+')}</b> ${row(v.b)}</div></div>`;
+    }
+    case 'coins': {
+      const coin = (count, label, cls) => num(count, `<span class="coin ${cls}">${label}</span>`);
+      return `<div class="vis">${coin(v.quarters, '25¢', 'q')}${coin(v.dimes, '10¢', 'd')}${coin(v.nickels, '5¢', 'n')}${coin(v.pennies, '1¢', 'p')}</div>`;
+    }
+    case 'clock': {
+      const h = (v.hour || 0) % 12, m = v.minutes || 0;
+      const ha = 30 * h + 0.5 * m, ma = 6 * m;
+      const hand = (ang, len, w) => { const r = ang * Math.PI / 180, x2 = 50 + len * Math.sin(r), y2 = 50 - len * Math.cos(r); return `<line x1="50" y1="50" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#3a2730" stroke-width="${w}" stroke-linecap="round"/>`; };
+      const dots = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => { const r = a * Math.PI / 180; return `<circle cx="${(50 + 40 * Math.sin(r)).toFixed(1)}" cy="${(50 - 40 * Math.cos(r)).toFixed(1)}" r="2" fill="#e58aa5"/>`; }).join('');
+      return `<div class="vis"><svg class="vis-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#e58aa5" stroke-width="3"/>${dots}${hand(ha, 24, 4)}${hand(ma, 36, 2.5)}<circle cx="50" cy="50" r="3" fill="#b23a5f"/></svg><div>${esc(String(v.hour))}:${String(m).padStart(2, '0')}</div></div>`;
+    }
+    case 'array': {
+      const cells = [];
+      for (let r = 0; r < (v.rows || 0); r++) for (let c = 0; c < (v.cols || 0); c++) cells.push(`<span class="vis-cell">${esc(v.emoji || '●')}</span>`);
+      return `<div class="vis"><div class="vis-array" style="grid-template-columns:repeat(${v.cols || 1},1fr)">${cells.join('')}</div><div>${v.rows} rows × ${v.cols} columns = ${(v.rows || 0) * (v.cols || 0)}</div></div>`;
+    }
+    case 'fraction': {
+      const segs = [];
+      for (let i = 0; i < (v.parts || 0); i++) segs.push(`<div class="vis-seg${i < (v.shaded || 0) ? ' on' : ''}"></div>`);
+      return `<div class="vis"><div class="vis-frac">${segs.join('')}</div><div>${v.shaded} of ${v.parts} parts shaded</div></div>`;
+    }
+    case 'barGraph': {
+      const max = Math.max(1, ...(v.bars || []).map(b => b.value || 0));
+      return `<div class="vis">${(v.bars || []).map(b => `<div class="vis-bar-row"><span class="vis-bar-label">${esc(b.emoji || '')} ${esc(b.label)}</span><span class="vis-bar" style="width:${Math.max(4, Math.round(100 * (b.value || 0) / max))}%"></span><span>${b.value}</span></div>`).join('')}</div>`;
+    }
+    case 'diagram': {
+      return `<div class="vis">${(v.panels || []).map(p => `<div class="vis-panel"><div class="vis-icon">${esc(p.icon || '')}</div><b>${esc(p.label || '')}</b><div>${esc(p.sub || '')}</div></div>`).join('')}</div>`;
+    }
+    case 'venn': {
+      return `<div class="vis"><div class="vis-venn"><div class="vis-circle left"><b>${esc(v.leftTitle || '')}</b><div>${esc(v.left || '')}</div></div><div class="vis-circle right"><b>${esc(v.rightTitle || '')}</b><div>${esc(v.right || '')}</div></div></div><div>Both: ${esc(v.both || '')}</div></div>`;
+    }
+    default: return '';
+  }
 };
 
 window.openUnit = async (subject, unit, weekInUnit) => {
@@ -247,13 +296,17 @@ window.openUnit = async (subject, unit, weekInUnit) => {
   const t = current.teach;
   const wt = (weekInUnit && t.weeklyTeach && t.weeklyTeach[weekInUnit - 1]) ? t.weeklyTeach[weekInUnit - 1] : null;
   const weekHtml = wt ? `<div class="card gingham"><h3>This week's teaching — Week ${weekInUnit} of this unit</h3>${wt.greeting ? '<p><i>' + esc(wt.greeting) + '</i></p>' : ''}${(wt.learnAbout || []).map(p => '<p>' + esc(p) + '</p>').join('')}${(wt.keyIdeas || []).map(k => '<p><b>' + esc(k.term) + ':</b> ' + esc(k.meaning) + '</p>').join('')}</div>` : '';
-  const sectionHtml = (t.sections || []).map(s => `<h3>${esc(s.heading)}</h3>${(s.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('')}${s.example ? '<p><i>' + esc(s.example) + '</i></p>' : ''}`).join('');
-  const exHtml = (t.workedExamples || []).map(e => `<div class="card"><h3>${esc(e.title || e.heading || 'Worked example')}</h3>${e.visual && e.visual.caption ? '<p><i>' + esc(e.visual.caption) + '</i></p>' : ''}${(e.steps || []).map(s => '<p>' + esc(s) + '</p>').join('')}${e.answer ? '<p><b>' + esc(e.answer) + '</b></p>' : ''}</div>`).join('');
+  const sectionsToShow = (wt && wt.sections && wt.sections.length) ? wt.sections : (t.sections || []);
+  const sectionHtml = sectionsToShow.map(s => `<h3>${esc(s.heading)}</h3>${(s.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('')}${s.example ? '<p><i>' + esc(s.example) + '</i></p>' : ''}`).join('');
+  const vid = (wt && wt.video) || (t.weeklyTeach && t.weeklyTeach[0] && t.weeklyTeach[0].video) || null;
+  const videoHtml = vid ? `<div class="card"><h3>Watch: ${esc(vid.title)}</h3><div class="video"><iframe src="${esc(vid.embedUrl)}" title="${esc(vid.title)}" allowfullscreen frameborder="0"></iframe></div><p>${esc(vid.channel || '')} · <a href="${esc(vid.watchUrl)}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>` : '';
+  const exHtml = (t.workedExamples || []).map(e => `<div class="card"><h3>${esc(e.title || e.heading || 'Worked example')}</h3>${e.visual ? renderVisual(e.visual) : ''}${e.visual && e.visual.caption ? '<p><i>' + esc(e.visual.caption) + '</i></p>' : ''}${(e.steps || []).map(s => '<p>' + esc(s) + '</p>').join('')}${e.answer ? '<p><b>' + esc(e.answer) + '</b></p>' : ''}</div>`).join('');
   show(`<div class="card"><button onclick="studentDash()">← Back to lessons</button>
   <h1>Unit ${current.unit}: ${esc(current.title)}</h1><p><span class="pill">${esc(current.label)}</span><span class="pill">${esc(current.strand)}</span><span class="pill">${esc(current.days)}</span></p>
   ${weekHtml}
   <p>${esc(t.intro)}</p>
   <h3>Key ideas</h3>${(t.keyIdeas || []).map(k => '<p><b>' + esc(k.term) + ':</b> ' + esc(k.meaning) + '</p>').join('')}
+  ${videoHtml}
   ${sectionHtml}${exHtml}
   <h3>Remember</h3><ul>${(t.remember || []).map(r => '<li>' + esc(r) + '</li>').join('')}</ul>
   <h3>Watch out for these mistakes</h3><ul>${(t.commonMistakes || []).map(r => '<li>' + esc(r) + '</li>').join('')}</ul>
