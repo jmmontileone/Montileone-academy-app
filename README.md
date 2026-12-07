@@ -34,6 +34,59 @@ in this app.
 - **Server-side grading** — quiz/test answers never leave the server; the
   browser only gets questions, and the server scores them and returns the
   explanation ("why") afterwards.
+- **Admin (owner only)** — Joanie signs in at `/admin.html` with a password
+  she sets as the `ADMIN_PASSWORD` environment variable in Render (no
+  default password; login is refused until it is set). Read-only dashboard:
+  all parents and students with grades, trial/subscription status, days and
+  units done, and latest test results, plus a content browser for every
+  grade/subject/unit with answers shown. See "Admin (owner only)" below.
+
+## Admin (owner only) — members and content
+
+Joanie logs in as admin at **`/admin.html`** (linked from the Home page nav).
+It is a separate login from parent and student sign-in: an admin session
+carries no parent or student id and cannot open parent/student pages, and
+parent/student sessions cannot open any `/api/admin/*` endpoint (401).
+
+- **Members tab** — every parent (name, email, signup date, how many
+  students), and for each student: name, username, grade, trial end date,
+  status (free trial / subscribed / approved — first charge coming /
+  trial ended and locked), PayPal subscription ID and first-charge date
+  when there is one, days completed out of 180, units completed out of 36,
+  books logged, and the latest 5 unit-test results. A summary at the top
+  shows total parents, total students, students per grade, active
+  subscriptions, approved-pending subscriptions, trials in progress, and
+  trials ended/locked.
+- **Browse content tab** — pick a grade, subject, and unit and see the
+  whole lesson: teaching text, worked examples, practice, tap activity,
+  Friday quiz, reteach practice, and unit test, with the correct answers
+  and "why" explanations shown so the owner can check them (the student
+  version hides answers). The reading shelf (Project Gutenberg links) and
+  handwriting sheets for the grade are shown there too.
+- **Read-only** — the admin dashboard has no way to edit or delete members
+  or content. It never shows any password, password hash, or salt, and
+  never returns PayPal secrets (only the PayPal mode, whether a plan is
+  set, and the plan ID).
+
+### Setting the admin password (Joanie does this herself, in Render)
+
+There is **no default admin password** and none is stored in this repo.
+Admin login refuses to work until Joanie sets one:
+
+1. In the Render dashboard, open the **Montileone-academy-app** web service.
+2. Go to **Environment** and add a variable named **`ADMIN_PASSWORD`**,
+   with the value being the password Joanie chooses herself. (The admin
+   email is `ADMIN_EMAIL`, default `jmmontileone@gmail.com`; change it
+   only if the admin email should be different.)
+3. Save — Render redeploys the service (manual redeploy if it does not
+   start one itself). Admin login works after that deploy.
+4. Go to `https://montileoneacademy.com/admin.html`, sign in with the
+   admin email and the password from step 2. To change the password later,
+   change the `ADMIN_PASSWORD` value in Render and redeploy.
+
+Keep the admin password private — anyone with it can see all members'
+names, emails, grades, and progress. If it ever leaks, change it in
+Render the same way.
 
 ## PayPal — two ways to turn it on (Joanie picks one)
 

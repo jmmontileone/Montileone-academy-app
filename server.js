@@ -22,6 +22,25 @@ const TRIAL_DAYS = 3; // free trial per student, from the export's studentTracki
 const PASS_PERCENT = 70;
 const MASTERY_PERCENT = 80;
 
+// ---- admin (owner) login ----
+// The owner (Joanie) logs in as admin at /admin.html to look at members
+// and content. Admin credentials are NOT a parent/student account and are
+// NOT stored in the database or in this repo: the email defaults to
+// Joanie's, and the password MUST come from the ADMIN_PASSWORD
+// environment variable (set in Render — see README.md). If
+// ADMIN_PASSWORD is not set, admin login is refused outright; there is
+// no default password. The password value is never logged or returned.
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'jmmontileone@gmail.com').toLowerCase();
+function adminConfigured() { return !!process.env.ADMIN_PASSWORD; }
+function adminCheckPassword(password) {
+  if (!adminConfigured()) return false;
+  // Compare SHA-256 hashes in constant time so a wrong password does not
+  // leak (through timing) how close it was to the real one.
+  const given = crypto.createHash('sha256').update(String(password || '')).digest();
+  const expected = crypto.createHash('sha256').update(process.env.ADMIN_PASSWORD).digest();
+  return crypto.timingSafeEqual(given, expected);
+}
+
 // ---- content ----
 // One content file per grade. Every content lookup is keyed by the
 // signed-in student's grade, so a student only ever sees their own grade.
@@ -109,6 +128,13 @@ function requireStudent(req, res, next) {
   if (req.session.role === 'student' && req.session.studentId) return next();
   return res.status(401).json({ error: 'Please sign in as a student.' });
 }
+function requireAdmin(req, res, next) {
+  // Admin sessions are separate from parent/student sessions: an admin
+  // session has role 'admin' and the admin flag, and carries no parentId
+  // or studentId, so it can never pass requireParent/requireStudent.
+  if (req.session.role === 'admin' && req.session.admin === true) return next();
+  return res.status(401).json({ error: 'Please sign in as the admin.' });
+}
 function trialEndsAt(student) {
   return new Date(new Date(student.created_at).getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000);
 }
@@ -164,6 +190,9 @@ app.post('/api/parent/login', asyncH(async (req, res) => {
 }));
 app.post('/api/logout', (req, res) => { req.session.destroy(() => res.json({ ok: true })); });
 app.get('/api/me', asyncH(async (req, res) => {
+  if (req.session.role === 'admin' && req.session.admin === true) {
+    return res.json({ role: 'admin', admin: { email: ADMIN_EMAIL }, adminConfigured: adminConfigured() });
+  }
   if (req.session.role === 'parent') {
     const p = await db.get('SELECT id, name, email FROM parents WHERE id = $1', [req.session.parentId]);
     return res.json({ role: 'parent', parent: p || null });
@@ -174,6 +203,31 @@ app.get('/api/me', asyncH(async (req, res) => {
   }
   res.json({ role: null });
 }));
+
+// ---- auth: admin (owner only; separate from parent/student logins) ----
+app.post('/api/admin/login', (req, res) => {
+  if (!adminConfigured())
+    return res.status(503).json({ error: 'Admin login is not set up yet. Set the ADMIN_PASSWORD environment variable in Render first (see README.md) — there is no default admin password.' });
+  const { email, password } = req.body || {};
+  if (String(email || '').trim().toLowerCase() !== ADMIN_EMAIL || !adminCheckPassword(password))
+    return res.status(401).json({ error: 'Email or password did not match.' });
+  req.session.role = 'admin'; req.session.admin = true;
+  delete req.session.parentId; delete req.session.studentId;
+  res.json({ ok: true, email: ADMIN_EMAIL });
+});
+app.get('/api/admin/me', requireAdmin, (req, res) => {
+  res.json({
+    admin: true, email: ADMIN_EMAIL, adminConfigured: adminConfigured(),
+    grades: GRADES, price: PRICE_LABEL,
+    // PayPal status only — never secrets or credentials.
+    paypal: {
+      configured: !!(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET),
+      hasPlan: !!process.env.PAYPAL_PLAN_ID,
+      mode: (process.env.PAYPAL_MODE || 'sandbox').toLowerCase(),
+      planId: process.env.PAYPAL_PLAN_ID || null,
+    },
+  });
+});
 
 // ---- auth: student (own login, separate from parent) ----
 app.post('/api/student/login', asyncH(async (req, res) => {
@@ -381,6 +435,98 @@ app.post('/api/me/reading', requireStudent, asyncH(async (req, res) => {
     [req.session.studentId, String(itemKey), String(title), nowIso()]);
   res.json({ ok: true });
 }));
+
+// ---- admin: members + content (read-only) ----
+// Read-only: these endpoints list members and content for the owner.
+// Nothing here edits or deletes anything, and no password (or password
+// hash/salt) is ever returned — queries select explicit columns only.
+function adminStatusFor(access, student) {
+  const sub = access.subscription;
+  if (sub && sub.status === 'active') return { status: 'subscribed', label: 'Subscribed — $14.99/month' };
+  if (sub && sub.status === 'approved') return { status: 'approved', label: 'Subscribed — first $14.99 charge ' + (sub.first_charge_at ? new Date(sub.first_charge_at).toLocaleDateString() : 'when the free trial ends') };
+  if (access.reason === 'trial') return { status: 'trial', label: 'Free trial until ' + new Date(access.trialEndsAt).toLocaleDateString() };
+  return { status: 'trial-ended', label: 'Trial ended — subscription needed' };
+}
+app.get('/api/admin/summary', requireAdmin, asyncH(async (req, res) => {
+  const parents = await db.all('SELECT id FROM parents');
+  const students = await db.all('SELECT id, grade, created_at FROM students');
+  const perGrade = {};
+  for (const g of GRADES) perGrade[g] = 0;
+  let active = 0, approved = 0, trials = 0, locked = 0;
+  for (const s of students) {
+    if (perGrade[s.grade] !== undefined) perGrade[s.grade]++;
+    const access = await studentAccess(s.id);
+    const st = adminStatusFor(access, s).status;
+    if (st === 'subscribed') active++;
+    else if (st === 'approved') approved++;
+    else if (st === 'trial') trials++;
+    else locked++;
+  }
+  res.json({
+    totalParents: parents.length, totalStudents: students.length,
+    studentsPerGrade: perGrade, activeSubscriptions: active,
+    approvedPendingFirstCharge: approved, trialsInProgress: trials,
+    trialsEndedLocked: locked, grades: GRADES, price: PRICE_LABEL,
+  });
+}));
+app.get('/api/admin/members', requireAdmin, asyncH(async (req, res) => {
+  const parents = await db.all('SELECT id, name, email, created_at FROM parents ORDER BY created_at');
+  const out = [];
+  for (const p of parents) {
+    const students = await db.all('SELECT id, name, username, grade, created_at FROM students WHERE parent_id = $1 ORDER BY name', [p.id]);
+    const kids = [];
+    for (const s of students) {
+      const sub = await db.get('SELECT status, paypal_subscription_id, first_charge_at, started_at, updated_at FROM subscriptions WHERE student_id = $1', [s.id]);
+      const access = await studentAccess(s.id);
+      const prog = await progressFor(s.id);
+      const latestTests = await db.all('SELECT subject, unit, score, total, percent, letter, passed, created_at FROM test_results WHERE student_id = $1 ORDER BY created_at DESC LIMIT 5', [s.id]);
+      kids.push({
+        id: s.id, name: s.name, username: s.username, grade: s.grade,
+        gradeLabel: gradeLabel(s.grade), createdAt: s.created_at,
+        trialEndsAt: trialEndsAt(s).toISOString(),
+        subscription: sub ? { status: sub.status, paypalSubscriptionId: sub.paypal_subscription_id || null, firstChargeAt: sub.first_charge_at || null, startedAt: sub.started_at, updatedAt: sub.updated_at } : null,
+        status: adminStatusFor(access, s),
+        daysCompleted: prog.daysCompleted, totalDays: prog.totalDays,
+        unitsCompleted: prog.unitsCompleted, totalUnits: prog.totalUnits,
+        latestTests, readingCount: prog.reading.length,
+      });
+    }
+    out.push({ id: p.id, name: p.name, email: p.email, createdAt: p.created_at, studentCount: kids.length, students: kids });
+  }
+  res.json({ parents: out });
+}));
+app.get('/api/admin/content/overview', requireAdmin, (req, res) => {
+  res.json({
+    grades: GRADES.map(g => {
+      const c = contentFor(g);
+      return {
+        grade: g, gradeLabel: c.gradeLabel,
+        subjects: c.subjects.map(s => ({
+          subject: s.subject, label: s.label,
+          units: s.units.map(u => ({ unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus })),
+        })),
+        readingShelf: (c.readingShelf || []).map(b => ({ title: b.title, author: b.author, kind: b.kind, year: b.year, gutenbergUrl: b.gutenbergUrl || null })),
+        handwriting: c.handwriting ? { bandLabel: c.handwriting.bandLabel, sheets: (c.handwriting.sheets || []).map(x => x.title) } : null,
+      };
+    }),
+  });
+});
+// Full unit content for the owner to check — including the correct answers
+// and "why" explanations (the student version strips those out). This is
+// lesson content, not student data.
+app.get('/api/admin/content/unit/:grade/:subject/:unit', requireAdmin, (req, res) => {
+  const grade = GRADES.includes(String(req.params.grade)) ? String(req.params.grade) : null;
+  if (!grade) return res.status(404).json({ error: 'Grade not found.' });
+  const u = getUnit(req.params.subject, req.params.unit, grade);
+  if (!u) return res.status(404).json({ error: 'Unit not found.' });
+  res.json({
+    grade, gradeLabel: gradeLabel(grade), subject: req.params.subject,
+    label: SUBJECT_LABELS[req.params.subject],
+    unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus,
+    teach: u.teach, practice: u.practice, tapActivity: u.tapActivity,
+    fridayQuiz: u.fridayQuiz, reteachPractice: u.reteachPractice, unitTest: u.unitTest,
+  });
+});
 
 // ---- PayPal ($14.99/student/month). No Stripe anywhere in this app. ----
 function paypalBase() {
