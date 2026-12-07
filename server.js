@@ -319,6 +319,20 @@ function stripQuiz(activity) {
     tapPrompt: activity.tapPrompt || null,
   };
 }
+// Writing activities (Thursday work in the Muse app's day plan): the
+// prompt and checklist are the content; there are no questions or
+// answers to strip. The student's written text itself is NOT sent to
+// the server or stored — activity_results has no response column —
+// only the checklist score is recorded, like any other activity.
+function stripWrite(activity) {
+  if (!activity) return null;
+  return {
+    title: activity.title, intro: activity.intro, kind: activity.kind,
+    writePrompt: activity.writePrompt || null,
+    writeChecklist: activity.writeChecklist || [],
+    minChars: activity.minChars || 0,
+  };
+}
 app.get('/api/content/overview', requireStudent, asyncH(async (req, res) => {
   const content = contentFor(await studentGrade(req.session.studentId));
   res.json({
@@ -345,6 +359,7 @@ app.get('/api/unit/:subject/:unit', requireStudent, asyncH(async (req, res) => {
     tapActivity: stripQuiz(u.tapActivity),
     fridayQuiz: stripQuiz(u.fridayQuiz),
     reteachPractice: stripQuiz(u.reteachPractice),
+    writeActivity: stripWrite(u.writeActivity),
     unitTest: { title: u.unitTest.title, intro: u.unitTest.intro, passPercent: u.unitTest.passPercent, questions: u.unitTest.questions.map(q => ({ prompt: q.prompt, choices: q.choices })) },
   });
 }));
@@ -359,8 +374,8 @@ app.post('/api/unit/:subject/:unit/complete', requireStudent, asyncH(async (req,
 app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, res) => {
   const u = getUnit(req.params.subject, req.params.unit, await studentGrade(req.session.studentId));
   if (!u) return res.status(404).json({ error: 'Unit not found.' });
-  const { activity, answers, selected } = req.body || {};
-  const map = { practice: u.practice, fridayQuiz: u.fridayQuiz, tapActivity: u.tapActivity, reteachPractice: u.reteachPractice, unitTest: u.unitTest };
+  const { activity, answers, selected, checked } = req.body || {};
+  const map = { practice: u.practice, fridayQuiz: u.fridayQuiz, tapActivity: u.tapActivity, reteachPractice: u.reteachPractice, writeActivity: u.writeActivity, unitTest: u.unitTest };
   const act = map[activity];
   if (!act) return res.status(400).json({ error: 'Unknown activity.' });
   let score = 0, total = 0, feedback = [];
@@ -372,6 +387,14 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, r
     for (const p of picked) { if (correct.has(p)) right++; else wrong++; }
     score = Math.max(0, right - wrong);
     feedback = [...correct].map(label => ({ label, picked: picked.has(label) }));
+  } else if (act.kind === 'write') {
+    // Writing is scored by the checklist the student ticks — one point
+    // per item done. The written text itself is never sent or stored.
+    const checklist = act.writeChecklist || [];
+    const ticked = Array.isArray(checked) ? checked : [];
+    total = checklist.length;
+    checklist.forEach((item, i) => { if (ticked[i]) score++; });
+    feedback = checklist.map((item, i) => ({ item, checked: !!ticked[i] }));
   } else {
     const qs = act.questions || [];
     total = qs.length;
@@ -524,7 +547,7 @@ app.get('/api/admin/content/unit/:grade/:subject/:unit', requireAdmin, (req, res
     label: SUBJECT_LABELS[req.params.subject],
     unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus,
     teach: u.teach, practice: u.practice, tapActivity: u.tapActivity,
-    fridayQuiz: u.fridayQuiz, reteachPractice: u.reteachPractice, unitTest: u.unitTest,
+    fridayQuiz: u.fridayQuiz, reteachPractice: u.reteachPractice, writeActivity: u.writeActivity, unitTest: u.unitTest,
   });
 });
 

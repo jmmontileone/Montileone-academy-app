@@ -263,6 +263,7 @@ window.openUnit = async (subject, unit, weekInUnit) => {
     <button onclick="showActivity('tapActivity')">Tap game</button>
     <button onclick="showActivity('fridayQuiz')">Friday quiz</button>
     <button onclick="showActivity('reteachPractice')">Extra practice</button>
+    ${current.writeActivity ? '<button onclick="showActivity(\'writeActivity\')">Writing</button>' : ''}
     <button onclick="showActivity('unitTest')">Unit test</button>
   </div>
   <button class="sage" onclick="markComplete()">Mark this unit done</button>
@@ -274,6 +275,19 @@ window.showActivity = (key) => {
   if (!current) return;
   const act = current[key];
   if (!act) { box.innerHTML = '<p>No activity here.</p>'; return; }
+  if (key === 'writeActivity' || act.kind === 'write') {
+    // Writing: the student writes in the box, ticks the checklist for
+    // each part they did, and saves. The words stay on this screen —
+    // only the checklist score is saved, like any other activity.
+    box.innerHTML = `<h2>${esc(act.title)}</h2><p>${esc(act.intro)}</p>
+    <p><b>${esc(act.writePrompt || '')}</b></p>
+    <p>Aim for at least ${act.minChars || 0} characters.</p>
+    <label>Your writing (stays on this screen)</label><textarea id="wtext" rows="8" style="width:100%" placeholder="Write here…"></textarea>
+    <h3>Check off each part you did</h3>
+    ${(act.writeChecklist || []).map((item, i) => `<p><label><input type="checkbox" class="wcheck" data-i="${i}"> ${esc(item)}</label></p>`).join('')}
+    <button onclick="submitWrite()">Save my writing</button><div id="res"></div>`;
+    return;
+  }
   if (key === 'tapActivity' && (act.tapItems || []).length) {
     box.innerHTML = `<h2>${esc(act.title)}</h2><p>${esc(act.intro)}</p><p><b>${esc(act.tapPrompt || '')}</b></p>
     <div>${(act.tapItems || []).map((t, i) => `<span class="tap" data-i="${i}" onclick="toggleTap(this)">${esc(t.label)}</span>`).join('')}</div>
@@ -299,6 +313,18 @@ window.submitQuiz = async (key) => {
   const r = await api('/api/unit/' + current.subject + '/' + current.unit + '/submit', { method: 'POST', body: JSON.stringify({ activity: key, answers }) });
   document.getElementById('res').innerHTML = msg(`You got ${r.score} of ${r.total} — ${r.percent}% (${esc(r.letter)}). Best so far: ${r.bestPercent}%. ${r.percent >= 70 ? 'Nice work!' : 'Keep practicing — you can retake it.'}`, 'ok')
     + (r.feedback || []).map(f => `<p><b>${esc(f.prompt)}</b><br>${f.correct ? '✓ Correct' : '✗ The answer was: ' + esc(f.correctChoice)}<br><span class="why">${esc(f.why)}</span></p>`).join('');
+  progress = await api('/api/me/progress');
+};
+window.submitWrite = async () => {
+  const act = current.writeActivity;
+  const text = (document.getElementById('wtext').value || '').trim();
+  if (act && act.minChars && text.length < act.minChars) {
+    document.getElementById('res').innerHTML = msg('Write a little more first — aim for at least ' + act.minChars + ' characters (you have ' + text.length + ').');
+    return;
+  }
+  const checked = [...document.querySelectorAll('.wcheck')].map(el => el.checked);
+  const r = await api('/api/unit/' + current.subject + '/' + current.unit + '/submit', { method: 'POST', body: JSON.stringify({ activity: 'writeActivity', checked }) });
+  document.getElementById('res').innerHTML = msg(`You checked off ${r.score} of ${r.total} parts — ${r.percent}%. Best so far: ${r.bestPercent}%. You can rewrite and save again.`, 'ok');
   progress = await api('/api/me/progress');
 };
 window.submitTap = async () => {
