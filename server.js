@@ -287,7 +287,7 @@ app.delete('/api/parent/students/:id', requireParent, asyncH(async (req, res) =>
 // ---- parent: view one student's progress/grades ----
 async function progressFor(studentId) {
   const completions = await db.all('SELECT subject, unit, completed_at FROM completions WHERE student_id = $1 ORDER BY subject, unit', [studentId]);
-  const activities = await db.all('SELECT subject, unit, activity, score, total, percent, letter, created_at FROM activity_results WHERE student_id = $1 ORDER BY subject, unit, activity', [studentId]);
+  const activities = await db.all('SELECT subject, unit, activity, score, total, percent, letter, response, created_at FROM activity_results WHERE student_id = $1 ORDER BY subject, unit, activity', [studentId]);
   const tests = await db.all('SELECT subject, unit, score, total, percent, letter, passed, created_at FROM test_results WHERE student_id = $1 ORDER BY subject, unit', [studentId]);
   const reading = await db.all('SELECT item_key, title, logged_at FROM reading_log WHERE student_id = $1 ORDER BY logged_at DESC', [studentId]);
   const dayCompletions = await dayCompletionsFor(studentId);
@@ -321,9 +321,10 @@ function stripQuiz(activity) {
 }
 // Writing activities (Thursday work in the Muse app's day plan): the
 // prompt and checklist are the content; there are no questions or
-// answers to strip. The student's written text itself is NOT sent to
-// the server or stored — activity_results has no response column —
-// only the checklist score is recorded, like any other activity.
+// answers to strip. The student's written text IS sent to the server
+// and stored in activity_results.response (see the submit endpoint) so
+// the student, their parent, and the admin can read it back; only the
+// checklist score is graded, like any other activity.
 function stripWrite(activity) {
   if (!activity) return null;
   return {
@@ -389,7 +390,8 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, r
     feedback = [...correct].map(label => ({ label, picked: picked.has(label) }));
   } else if (act.kind === 'write') {
     // Writing is scored by the checklist the student ticks — one point
-    // per item done. The written text itself is never sent or stored.
+    // per item done. The written text itself is saved separately (see
+    // below): it is never part of the score.
     const checklist = act.writeChecklist || [];
     const ticked = Array.isArray(checked) ? checked : [];
     total = checklist.length;
@@ -420,6 +422,14 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, r
     const saved = await db.get('SELECT percent FROM test_results WHERE student_id = $1 AND subject = $2 AND unit = $3', [sid, req.params.subject, u.unit]);
     return res.json({ ok: true, score, total, percent, letter, passed: !!passed, bestPercent: saved.percent, mastery: percent >= MASTERY_PERCENT, feedback });
   }
+  // Writing text is stored only for write activities, and only the text
+  // the student submitted — never for quizzes, tap games, or tests.
+  // It is capped at 20,000 characters (same cap as a blog post) and is
+  // NOT part of the score: the checklist score above is unchanged.
+  const MAX_RESPONSE_CHARS = 20000;
+  const writeResponse = act.kind === 'write'
+    ? String((req.body || {}).response || '').trim().slice(0, MAX_RESPONSE_CHARS)
+    : '';
   await db.run(`INSERT INTO activity_results (student_id, subject, unit, activity, score, total, percent, letter, created_at)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
     ON CONFLICT(student_id, subject, unit, activity) DO UPDATE SET
@@ -427,8 +437,16 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, r
       letter = excluded.letter, created_at = excluded.created_at
     WHERE excluded.percent > activity_results.percent`,
     [sid, req.params.subject, u.unit, activity, score, total, percent, letter, nowIso()]);
-  const saved = await db.get('SELECT percent FROM activity_results WHERE student_id = $1 AND subject = $2 AND unit = $3 AND activity = $4', [sid, req.params.subject, u.unit, activity]);
-  res.json({ ok: true, score, total, percent, letter, bestPercent: saved.percent, feedback });
+  if (writeResponse) {
+    // Always keep the latest writing, even when this attempt's checklist
+    // score does not beat the saved best — the best score stays, and the
+    // newest text is what the student, parent, and admin read back.
+    // A blank submission never wipes out writing saved earlier.
+    await db.run('UPDATE activity_results SET response = $1 WHERE student_id = $2 AND subject = $3 AND unit = $4 AND activity = $5',
+      [writeResponse, sid, req.params.subject, u.unit, activity]);
+  }
+  const saved = await db.get('SELECT percent, response FROM activity_results WHERE student_id = $1 AND subject = $2 AND unit = $3 AND activity = $4', [sid, req.params.subject, u.unit, activity]);
+  res.json({ ok: true, score, total, percent, letter, bestPercent: saved.percent, response: saved.response || null, feedback });
 }));
 app.get('/api/me/progress', requireStudent, asyncH(async (req, res) => {
   const g = await studentGrade(req.session.studentId);
@@ -512,6 +530,14 @@ app.get('/api/admin/members', requireAdmin, asyncH(async (req, res) => {
         daysCompleted: prog.daysCompleted, totalDays: prog.totalDays,
         unitsCompleted: prog.unitsCompleted, totalUnits: prog.totalUnits,
         latestTests, readingCount: prog.reading.length,
+        // Saved writing, newest first — only activities where the student
+        // actually wrote something. No passwords or hashes are ever here
+        // (queries above select explicit columns only).
+        writing: prog.activities.filter(a => a.response).map(a => ({
+          subject: a.subject, unit: a.unit, activity: a.activity,
+          score: a.score, total: a.total, percent: a.percent, letter: a.letter,
+          response: a.response, createdAt: a.created_at,
+        })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
       });
     }
     out.push({ id: p.id, name: p.name, email: p.email, createdAt: p.created_at, studentCount: kids.length, students: kids });

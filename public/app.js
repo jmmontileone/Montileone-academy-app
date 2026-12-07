@@ -161,6 +161,7 @@ window.viewProgress = async (id) => {
   box.innerHTML = `<div class="card"><h3>${esc(d.student.name)} — ${d.unitsCompleted} of ${d.totalUnits} units done &middot; ${d.daysCompleted || 0} of 180 school days done</h3>
   <h3>Unit tests</h3>${d.tests.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Score</th><th>Grade</th><th>Passed (70%+)</th></tr>' + d.tests.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${t.percent}%</td><td>${esc(t.letter)}</td><td>${t.passed ? 'Yes' : 'Not yet'}</td></tr>`).join('') + '</table>' : '<p>No unit tests taken yet.</p>'}
   <h3>Practice &amp; quizzes (best attempt)</h3>${d.activities.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Activity</th><th>Score</th></tr>' + d.activities.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${esc(t.activity)}</td><td>${t.percent}% (${esc(t.letter)})</td></tr>`).join('') + '</table>' : '<p>Nothing yet.</p>'}
+  <h3>Writing</h3>${d.activities.filter(t => t.response).length ? d.activities.filter(t => t.response).map(t => `<div class="card"><h3>${esc(t.subject)} — Unit ${t.unit} (${t.percent}%, ${esc(t.letter)})</h3><p style="white-space:pre-wrap">${esc(t.response)}</p></div>`).join('') : '<p>No writing saved yet.</p>'}
   <h3>Reading log</h3>${d.reading.length ? '<p>' + d.reading.map(r => esc(r.title)).join(', ') + '</p>' : '<p>No books logged yet.</p>'}</div>`;
 };
 
@@ -226,7 +227,8 @@ window.gradesHub = async () => {
   show(`<div class="card"><h1>My grades</h1><p>Best attempt counts. You can always retake — practice makes it stick.</p>
   <button onclick="studentDash()">Back to lessons</button>
   <h3>Unit tests</h3>${progress.tests.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Score</th><th>Grade</th><th>Passed</th></tr>' + progress.tests.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${t.percent}%</td><td>${esc(t.letter)}</td><td>${t.passed ? 'Yes (70%+)' : 'Not yet'}</td></tr>`).join('') + '</table>' : '<p>No tests yet.</p>'}
-  <h3>Practice &amp; quizzes</h3>${progress.activities.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Activity</th><th>Score</th></tr>' + progress.activities.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${esc(t.activity)}</td><td>${t.percent}% (${esc(t.letter)})</td></tr>`).join('') + '</table>' : '<p>Nothing yet.</p>'}</div>`);
+  <h3>Practice &amp; quizzes</h3>${progress.activities.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Activity</th><th>Score</th></tr>' + progress.activities.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${esc(t.activity)}</td><td>${t.percent}% (${esc(t.letter)})</td></tr>`).join('') + '</table>' : '<p>Nothing yet.</p>'}
+  <h3>My writing</h3>${progress.activities.filter(t => t.response).length ? progress.activities.filter(t => t.response).map(t => `<div class="card"><h3>${esc(t.subject)} — Unit ${t.unit} (${t.percent}%, ${esc(t.letter)})</h3><p style="white-space:pre-wrap">${esc(t.response)}</p></div>`).join('') : '<p>No writing saved yet — open a Writing activity in a unit to write something.</p>'}</div>`);
 };
 window.readingView = async () => {
   progress = await api('/api/me/progress');
@@ -330,12 +332,16 @@ window.showActivity = (key) => {
   if (!act) { box.innerHTML = '<p>No activity here.</p>'; return; }
   if (key === 'writeActivity' || act.kind === 'write') {
     // Writing: the student writes in the box, ticks the checklist for
-    // each part they did, and saves. The words stay on this screen —
-    // only the checklist score is saved, like any other activity.
+    // each part they did, and saves. The words are saved on the server
+    // now (activity_results.response) so they come back here, in My
+    // grades, and for a parent to read — only this student ever sees
+    // their own writing. If they wrote here before, their saved words
+    // are already in the box to pick up and keep editing.
+    const saved = (progress && progress.activities || []).find(a => a.subject === current.subject && a.unit === current.unit && a.activity === 'writeActivity' && a.response);
     box.innerHTML = `<h2>${esc(act.title)}</h2><p>${esc(act.intro)}</p>
     <p><b>${esc(act.writePrompt || '')}</b></p>
     <p>Aim for at least ${act.minChars || 0} characters.</p>
-    <label>Your writing (stays on this screen)</label><textarea id="wtext" rows="8" style="width:100%" placeholder="Write here…"></textarea>
+    <label>Your writing (saved — you can come back and keep editing it)</label><textarea id="wtext" rows="8" style="width:100%" placeholder="Write here…">${esc(saved ? saved.response : '')}</textarea>
     <h3>Check off each part you did</h3>
     ${(act.writeChecklist || []).map((item, i) => `<p><label><input type="checkbox" class="wcheck" data-i="${i}"> ${esc(item)}</label></p>`).join('')}
     <button onclick="submitWrite()">Save my writing</button><div id="res"></div>`;
@@ -376,8 +382,9 @@ window.submitWrite = async () => {
     return;
   }
   const checked = [...document.querySelectorAll('.wcheck')].map(el => el.checked);
-  const r = await api('/api/unit/' + current.subject + '/' + current.unit + '/submit', { method: 'POST', body: JSON.stringify({ activity: 'writeActivity', checked }) });
-  document.getElementById('res').innerHTML = msg(`You checked off ${r.score} of ${r.total} parts — ${r.percent}%. Best so far: ${r.bestPercent}%. You can rewrite and save again.`, 'ok');
+  const r = await api('/api/unit/' + current.subject + '/' + current.unit + '/submit', { method: 'POST', body: JSON.stringify({ activity: 'writeActivity', checked, response: text }) });
+  document.getElementById('res').innerHTML = msg(`You checked off ${r.score} of ${r.total} parts — ${r.percent}%. Best so far: ${r.bestPercent}%. You can rewrite and save again.`, 'ok')
+    + (r.response ? `<h3>Your saved writing</h3><p style="white-space:pre-wrap">${esc(r.response)}</p>` : '');
   progress = await api('/api/me/progress');
 };
 window.submitTap = async () => {

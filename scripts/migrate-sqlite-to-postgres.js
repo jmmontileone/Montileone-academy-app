@@ -46,7 +46,7 @@ const TABLES = [
   { name: 'subscriptions', columns: ['id', 'student_id', 'paypal_subscription_id', 'status', 'amount_cents', 'started_at', 'updated_at', 'first_charge_at'], conflict: '(student_id)' },
   { name: 'completions', columns: ['student_id', 'subject', 'unit', 'completed_at'], conflict: '(student_id, subject, unit)' },
   { name: 'day_completions', columns: ['student_id', 'day', 'completed_at'], conflict: '(student_id, day)' },
-  { name: 'activity_results', columns: ['id', 'student_id', 'subject', 'unit', 'activity', 'score', 'total', 'percent', 'letter', 'created_at'], conflict: '(student_id, subject, unit, activity)' },
+  { name: 'activity_results', columns: ['id', 'student_id', 'subject', 'unit', 'activity', 'score', 'total', 'percent', 'letter', 'response', 'created_at'], conflict: '(student_id, subject, unit, activity)' },
   { name: 'test_results', columns: ['id', 'student_id', 'subject', 'unit', 'score', 'total', 'percent', 'letter', 'passed', 'created_at'], conflict: '(student_id, subject, unit)' },
   { name: 'reading_log', columns: ['id', 'student_id', 'item_key', 'title', 'logged_at'], conflict: '(student_id, item_key)' },
 ];

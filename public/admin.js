@@ -65,10 +65,15 @@ function parentCard(p) {
 function studentCard(s) {
   const sub = s.subscription;
   const tests = s.latestTests.map(t => `<tr><td>${esc(t.subject)} Unit ${t.unit}</td><td>${t.score}/${t.total}</td><td>${t.percent}% (${esc(t.letter)})</td><td>${t.passed ? 'Passed' : 'Not yet'}</td><td>${fmtDate(t.created_at)}</td></tr>`).join('');
+  // Saved writing, newest first — the student's own words, exactly as
+  // they wrote them. Only the admin sees this; students and parents
+  // only ever see their own (or their own child's) writing.
+  const writing = (s.writing || []).map(w => `<div class="card"><h3>Writing — ${esc(w.subject)} Unit ${w.unit} (${w.percent}%, ${esc(w.letter)}) — ${fmtDate(w.createdAt)}</h3><p style="white-space:pre-wrap">${esc(w.response)}</p></div>`).join('');
   return `<div class="card"><h3>${esc(s.name)} <span class="pill">${esc(s.gradeLabel)}</span> <span class="pill">${esc(s.status.label)}</span></h3>
   <p>Username: <b>${esc(s.username)}</b> &middot; Student since ${fmtDate(s.createdAt)} &middot; Trial ends ${fmtDate(s.trialEndsAt)}</p>
   <p>${sub && sub.paypalSubscriptionId ? 'PayPal subscription: <b>' + esc(sub.paypalSubscriptionId) + '</b> &middot; ' : ''}${sub && sub.firstChargeAt ? 'First $14.99 charge: <b>' + fmtDate(sub.firstChargeAt) + '</b> &middot; ' : ''}${s.daysCompleted} of ${s.totalDays} school days done &middot; ${s.unitsCompleted} of ${s.totalUnits} units done &middot; ${s.readingCount} book${s.readingCount === 1 ? '' : 's'} logged</p>
-  ${tests ? `<table><tr><th>Latest test</th><th>Score</th><th>Grade</th><th>Result</th><th>Date</th></tr>${tests}</table>` : '<p>No unit tests taken yet.</p>'}</div>`;
+  ${tests ? `<table><tr><th>Latest test</th><th>Score</th><th>Grade</th><th>Result</th><th>Date</th></tr>${tests}</table>` : '<p>No unit tests taken yet.</p>'}
+  <h3>Saved writing</h3>${writing || '<p>No writing saved yet.</p>'}</div>`;
 }
 
 // ---------- content browser ----------

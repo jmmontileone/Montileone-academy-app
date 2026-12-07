@@ -64,6 +64,7 @@ const PG_DDL = [
     student_id INTEGER NOT NULL, subject TEXT NOT NULL, unit INTEGER NOT NULL,
     activity TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL,
     percent INTEGER NOT NULL, letter TEXT NOT NULL, created_at TEXT NOT NULL,
+    response TEXT,
     UNIQUE (student_id, subject, unit, activity)
   )`,
   `CREATE TABLE IF NOT EXISTS test_results (
@@ -105,6 +106,8 @@ async function init() {
     for (const sql of PG_DDL) await pool.query(sql);
     // Defensive: a Postgres database created before first_charge_at existed.
     await pool.query('ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS first_charge_at TEXT');
+    // Defensive: a Postgres database created before writing text was saved.
+    await pool.query('ALTER TABLE activity_results ADD COLUMN IF NOT EXISTS response TEXT');
   } else {
     const { DatabaseSync } = require('node:sqlite');
     const dataDir = path.join(__dirname, 'data');
@@ -113,6 +116,8 @@ async function init() {
     for (const sql of SQLITE_DDL) sqliteDb.exec(sql);
     // Migration for SQLite files created before the early-subscribe change.
     try { sqliteDb.exec('ALTER TABLE subscriptions ADD COLUMN first_charge_at TEXT'); } catch (e) { /* column already exists */ }
+    // Migration for SQLite files created before writing text was saved.
+    try { sqliteDb.exec('ALTER TABLE activity_results ADD COLUMN response TEXT'); } catch (e) { /* column already exists */ }
   }
 }
 
