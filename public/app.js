@@ -36,7 +36,7 @@ async function landing() {
     <li><span class="dot">✓</span><span><strong>Every lesson teaches first:</strong> the standard it covers, key words, step-by-step teaching written for 2nd grade, a worked example, and the mistake to watch for.</span></li>
     <li><span class="dot">✓</span><span><strong>Mastery, not just grades:</strong> practice, Friday quizzes, and unit tests written for 2nd grade. Score under 80% and the app gives a reteach path and a fresh retake.</span></li>
   </ul>
-  <p><b>$14.99 per student, per month.</b> Each student gets their own login, and their lessons, grades, and progress are tracked separately. New families get a <b>3-day free trial</b> for each student.</p></div></div>
+  <p><b>$14.99 per student, per month.</b> Each student gets their own login, and their lessons, grades, and progress are tracked separately. New families get a <b>3-day free trial</b> for each student. You can subscribe during the trial — the first $14.99 charge waits until the trial ends.</p></div></div>
   <div class="card"><h2>Parent sign up / sign in</h2><div id="perr"></div>
     <label>Your name</label><input id="pname" placeholder="Joanie Montileone">
     <label>Email</label><input id="pemail" type="email" placeholder="you@example.com">
@@ -83,11 +83,16 @@ async function parentDash() {
 function studentCard(s, cfg) {
   const a = s.access;
   const sub = s.subscription;
+  const firstCharge = sub && sub.first_charge_at ? new Date(sub.first_charge_at).toLocaleDateString() : null;
   const status = sub && sub.status === 'active' ? 'Subscribed — $14.99/month (PayPal' + (sub.paypal_subscription_id ? ' ' + esc(sub.paypal_subscription_id) : '') + ')'
-    : a.reason === 'trial' ? 'Free trial until ' + new Date(a.trialEndsAt).toLocaleDateString()
+    : sub && sub.status === 'approved' ? 'Subscribed — first $14.99 charge ' + (firstCharge ? esc(firstCharge) : 'when the free trial ends')
+    : a.reason === 'trial' ? 'Free trial until ' + new Date(a.trialEndsAt).toLocaleDateString() + ' — subscribe anytime, first charge then'
     : 'Trial ended — subscription needed';
+  const earlyNote = (a.reason === 'trial' && !(sub && (sub.status === 'active' || sub.status === 'approved')))
+    ? '<p>Subscribing now keeps the free trial — your first $14.99 charge is on ' + new Date(a.trialEndsAt).toLocaleDateString() + ', then $14.99/month after that.</p>' : '';
   return `<div class="card"><h2>${esc(s.name)}</h2>
   <p><span class="pill">2nd Grade</span><span class="pill">Username: ${esc(s.username)}</span><span class="pill">${esc(status)}</span></p>
+  ${earlyNote}
   <div id="pay-${s.id}"></div>
   <button onclick="subscribe(${s.id})">Subscribe this student — $14.99/month (PayPal)</button>
   <button class="ghost" onclick="viewProgress(${s.id})">See ${esc(s.name)}'s grades &amp; progress</button>
@@ -117,7 +122,9 @@ window.subscribe = async (studentId) => {
     }
     const r = await api('/api/paypal/create-subscription', { method: 'POST', body: JSON.stringify({ studentId }) });
     if (r.needsSetup) { box.innerHTML = msg(esc(r.message)); return; }
-    box.innerHTML = msg('PayPal checkout is ready. Approve the subscription in PayPal, then come back and tap “I paid — activate” with the subscription ID.', 'ok')
+    if (r.alreadySubscribed) { box.innerHTML = msg('This student is already subscribed' + (r.firstChargeAt ? ' — first $14.99 charge ' + esc(new Date(r.firstChargeAt).toLocaleDateString()) : '') + '. No new subscription was created.', 'ok'); return; }
+    const firstCharge = r.firstChargeAt ? ' Your free trial continues — the first $14.99 charge is on ' + esc(new Date(r.firstChargeAt).toLocaleDateString()) + ', then $14.99/month after that.' : ' The first $14.99 charge is due now, then $14.99/month after that.';
+    box.innerHTML = msg('PayPal checkout is ready.' + firstCharge + ' Approve the subscription in PayPal, then come back and tap “I paid — activate” with the subscription ID.', 'ok')
       + '<p><a href="' + esc(r.approveUrl) + '" target="_blank" rel="noopener"><button>Open PayPal to approve</button></a></p>'
       + '<label>PayPal subscription ID</label><input id="subid-' + studentId + '" value="' + esc(r.subscriptionId || '') + '">'
       + '<button onclick="confirmSub(' + studentId + ')">I paid — activate this student</button>';
@@ -127,7 +134,11 @@ window.confirmSub = async (studentId) => {
   const subId = document.getElementById('subid-' + studentId).value.trim();
   try {
     const r = await api('/api/paypal/confirm-subscription', { method: 'POST', body: JSON.stringify({ studentId, subscriptionId: subId }) });
-    document.getElementById('pay-' + studentId).innerHTML = msg('Subscription ' + esc(r.status) + ' for this student.', 'ok');
+    const doneMsg = r.verified === false ? 'PayPal could not be reached to verify this subscription — it has not been marked active. Please try again in a moment.'
+      : r.status === 'approved' ? 'Subscription approved for this student — first $14.99 charge ' + (r.firstChargeAt ? 'on ' + esc(new Date(r.firstChargeAt).toLocaleDateString()) : 'when the free trial ends') + ', then $14.99/month.'
+      : r.status === 'active' ? 'Subscription active for this student — $14.99/month.'
+      : 'Subscription ' + esc(r.status) + ' for this student — PayPal has not approved it yet, so nothing is charged.';
+    document.getElementById('pay-' + studentId).innerHTML = msg(doneMsg, 'ok');
     parentDash();
   } catch (e) { document.getElementById('pay-' + studentId).innerHTML = msg(esc(e.message)); }
 };
@@ -157,7 +168,9 @@ async function studentDash() {
   progress = await api('/api/me/progress');
   const a = progress.access;
   const banner = a.allowed
-    ? (a.reason === 'trial' ? msg('You are on your free trial until ' + new Date(a.trialEndsAt).toLocaleDateString() + '. After that, a parent subscribes you for $14.99/month.', 'ok') : msg('Subscribed — have fun learning!', 'ok'))
+    ? (a.reason === 'trial' ? msg('You are on your free trial until ' + new Date(a.trialEndsAt).toLocaleDateString() + '. A parent can subscribe you anytime — the first charge waits until the trial ends.', 'ok')
+      : a.subscription && a.subscription.status === 'approved' ? msg('Subscribed — first $14.99 charge ' + (a.subscription.first_charge_at ? 'on ' + new Date(a.subscription.first_charge_at).toLocaleDateString() : 'when the free trial ends') + '. Have fun learning!', 'ok')
+      : msg('Subscribed — have fun learning!', 'ok'))
     : msg('Your free trial has ended. Ask a parent to subscribe you for $14.99/month to keep going.');
   show(`<div class="card"><h1>Hi, ${esc(me.student.name)}!</h1><p>2nd Grade — pick a subject and a unit to start, or follow the school days from Day 1 to Day 180. Any day you haven't finished yet is open — you don't have to do them in order.</p>${banner}
   <p><span class="pill">${progress.unitsCompleted} of ${progress.totalUnits} units done</span><span class="pill">${progress.daysCompleted || 0} of 180 school days done</span></p>

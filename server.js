@@ -90,7 +90,8 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   student_id INTEGER NOT NULL UNIQUE REFERENCES students(id),
   paypal_subscription_id TEXT, status TEXT NOT NULL DEFAULT 'trial',
   amount_cents INTEGER NOT NULL DEFAULT 1499,
-  started_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  started_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  first_charge_at TEXT
 );
 CREATE TABLE IF NOT EXISTS completions (
   student_id INTEGER NOT NULL, subject TEXT NOT NULL, unit INTEGER NOT NULL,
@@ -121,6 +122,10 @@ CREATE TABLE IF NOT EXISTS reading_log (
   logged_at TEXT NOT NULL, UNIQUE (student_id, item_key)
 );
 `);
+// Migration for databases created before the early-subscribe change:
+// record the first PayPal charge date on a subscription, so a parent who
+// subscribes during the trial can see (and keep) the trial end date.
+try { db.exec(`ALTER TABLE subscriptions ADD COLUMN first_charge_at TEXT`); } catch (e) { /* column already exists */ }
 
 // ---- passwords (scrypt, no extra dependency) ----
 function hashPassword(password) {
@@ -154,14 +159,25 @@ function requireStudent(req, res, next) {
   if (req.session.role === 'student' && req.session.studentId) return next();
   return res.status(401).json({ error: 'Please sign in as a student.' });
 }
+function trialEndsAt(student) {
+  return new Date(new Date(student.created_at).getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000);
+}
 function studentAccess(studentId) {
   // Is this student inside their 3-day free trial, or do they have an active subscription?
   const sub = db.prepare('SELECT * FROM subscriptions WHERE student_id = ?').get(studentId);
   if (sub && sub.status === 'active') return { allowed: true, reason: 'subscribed', subscription: sub };
+  // A parent who subscribes DURING the trial has a PayPal subscription that
+  // is APPROVED with a future first-charge date (the trial end). PayPal does
+  // not flip it to ACTIVE until that first charge, so the app must count it
+  // as subscribed once the trial ends — otherwise the student would be
+  // locked out even though the parent already paid/approved. The trial
+  // itself still covers access until the trial end, so an approved
+  // subscription never cuts the free days short.
+  if (sub && sub.status === 'approved') return { allowed: true, reason: 'subscribed', subscription: sub };
   const st = db.prepare('SELECT created_at FROM students WHERE id = ?').get(studentId);
   if (!st) return { allowed: false, reason: 'no-student' };
-  const trialEnds = new Date(st.created_at).getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000;
-  if (Date.now() < trialEnds) return { allowed: true, reason: 'trial', trialEndsAt: new Date(trialEnds).toISOString(), subscription: sub || null };
+  const trialEnds = trialEndsAt(st);
+  if (Date.now() < trialEnds.getTime()) return { allowed: true, reason: 'trial', trialEndsAt: trialEnds.toISOString(), subscription: sub || null };
   return { allowed: false, reason: 'trial-ended', subscription: sub || null };
 }
 
@@ -216,7 +232,7 @@ app.post('/api/student/login', asyncH(async (req, res) => {
 app.get('/api/parent/students', requireParent, (req, res) => {
   const rows = db.prepare('SELECT id, name, username, grade, created_at FROM students WHERE parent_id = ? ORDER BY name').all(req.session.parentId);
   const out = rows.map(s => {
-    const sub = db.prepare('SELECT status, paypal_subscription_id, started_at FROM subscriptions WHERE student_id = ?').get(s.id);
+    const sub = db.prepare('SELECT status, paypal_subscription_id, first_charge_at, started_at FROM subscriptions WHERE student_id = ?').get(s.id);
     return { ...s, subscription: sub || null, access: studentAccess(s.id) };
   });
   res.json({ students: out, price: PRICE_LABEL, priceCents: PRICE_CENTS });
@@ -437,15 +453,28 @@ app.post('/api/paypal/create-subscription', requireParent, asyncH(async (req, re
   }
   const token = await paypalToken();
   if (!token) return res.status(500).json({ error: 'PayPal credentials are missing or were rejected. Check PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET.' });
+  // A parent who subscribes DURING the trial must not lose the free days:
+  // tell PayPal to start billing at the trial end, not right now. PayPal
+  // requires start_time to be a future date, so only send it when the
+  // trial still has more than a few minutes left; after the trial, bill
+  // immediately, as before.
+  const existing = db.prepare('SELECT * FROM subscriptions WHERE student_id = ?').get(s.id);
+  if (existing && (existing.status === 'active' || existing.status === 'approved') && existing.paypal_subscription_id)
+    return res.json({ ok: true, alreadySubscribed: true, subscriptionId: existing.paypal_subscription_id, firstChargeAt: existing.first_charge_at || null, trialEndsAt: trialEndsAt(s).toISOString() });
+  const trialEnds = trialEndsAt(s);
+  const inTrial = Date.now() < trialEnds.getTime();
+  const firstChargeAt = (inTrial && trialEnds.getTime() - Date.now() > 5 * 60 * 1000) ? trialEnds.toISOString() : null;
+  const body = { plan_id: process.env.PAYPAL_PLAN_ID, custom_id: 'student-' + s.id, application_context: { return_url: (process.env.PUBLIC_URL || '') + '/?paypal=success', cancel_url: (process.env.PUBLIC_URL || '') + '/?paypal=cancelled' } };
+  if (firstChargeAt) body.start_time = firstChargeAt;
   const r = await fetch(paypalBase() + '/v1/billing/subscriptions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ plan_id: process.env.PAYPAL_PLAN_ID, custom_id: 'student-' + s.id, application_context: { return_url: (process.env.PUBLIC_URL || '') + '/?paypal=success', cancel_url: (process.env.PUBLIC_URL || '') + '/?paypal=cancelled' } }),
+    body: JSON.stringify(body),
   });
   const data = await r.json();
   if (!r.ok) return res.status(502).json({ error: 'PayPal could not create the subscription.', detail: data });
   const approve = (data.links || []).find(l => l.rel === 'approve');
-  res.json({ ok: true, subscriptionId: data.id, approveUrl: approve ? approve.href : null });
+  res.json({ ok: true, subscriptionId: data.id, approveUrl: approve ? approve.href : null, firstChargeAt, trialEndsAt: trialEnds.toISOString() });
 }));
 // After the parent approves in PayPal, confirm it and activate that ONE student.
 app.post('/api/paypal/confirm-subscription', requireParent, asyncH(async (req, res) => {
@@ -453,17 +482,44 @@ app.post('/api/paypal/confirm-subscription', requireParent, asyncH(async (req, r
   const s = db.prepare('SELECT * FROM students WHERE id = ? AND parent_id = ?').get(Number(studentId), req.session.parentId);
   if (!s) return res.status(404).json({ error: 'Student not found.' });
   if (!subscriptionId) return res.status(400).json({ error: 'PayPal subscription ID is required.' });
-  let status = 'active';
+  // Verify with PayPal before recording anything as subscribed. A
+  // subscription approved during the trial comes back from PayPal as
+  // APPROVED (not ACTIVE) with a future start_time — that is a real,
+  // approved subscription whose first charge waits until the trial ends,
+  // so record it as 'approved' and keep its first-charge date. It is
+  // NOT marked 'active' unless PayPal says ACTIVE. If PayPal cannot be
+  // reached or has not approved it, it stays 'pending' — never 'active'.
+  let status = 'pending';
+  let firstChargeAt = null;
+  let verified = false;
   const token = await paypalToken();
   if (token) {
     const r = await fetch(paypalBase() + '/v1/billing/subscriptions/' + encodeURIComponent(subscriptionId), { headers: { Authorization: 'Bearer ' + token } });
-    if (r.ok) { const d = await r.json(); status = (d.status || 'ACTIVE').toLowerCase() === 'active' ? 'active' : 'pending'; }
+    if (r.ok) {
+      verified = true;
+      const d = await r.json();
+      const ps = String(d.status || '').toUpperCase();
+      status = ps === 'ACTIVE' ? 'active' : ps === 'APPROVED' ? 'approved' : 'pending';
+      firstChargeAt = d.start_time || (d.billing_info && d.billing_info.next_billing_time) || null;
+    }
   }
-  db.prepare(`INSERT INTO subscriptions (student_id, paypal_subscription_id, status, amount_cents, started_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?)
-    ON CONFLICT(student_id) DO UPDATE SET paypal_subscription_id = excluded.paypal_subscription_id, status = excluded.status, updated_at = excluded.updated_at`)
-    .run(s.id, String(subscriptionId), status, PRICE_CENTS, nowIso(), nowIso());
-  res.json({ ok: true, status });
+  if (!verified) {
+    // PayPal could not be checked, so do not overwrite (or invent) a
+    // subscription state. Keep whatever was already recorded, if anything.
+    const existing = db.prepare('SELECT status, first_charge_at FROM subscriptions WHERE student_id = ?').get(s.id);
+    return res.json({ ok: true, status: existing ? existing.status : 'pending', firstChargeAt: existing ? existing.first_charge_at : null, verified: false, warning: 'PayPal could not be reached to verify this subscription. It has not been marked active.' });
+  }
+  // If PayPal gave no first-charge date, fall back to the trial end when
+  // the student is still in their trial — that is when billing starts.
+  if (!firstChargeAt && status === 'approved') {
+    const trialEnds = trialEndsAt(s);
+    if (Date.now() < trialEnds.getTime()) firstChargeAt = trialEnds.toISOString();
+  }
+  db.prepare(`INSERT INTO subscriptions (student_id, paypal_subscription_id, status, amount_cents, started_at, updated_at, first_charge_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(student_id) DO UPDATE SET paypal_subscription_id = excluded.paypal_subscription_id, status = excluded.status, updated_at = excluded.updated_at, first_charge_at = excluded.first_charge_at`)
+    .run(s.id, String(subscriptionId), status, PRICE_CENTS, nowIso(), nowIso(), firstChargeAt);
+  res.json({ ok: true, status, firstChargeAt, verified: true });
 }));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, grade: '2', price: PRICE_LABEL }));

@@ -17,7 +17,12 @@ practice, tap games, Friday quizzes, unit tests, handwriting sheets, reading she
 - **PayPal subscriptions, $14.99 per student per month** — no Stripe in this
   app. Each student has their own subscription record. New students get a
   3-day free trial; after that, lessons lock until a parent subscribes that
-  student.
+  student. A parent can subscribe during the trial, too — the app sends
+  PayPal a `start_time` at the trial end, so the first $14.99 charge waits
+  until the trial ends and no free days are lost. A subscription approved
+  during the trial is stored as `approved` with its first-charge date, and
+  counts as subscribed once the trial ends (PayPal flips it to ACTIVE when
+  the first charge succeeds).
 - **Server-side grading** — quiz/test answers never leave the server; the
   browser only gets questions, and the server scores them and returns the
   explanation ("why") afterwards.
