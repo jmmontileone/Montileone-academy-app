@@ -26,10 +26,17 @@ async function landing() {
   await loadMe();
   if (me.role === 'parent') return parentDash();
   if (me.role === 'student') return studentDash();
+  const snarky = `<svg viewBox="0 0 120 120" role="img" aria-label="Snarky the skunk"><ellipse cx="34" cy="86" rx="26" ry="20" fill="#2b2b2b"/><ellipse cx="30" cy="82" rx="14" ry="11" fill="#fff"/><ellipse cx="86" cy="88" rx="24" ry="18" fill="#2b2b2b"/><ellipse cx="86" cy="84" rx="12" ry="9" fill="#fff"/><circle cx="38" cy="30" r="9" fill="#2b2b2b"/><circle cx="82" cy="30" r="9" fill="#2b2b2b"/><circle cx="38" cy="30" r="4.5" fill="#e58aa5"/><circle cx="82" cy="30" r="4.5" fill="#e58aa5"/><ellipse cx="60" cy="82" rx="30" ry="26" fill="#2b2b2b"/><ellipse cx="60" cy="76" rx="12" ry="20" fill="#fff"/><circle cx="60" cy="42" r="24" fill="#2b2b2b"/><ellipse cx="60" cy="30" rx="7" ry="13" fill="#fff"/><circle cx="50" cy="42" r="4.5" fill="#fff"/><circle cx="70" cy="42" r="4.5" fill="#fff"/><circle cx="50" cy="43" r="2.2" fill="#2b2b2b"/><circle cx="70" cy="43" r="2.2" fill="#2b2b2b"/><ellipse cx="44" cy="52" rx="5" ry="3.5" fill="#f6b8cb"/><ellipse cx="76" cy="52" rx="5" ry="3.5" fill="#f6b8cb"/><ellipse cx="60" cy="54" rx="4.5" ry="3.5" fill="#e58aa5"/><path d="M54 58 Q60 63 66 58" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M78 22 L96 12 L94 32 Z" fill="#e58aa5"/><path d="M78 22 L96 32 L76 34 Z" fill="#e58aa5"/><circle cx="79" cy="23" r="4" fill="#b23a5f"/><rect x="42" y="62" width="36" height="9" rx="4.5" fill="#7fa07a"/><rect x="54" y="62" width="12" height="16" rx="4" fill="#7fa07a"/></svg>`;
   show(`
-  <div class="card"><h1>Welcome to Montileone Academy</h1>
-  <p>Real homeschool lessons for 2nd grade — Math, Reading &amp; Writing, Science, and Social Studies, 180 days. <b>$14.99 per student, per month.</b> Each student gets their own login, and their lessons, grades, and progress are tracked separately.</p>
-  <p>New families get a <b>3-day free trial</b> for each student.</p></div>
+  <div class="mascot-strip"><span class="mascot-img" aria-hidden="true">${snarky}</span><div><h2>Meet Snarky — the skunk in charge of morale</h2><p>Every school needs a mascot with opinions. Snarky cheers kids on in every lesson and celebrates every score. Pink bow, sage scarf, zero tolerance for boring schoolwork.</p><div class="mascot-chips"><span>Big pink bow</span><span>Bigger tail</span><span>Biggest encouragement</span><span>Retake cheerleader</span></div></div></div>
+  <div class="card gingham"><div class="hero"><h1>Welcome to <span class="accent">Montileone Academy</span></h1>
+  <p class="lede">Real homeschool lessons for 2nd grade — Math, Reading &amp; Writing, Science, and Social Studies, 180 days, taught in place of a teacher.</p>
+  <ul class="hero-points">
+    <li><span class="dot">✓</span><span><strong>Full scope, no gaps:</strong> 9 units per subject — 36 units a year — following Common Core Math and Reading &amp; Writing, NGSS Science, and the standard Social Studies sequence.</span></li>
+    <li><span class="dot">✓</span><span><strong>Every lesson teaches first:</strong> the standard it covers, key words, step-by-step teaching written for 2nd grade, a worked example, and the mistake to watch for.</span></li>
+    <li><span class="dot">✓</span><span><strong>Mastery, not just grades:</strong> practice, Friday quizzes, and unit tests written for 2nd grade. Score under 80% and the app gives a reteach path and a fresh retake.</span></li>
+  </ul>
+  <p><b>$14.99 per student, per month.</b> Each student gets their own login, and their lessons, grades, and progress are tracked separately. New families get a <b>3-day free trial</b> for each student.</p></div></div>
   <div class="card"><h2>Parent sign up / sign in</h2><div id="perr"></div>
     <label>Your name</label><input id="pname" placeholder="Joanie Montileone">
     <label>Email</label><input id="pemail" type="email" placeholder="you@example.com">
@@ -84,8 +91,9 @@ function studentCard(s, cfg) {
   <div id="pay-${s.id}"></div>
   <button onclick="subscribe(${s.id})">Subscribe this student — $14.99/month (PayPal)</button>
   <button class="ghost" onclick="viewProgress(${s.id})">See ${esc(s.name)}'s grades &amp; progress</button>
+  <button class="ghost" onclick="viewDays(${s.id})">See ${esc(s.name)}'s school days</button>
   <button class="ghost" onclick="removeStudent(${s.id}, '${esc(s.name)}')">Remove student</button>
-  <div id="prog-${s.id}"></div></div>`;
+  <div id="prog-${s.id}"></div><div id="days-${s.id}"></div></div>`;
 }
 window.addStudent = async () => {
   try { await api('/api/parent/students', { method: 'POST', body: JSON.stringify({ name: val('stname'), username: val('stuser'), password: val('stpass') }) }); parentDash(); }
@@ -123,10 +131,20 @@ window.confirmSub = async (studentId) => {
     parentDash();
   } catch (e) { document.getElementById('pay-' + studentId).innerHTML = msg(esc(e.message)); }
 };
+window.viewDays = async (id) => {
+  const box = document.getElementById('days-' + id);
+  const d = await api('/api/parent/students/' + id + '/days');
+  const done = new Set(d.dayCompletions.map(x => x.day));
+  const weeks = [];
+  for (let w = 1; w <= 36; w++) weeks.push(d.days.slice((w - 1) * 5, w * 5));
+  box.innerHTML = `<div class="card"><h3>${esc(d.student.name)} — ${d.daysCompleted} of 180 school days done</h3>
+  <p>Days are open in any order — your child can open any day not yet marked done, and finished days can still be revisited. Only your child marks a day done, from their own login.</p>
+  ${weeks.map(wk => `<p><b>Week ${wk[0].week} (Days ${wk[0].day}–${wk[4].day}):</b> ${wk.map(day => 'Day ' + day.day + (done.has(day.day) ? ' ✓' : '')).join(', ')}</p>`).join('')}</div>`;
+};
 window.viewProgress = async (id) => {
   const box = document.getElementById('prog-' + id);
   const d = await api('/api/parent/students/' + id + '/progress');
-  box.innerHTML = `<div class="card"><h3>${esc(d.student.name)} — ${d.unitsCompleted} of ${d.totalUnits} units done</h3>
+  box.innerHTML = `<div class="card"><h3>${esc(d.student.name)} — ${d.unitsCompleted} of ${d.totalUnits} units done &middot; ${d.daysCompleted || 0} of 180 school days done</h3>
   <h3>Unit tests</h3>${d.tests.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Score</th><th>Grade</th><th>Passed (70%+)</th></tr>' + d.tests.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${t.percent}%</td><td>${esc(t.letter)}</td><td>${t.passed ? 'Yes' : 'Not yet'}</td></tr>`).join('') + '</table>' : '<p>No unit tests taken yet.</p>'}
   <h3>Practice &amp; quizzes (best attempt)</h3>${d.activities.length ? '<table><tr><th>Subject</th><th>Unit</th><th>Activity</th><th>Score</th></tr>' + d.activities.map(t => `<tr><td>${esc(t.subject)}</td><td>${t.unit}</td><td>${esc(t.activity)}</td><td>${t.percent}% (${esc(t.letter)})</td></tr>`).join('') + '</table>' : '<p>Nothing yet.</p>'}
   <h3>Reading log</h3>${d.reading.length ? '<p>' + d.reading.map(r => esc(r.title)).join(', ') + '</p>' : '<p>No books logged yet.</p>'}</div>`;
@@ -141,15 +159,52 @@ async function studentDash() {
   const banner = a.allowed
     ? (a.reason === 'trial' ? msg('You are on your free trial until ' + new Date(a.trialEndsAt).toLocaleDateString() + '. After that, a parent subscribes you for $14.99/month.', 'ok') : msg('Subscribed — have fun learning!', 'ok'))
     : msg('Your free trial has ended. Ask a parent to subscribe you for $14.99/month to keep going.');
-  show(`<div class="card"><h1>Hi, ${esc(me.student.name)}!</h1><p>2nd Grade — pick a subject and a unit to start.</p>${banner}
-  <p><span class="pill">${progress.unitsCompleted} of ${progress.totalUnits} units done</span></p>
-  <div class="tabs"><button onclick="studentDash()">Lessons</button><button onclick="gradesHub()">My grades</button><button onclick="readingView()">Reading shelf</button><button onclick="handwritingView()">Handwriting</button></div></div>
+  show(`<div class="card"><h1>Hi, ${esc(me.student.name)}!</h1><p>2nd Grade — pick a subject and a unit to start, or follow the school days from Day 1 to Day 180. Any day you haven't finished yet is open — you don't have to do them in order.</p>${banner}
+  <p><span class="pill">${progress.unitsCompleted} of ${progress.totalUnits} units done</span><span class="pill">${progress.daysCompleted || 0} of 180 school days done</span></p>
+  <div class="tabs"><button onclick="studentDash()">Lessons</button><button onclick="dayPlan()">School days</button><button onclick="gradesHub()">My grades</button><button onclick="readingView()">Reading shelf</button><button onclick="handwritingView()">Handwriting</button></div></div>
   <div id="lessons">${overview.subjects.map(s => `<div class="card"><h2>${esc(s.label)}</h2><div class="grid">${s.units.map(u => {
     const done = progress.completions.some(c => c.subject === s.subject && c.unit === u.unit);
     const test = progress.tests.find(t => t.subject === s.subject && t.unit === u.unit);
     return `<div class="tile" onclick="openUnit('${s.subject}', ${u.unit})"><b>Unit ${u.unit}: ${esc(u.title)}</b><span>${esc(u.strand)} &middot; ${esc(u.weeks)}</span><br><span>${done ? '✓ Done' : 'Not done yet'}${test ? ' &middot; Test: ' + test.percent + '%' : ''}</span></div>`;
   }).join('')}</div></div>`).join('')}</div>`);
 }
+// ---------- school days: Day 1–180 ----------
+// Honest note shown to students: each day's lessons come from the unit
+// active on that day (a unit covers 20 school days, 4 weeks), at that
+// week's teaching. Days share their unit's practice, quiz, and test.
+let daysData = null;
+async function loadDays() { daysData = await api('/api/days'); return daysData; }
+window.dayPlan = async () => {
+  progress = await api('/api/me/progress');
+  const d = await loadDays();
+  const done = new Set(d.dayCompletions.map(x => x.day));
+  const weeks = [];
+  for (let w = 1; w <= 36; w++) weeks.push(d.days.slice((w - 1) * 5, w * 5));
+  show(`<div class="card"><h1>School days — Day 1 to Day 180</h1>
+  <p>Pick any day you haven't finished yet — you don't have to do them in order. A finished day stays finished, and you can always go back and retake it. Each day has one lesson in each subject, from the unit for that part of the year.</p>
+  <p><span class="pill">${d.daysCompleted} of 180 school days done</span></p>
+  <button onclick="studentDash()">Back to lessons</button></div>
+  ${weeks.map(wk => `<div class="card"><h2>Week ${wk[0].week} — Days ${wk[0].day}–${wk[4].day}</h2><div class="grid">${wk.map(day => `<div class="tile" onclick="openDay(${day.day})"><b>Day ${day.day}</b><span>Unit ${day.unit} &middot; Week ${day.weekInUnit} of the unit</span><br><span>${day.lessons.map(l => esc(l.label) + ': ' + esc(l.title)).join('<br>')}</span><br><span>${done.has(day.day) ? '✓ Done' : 'Not done yet'}</span></div>`).join('')}</div></div>`).join('')}`);
+};
+window.openDay = async (dayNo) => {
+  const d = daysData || await loadDays();
+  const day = d.days.find(x => x.day === dayNo);
+  if (!day) return;
+  const done = new Set(d.dayCompletions.map(x => x.day));
+  show(`<div class="card"><button onclick="dayPlan()">← Back to school days</button>
+  <h1>Day ${day.day} — Week ${day.week} of the year</h1>
+  <p>Unit ${day.unit} &middot; Week ${day.weekInUnit} of this unit. ${done.has(day.day) ? '✓ This day is marked done — you can still redo any lesson below.' : 'Not done yet — open any lesson below, in any order.'}</p>
+  ${day.lessons.map(l => `<div class="card"><h2>${esc(l.label)}</h2><p><b>Unit ${l.unit}: ${esc(l.title)}</b> &middot; ${esc(l.strand)}</p><button onclick="openUnit('${l.subject}', ${l.unit}, ${day.weekInUnit})">Open this lesson</button></div>`).join('')}
+  ${done.has(day.day) ? '' : '<button class="sage" onclick="markDayDone(' + day.day + ')">Mark Day ' + day.day + ' done</button>'}
+  <div id="daydone"></div></div>`);
+};
+window.markDayDone = async (dayNo) => {
+  await api('/api/day/' + dayNo + '/complete', { method: 'POST' });
+  document.getElementById('daydone').innerHTML = msg('Day ' + dayNo + ' marked done — nice work!', 'ok');
+  progress = await api('/api/me/progress');
+  daysData = await loadDays();
+  openDay(dayNo);
+};
 window.gradesHub = async () => {
   progress = await api('/api/me/progress');
   show(`<div class="card"><h1>My grades</h1><p>Best attempt counts. You can always retake — practice makes it stick.</p>
@@ -169,15 +224,18 @@ window.handwritingView = () => {
   ${overview.handwriting.sheets.map(s => `<div class="card"><h3>${esc(s.title)} (${esc(s.style)})</h3><p>${esc(s.intro)}</p>${(s.lines || []).map(l => `<p style="font-family:cursive;font-size:20px;border-bottom:1px solid #ccc;padding:6px 0">${esc(l.text || l.line || '')}</p>`).join('')}</div>`).join('')}</div>`);
 };
 
-window.openUnit = async (subject, unit) => {
+window.openUnit = async (subject, unit, weekInUnit) => {
   try {
     current = await api('/api/unit/' + subject + '/' + unit);
   } catch (e) { show(msg(esc(e.message)) + '<p><button onclick="studentDash()">Back to lessons</button></p>'); return; }
   const t = current.teach;
+  const wt = (weekInUnit && t.weeklyTeach && t.weeklyTeach[weekInUnit - 1]) ? t.weeklyTeach[weekInUnit - 1] : null;
+  const weekHtml = wt ? `<div class="card gingham"><h3>This week's teaching — Week ${weekInUnit} of this unit</h3>${wt.greeting ? '<p><i>' + esc(wt.greeting) + '</i></p>' : ''}${(wt.learnAbout || []).map(p => '<p>' + esc(p) + '</p>').join('')}${(wt.keyIdeas || []).map(k => '<p><b>' + esc(k.term) + ':</b> ' + esc(k.meaning) + '</p>').join('')}</div>` : '';
   const sectionHtml = (t.sections || []).map(s => `<h3>${esc(s.heading)}</h3>${(s.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('')}${s.example ? '<p><i>' + esc(s.example) + '</i></p>' : ''}`).join('');
   const exHtml = (t.workedExamples || []).map(e => `<div class="card"><h3>${esc(e.title || e.heading || 'Worked example')}</h3>${e.visual && e.visual.caption ? '<p><i>' + esc(e.visual.caption) + '</i></p>' : ''}${(e.steps || []).map(s => '<p>' + esc(s) + '</p>').join('')}${e.answer ? '<p><b>' + esc(e.answer) + '</b></p>' : ''}</div>`).join('');
   show(`<div class="card"><button onclick="studentDash()">← Back to lessons</button>
   <h1>Unit ${current.unit}: ${esc(current.title)}</h1><p><span class="pill">${esc(current.label)}</span><span class="pill">${esc(current.strand)}</span><span class="pill">${esc(current.days)}</span></p>
+  ${weekHtml}
   <p>${esc(t.intro)}</p>
   <h3>Key ideas</h3>${(t.keyIdeas || []).map(k => '<p><b>' + esc(k.term) + ':</b> ' + esc(k.meaning) + '</p>').join('')}
   ${sectionHtml}${exHtml}

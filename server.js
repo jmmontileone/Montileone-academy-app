@@ -39,6 +39,35 @@ function letterGrade(pct) {
   return 'Keep practicing';
 }
 
+// ---- Day 1–180 plan (honest mapping, no invented lessons) ----
+// The content has 36 units (9 per subject), and every unit covers exactly
+// 20 school days: Unit n = Days (n-1)*20+1 … n*20, taught over 4 weeks
+// (weeklyTeach[0..3], one entry per 5-day week). A school day therefore
+// shows one lesson per subject — the unit active on that day, at that
+// week's teaching — and shares that unit's practice/quiz/tap/test sets.
+// There are no separate per-day question sets in the content.
+function dayInfo(day) {
+  const d = Number(day);
+  const unit = Math.ceil(d / 20);
+  const inUnit = ((d - 1) % 20) + 1; // 1–20 within the unit
+  const weekInUnit = Math.ceil(inUnit / 5); // 1–4
+  const weekday = ((d - 1) % 5) + 1; // 1–5 (Mon–Fri)
+  const week = Math.ceil(d / 5); // 1–36, week of the school year
+  const lessons = CONTENT.subjects.map(s => {
+    const u = s.units.find(x => x.unit === unit);
+    return { subject: s.subject, label: SUBJECT_LABELS[s.subject], unit, title: u.title, strand: u.strand, weeks: u.weeks, days: u.days };
+  });
+  return { day: d, unit, weekInUnit, weekday, week, lessons };
+}
+function daysPlan() {
+  const out = [];
+  for (let d = 1; d <= 180; d++) out.push(dayInfo(d));
+  return out;
+}
+function dayCompletionsFor(studentId) {
+  return db.prepare('SELECT day, completed_at FROM day_completions WHERE student_id = ? ORDER BY day').all(studentId);
+}
+
 // ---- database ----
 const DATA_DIR = path.join(__dirname, 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -66,6 +95,10 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 CREATE TABLE IF NOT EXISTS completions (
   student_id INTEGER NOT NULL, subject TEXT NOT NULL, unit INTEGER NOT NULL,
   completed_at TEXT NOT NULL, PRIMARY KEY (student_id, subject, unit)
+);
+CREATE TABLE IF NOT EXISTS day_completions (
+  student_id INTEGER NOT NULL, day INTEGER NOT NULL,
+  completed_at TEXT NOT NULL, PRIMARY KEY (student_id, day)
 );
 CREATE TABLE IF NOT EXISTS activity_results (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -214,6 +247,7 @@ app.delete('/api/parent/students/:id', requireParent, (req, res) => {
   db.prepare('DELETE FROM test_results WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM activity_results WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM completions WHERE student_id = ?').run(id);
+  db.prepare('DELETE FROM day_completions WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM subscriptions WHERE student_id = ?').run(id);
   db.prepare('DELETE FROM students WHERE id = ?').run(id);
   res.json({ ok: true });
@@ -225,15 +259,23 @@ function progressFor(studentId) {
   const activities = db.prepare('SELECT subject, unit, activity, score, total, percent, letter, created_at FROM activity_results WHERE student_id = ? ORDER BY subject, unit, activity').all(studentId);
   const tests = db.prepare('SELECT subject, unit, score, total, percent, letter, passed, created_at FROM test_results WHERE student_id = ? ORDER BY subject, unit').all(studentId);
   const reading = db.prepare('SELECT item_key, title, logged_at FROM reading_log WHERE student_id = ? ORDER BY logged_at DESC').all(studentId);
+  const dayCompletions = dayCompletionsFor(studentId);
   const totalUnits = 36;
   const doneUnits = new Set(completions.map(c => c.subject + ':' + c.unit)).size;
-  return { completions, activities, tests, reading, unitsCompleted: doneUnits, totalUnits };
+  return { completions, activities, tests, reading, unitsCompleted: doneUnits, totalUnits, dayCompletions, daysCompleted: dayCompletions.length, totalDays: 180 };
 }
 app.get('/api/parent/students/:id/progress', requireParent, (req, res) => {
   const id = Number(req.params.id);
   const s = db.prepare('SELECT id, name, username, grade FROM students WHERE id = ? AND parent_id = ?').get(id, req.session.parentId);
   if (!s) return res.status(404).json({ error: 'Student not found.' });
   res.json({ student: s, ...progressFor(id) });
+});
+// Parent view of one student's Day 1–180 plan (read-only: only the student marks days done).
+app.get('/api/parent/students/:id/days', requireParent, (req, res) => {
+  const id = Number(req.params.id);
+  const s = db.prepare('SELECT id, name, username, grade FROM students WHERE id = ? AND parent_id = ?').get(id, req.session.parentId);
+  if (!s) return res.status(404).json({ error: 'Student not found.' });
+  res.json({ student: s, days: daysPlan(), dayCompletions: dayCompletionsFor(id), daysCompleted: dayCompletionsFor(id).length, totalDays: 180 });
 });
 
 // ---- student: lessons, quizzes, tests (answers never leave the server) ----
@@ -334,6 +376,22 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, (req, res) => {
 });
 app.get('/api/me/progress', requireStudent, (req, res) => {
   res.json({ studentId: req.session.studentId, access: studentAccess(req.session.studentId), ...progressFor(req.session.studentId) });
+});
+// Day 1–180 plan for the signed-in student. Every day is open —
+// no sequential lock: a student may open any day not yet marked complete.
+app.get('/api/days', requireStudent, (req, res) => {
+  res.json({ days: daysPlan(), dayCompletions: dayCompletionsFor(req.session.studentId), daysCompleted: dayCompletionsFor(req.session.studentId).length, totalDays: 180 });
+});
+// Mark one school day done for the signed-in student. Completed days stay
+// marked and can still be revisited and retaken — this only records the day.
+app.post('/api/day/:day/complete', requireStudent, (req, res) => {
+  const day = Number(req.params.day);
+  if (!Number.isInteger(day) || day < 1 || day > 180) return res.status(400).json({ error: 'Day must be between 1 and 180.' });
+  const access = studentAccess(req.session.studentId);
+  if (!access.allowed) return res.status(402).json({ error: 'This student’s free trial has ended. A parent needs to subscribe ($14.99/month) to keep going.', reason: access.reason });
+  db.prepare('INSERT OR IGNORE INTO day_completions (student_id, day, completed_at) VALUES (?, ?, ?)')
+    .run(req.session.studentId, day, nowIso());
+  res.json({ ok: true, day });
 });
 app.post('/api/me/reading', requireStudent, (req, res) => {
   const { itemKey, title } = req.body || {};
