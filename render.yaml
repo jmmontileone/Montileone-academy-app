@@ -1,0 +1,21 @@
+# Render free tier — no card required for a free web service.
+services:
+  - type: web
+    name: montileone-academy-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PAYPAL_MODE
+        value: sandbox
+      # PayPal (fill in the Render dashboard — never commit secrets here):
+      # - key: PAYPAL_CLIENT_ID
+      # - key: PAYPAL_CLIENT_SECRET
+      # - key: PAYPAL_PLAN_ID        # PayPal Subscriptions plan for $14.99/month, if using the API flow
+      # - key: PAYPAL_SUBSCRIBE_URL  # OR a PayPal Subscriptions payment link, e.g. https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=...
+      # - key: PUBLIC_URL            # e.g. https://montileone-academy-app.onrender.com
