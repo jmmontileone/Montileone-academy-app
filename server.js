@@ -1,6 +1,6 @@
-// Montileone Academy — Grade 2 MVP
+// Montileone Academy — Grades 2, 3, and 4
 // Real app: parent signup, per-student logins, per-student progress/grades,
-// Grade 2 lessons/quizzes/tests from the exported content, PayPal $14.99/student/month.
+// lessons/quizzes/tests from the per-grade exported content, PayPal $14.99/student/month.
 // Stripe is NOT used (account locked out Dec 2026). Free tier: Render web service,
 // SQLite file database (data/app.db). Sessions are in-memory in this MVP —
 // a server restart logs everyone out (they just sign in again); move to a
@@ -22,14 +22,22 @@ const PASS_PERCENT = 70;
 const MASTERY_PERCENT = 80;
 
 // ---- content ----
-const CONTENT = JSON.parse(fs.readFileSync(path.join(__dirname, 'server', 'grade2-content.json'), 'utf8'));
-const SUBJECTS = {};
-for (const s of CONTENT.subjects) SUBJECTS[s.subject] = s;
+// One content file per grade. Every content lookup is keyed by the
+// signed-in student's grade, so a student only ever sees their own grade.
+const GRADES = ['2', '3', '4'];
+const CONTENTS = {};
+for (const g of GRADES) CONTENTS[g] = JSON.parse(fs.readFileSync(path.join(__dirname, 'server', 'grade' + g + '-content.json'), 'utf8'));
+function contentFor(grade) { return CONTENTS[GRADES.includes(String(grade)) ? String(grade) : '2']; }
+function gradeLabel(grade) { return contentFor(grade).gradeLabel; }
 const SUBJECT_LABELS = { math: 'Math', ela: 'Reading & Writing', science: 'Science', social: 'Social Studies' };
-function getUnit(subject, unitNo) {
-  const s = SUBJECTS[subject];
+function getUnit(subject, unitNo, grade) {
+  const s = contentFor(grade).subjects.find(x => x.subject === subject);
   if (!s) return null;
   return s.units.find(u => u.unit === Number(unitNo)) || null;
+}
+function studentGrade(studentId) {
+  const s = db.prepare('SELECT grade FROM students WHERE id = ?').get(studentId);
+  return s ? s.grade : '2';
 }
 function letterGrade(pct) {
   if (pct >= 90) return 'A';
@@ -46,22 +54,22 @@ function letterGrade(pct) {
 // shows one lesson per subject — the unit active on that day, at that
 // week's teaching — and shares that unit's practice/quiz/tap/test sets.
 // There are no separate per-day question sets in the content.
-function dayInfo(day) {
+function dayInfo(day, grade) {
   const d = Number(day);
   const unit = Math.ceil(d / 20);
   const inUnit = ((d - 1) % 20) + 1; // 1–20 within the unit
   const weekInUnit = Math.ceil(inUnit / 5); // 1–4
   const weekday = ((d - 1) % 5) + 1; // 1–5 (Mon–Fri)
   const week = Math.ceil(d / 5); // 1–36, week of the school year
-  const lessons = CONTENT.subjects.map(s => {
+  const lessons = contentFor(grade).subjects.map(s => {
     const u = s.units.find(x => x.unit === unit);
     return { subject: s.subject, label: SUBJECT_LABELS[s.subject], unit, title: u.title, strand: u.strand, weeks: u.weeks, days: u.days };
   });
   return { day: d, unit, weekInUnit, weekday, week, lessons };
 }
-function daysPlan() {
+function daysPlan(grade) {
   const out = [];
-  for (let d = 1; d <= 180; d++) out.push(dayInfo(d));
+  for (let d = 1; d <= 180; d++) out.push(dayInfo(d, grade));
   return out;
 }
 function dayCompletionsFor(studentId) {
@@ -238,17 +246,20 @@ app.get('/api/parent/students', requireParent, (req, res) => {
   res.json({ students: out, price: PRICE_LABEL, priceCents: PRICE_CENTS });
 });
 app.post('/api/parent/students', requireParent, asyncH(async (req, res) => {
-  const { name, username, password } = req.body || {};
+  const { name, username, password, grade } = req.body || {};
   if (!name || !username || !password || String(password).length < 4)
     return res.status(400).json({ error: 'Each student needs a name, a username, and a password (at least 4 characters).' });
+  // Grade must be one we have content for; anything missing/invalid falls
+  // back to '2' so older clients keep working.
+  const studentGradeValue = GRADES.includes(String(grade)) ? String(grade) : '2';
   const { salt, hash } = hashPassword(String(password));
   try {
     const r = db.prepare('INSERT INTO students (parent_id, name, username, salt, password_hash, grade, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .run(req.session.parentId, String(name).trim(), String(username).trim().toLowerCase(), salt, hash, '2', nowIso());
+      .run(req.session.parentId, String(name).trim(), String(username).trim().toLowerCase(), salt, hash, studentGradeValue, nowIso());
     const studentId = Number(r.lastInsertRowid);
     db.prepare('INSERT INTO subscriptions (student_id, status, amount_cents, started_at, updated_at) VALUES (?, ?, ?, ?, ?)')
       .run(studentId, 'trial', PRICE_CENTS, nowIso(), nowIso());
-    res.json({ ok: true, student: { id: studentId, name: String(name).trim(), username: String(username).trim().toLowerCase(), grade: '2' } });
+    res.json({ ok: true, student: { id: studentId, name: String(name).trim(), username: String(username).trim().toLowerCase(), grade: studentGradeValue } });
   } catch (e) {
     if (String(e.message).includes('UNIQUE')) return res.status(400).json({ error: 'That student username is already taken. Pick a different one.' });
     throw e;
@@ -291,7 +302,7 @@ app.get('/api/parent/students/:id/days', requireParent, (req, res) => {
   const id = Number(req.params.id);
   const s = db.prepare('SELECT id, name, username, grade FROM students WHERE id = ? AND parent_id = ?').get(id, req.session.parentId);
   if (!s) return res.status(404).json({ error: 'Student not found.' });
-  res.json({ student: s, days: daysPlan(), dayCompletions: dayCompletionsFor(id), daysCompleted: dayCompletionsFor(id).length, totalDays: 180 });
+  res.json({ student: s, days: daysPlan(s.grade), dayCompletions: dayCompletionsFor(id), daysCompleted: dayCompletionsFor(id).length, totalDays: 180 });
 });
 
 // ---- student: lessons, quizzes, tests (answers never leave the server) ----
@@ -304,19 +315,20 @@ function stripQuiz(activity) {
   };
 }
 app.get('/api/content/overview', requireStudent, (req, res) => {
+  const content = contentFor(studentGrade(req.session.studentId));
   res.json({
-    grade: CONTENT.gradeLabel,
-    subjects: CONTENT.subjects.map(s => ({
+    grade: content.gradeLabel,
+    subjects: content.subjects.map(s => ({
       subject: s.subject, label: s.label,
       units: s.units.map(u => ({ unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus })),
     })),
-    readingShelf: CONTENT.readingShelf,
-    handwriting: CONTENT.handwriting,
+    readingShelf: content.readingShelf,
+    handwriting: content.handwriting,
     price: PRICE_LABEL,
   });
 });
 app.get('/api/unit/:subject/:unit', requireStudent, (req, res) => {
-  const u = getUnit(req.params.subject, req.params.unit);
+  const u = getUnit(req.params.subject, req.params.unit, studentGrade(req.session.studentId));
   if (!u) return res.status(404).json({ error: 'Unit not found.' });
   const access = studentAccess(req.session.studentId);
   if (!access.allowed) return res.status(402).json({ error: 'This student’s free trial has ended. A parent needs to subscribe ($14.99/month) to keep going.', reason: access.reason });
@@ -332,7 +344,7 @@ app.get('/api/unit/:subject/:unit', requireStudent, (req, res) => {
   });
 });
 app.post('/api/unit/:subject/:unit/complete', requireStudent, (req, res) => {
-  const u = getUnit(req.params.subject, req.params.unit);
+  const u = getUnit(req.params.subject, req.params.unit, studentGrade(req.session.studentId));
   if (!u) return res.status(404).json({ error: 'Unit not found.' });
   db.prepare('INSERT OR IGNORE INTO completions (student_id, subject, unit, completed_at) VALUES (?, ?, ?, ?)')
     .run(req.session.studentId, req.params.subject, u.unit, nowIso());
@@ -340,7 +352,7 @@ app.post('/api/unit/:subject/:unit/complete', requireStudent, (req, res) => {
 });
 // Grade an activity server-side; best attempt is kept, retakes always allowed.
 app.post('/api/unit/:subject/:unit/submit', requireStudent, (req, res) => {
-  const u = getUnit(req.params.subject, req.params.unit);
+  const u = getUnit(req.params.subject, req.params.unit, studentGrade(req.session.studentId));
   if (!u) return res.status(404).json({ error: 'Unit not found.' });
   const { activity, answers, selected } = req.body || {};
   const map = { practice: u.practice, fridayQuiz: u.fridayQuiz, tapActivity: u.tapActivity, reteachPractice: u.reteachPractice, unitTest: u.unitTest };
@@ -391,12 +403,13 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, (req, res) => {
   res.json({ ok: true, score, total, percent, letter, bestPercent: saved.percent, feedback });
 });
 app.get('/api/me/progress', requireStudent, (req, res) => {
-  res.json({ studentId: req.session.studentId, access: studentAccess(req.session.studentId), ...progressFor(req.session.studentId) });
+  const g = studentGrade(req.session.studentId);
+  res.json({ studentId: req.session.studentId, grade: g, gradeLabel: gradeLabel(g), access: studentAccess(req.session.studentId), ...progressFor(req.session.studentId) });
 });
 // Day 1–180 plan for the signed-in student. Every day is open —
 // no sequential lock: a student may open any day not yet marked complete.
 app.get('/api/days', requireStudent, (req, res) => {
-  res.json({ days: daysPlan(), dayCompletions: dayCompletionsFor(req.session.studentId), daysCompleted: dayCompletionsFor(req.session.studentId).length, totalDays: 180 });
+  res.json({ days: daysPlan(studentGrade(req.session.studentId)), dayCompletions: dayCompletionsFor(req.session.studentId), daysCompleted: dayCompletionsFor(req.session.studentId).length, totalDays: 180 });
 });
 // Mark one school day done for the signed-in student. Completed days stay
 // marked and can still be revisited and retaken — this only records the day.
@@ -522,7 +535,7 @@ app.post('/api/paypal/confirm-subscription', requireParent, asyncH(async (req, r
   res.json({ ok: true, status, firstChargeAt, verified: true });
 }));
 
-app.get('/api/health', (req, res) => res.json({ ok: true, grade: '2', price: PRICE_LABEL }));
+app.get('/api/health', (req, res) => res.json({ ok: true, grades: ['2', '3', '4'], price: PRICE_LABEL }));
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Something went wrong. Please try again.' }); });
 
-app.listen(PORT, () => console.log('Montileone Academy Grade 2 MVP listening on port ' + PORT));
+app.listen(PORT, () => console.log('Montileone Academy (Grades 2-4) listening on port ' + PORT));

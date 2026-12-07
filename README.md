@@ -1,15 +1,23 @@
-# Montileone Academy — real app MVP (Grade 2)
+# Montileone Academy — real app (Grades 2, 3, and 4)
 
-A real, chargeable homeschool app for 2nd grade, rebuilt outside Muse from the
-Grade 2 content export (`server/grade2-content.json`, 36 units: 9 each Math,
-Reading & Writing, Science, Social Studies — teaching text, worked examples,
-practice, tap games, Friday quizzes, unit tests, handwriting sheets, reading shelf).
+A real, chargeable homeschool app for Grades 2, 3, and 4, rebuilt outside Muse
+from the per-grade content exports (`server/grade2-content.json`,
+`server/grade3-content.json`, `server/grade4-content.json` — each 36 units:
+9 each Math, Reading & Writing, Science, Social Studies — teaching text,
+worked examples, practice, tap games, Friday quizzes, unit tests,
+handwriting sheets, reading shelf). Each student is enrolled in one grade and
+only ever sees that grade's lessons, days, reading shelf, and handwriting.
+
+The reading shelf links each book to its own Project Gutenberg page
+(`gutenbergUrl` in the content files); there are no Internet Archive links
+in this app.
 
 ## What it does
 
 - **Parent signup / sign in** — a parent creates one account.
 - **Per-student logins** — the parent adds each child with their own username
-  and password. Students sign in separately.
+  and password, picking 2nd, 3rd, or 4th Grade for that student. Students sign
+  in separately and only see their own grade's content.
 - **Separate progress & grades per student** — completions, practice/quiz
   results, unit tests, and reading log are all keyed by student id. Best
   attempt counts; retakes are always allowed. Unit tests pass at 70%,
@@ -64,7 +72,7 @@ Data lives in `data/app.db` (SQLite, created on first run). It is git-ignored.
 
 ## Still missing (not in this MVP)
 
-- Grades K, 1, 3–12 (only Grade 2 content is in this repo).
+- Grades K, 1, 5–12 (only Grades 2, 3, and 4 content are in this repo).
 - Language add-ons (Spanish/German/Latin) — Grade 2 has none.
 - Email/password reset, persistent sessions across server restarts (sessions
   are in-memory here; a restart just signs everyone out), and a persistent
@@ -73,3 +81,8 @@ Data lives in `data/app.db` (SQLite, created on first run). It is git-ignored.
   Before real paying families rely on it, move the database to Render's free
   Postgres (note: free Postgres expires after 30 days) or a paid Postgres.
 - Real PayPal plan/link — see above; nothing is connected yet.
+- **PayPal plan name:** the live PayPal plan is still named
+  "Montileone Academy Grade 2 — Monthly" (Plan ID
+  P-6E334715GK140042GNMLONSQ) and is used for Grade 3 and Grade 4 students
+  too, at the same $14.99/student/month. Joanie still needs to decide whether
+  to create separate Grade 3 / Grade 4 plans — no new plan was created here.

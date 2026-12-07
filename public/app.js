@@ -30,11 +30,12 @@ async function landing() {
   show(`
   <div class="mascot-strip"><span class="mascot-img" aria-hidden="true">${snarky}</span><div><h2>Meet Snarky — the skunk in charge of morale</h2><p>Every school needs a mascot with opinions. Snarky cheers kids on in every lesson and celebrates every score. Pink bow, sage scarf, zero tolerance for boring schoolwork.</p><div class="mascot-chips"><span>Big pink bow</span><span>Bigger tail</span><span>Biggest encouragement</span><span>Retake cheerleader</span></div></div></div>
   <div class="card gingham"><div class="hero"><h1>Welcome to <span class="accent">Montileone Academy</span></h1>
-  <p class="lede">Real homeschool lessons for 2nd grade — Math, Reading &amp; Writing, Science, and Social Studies, 180 days, taught in place of a teacher.</p>
+  <p class="lede">Real homeschool lessons for Grades 2, 3, and 4 — Math, Reading &amp; Writing, Science, and Social Studies, 180 days, taught in place of a teacher.</p>
+  <p><span class="pill">2nd Grade</span> <span class="pill">3rd Grade</span> <span class="pill">4th Grade</span></p>
   <ul class="hero-points">
     <li><span class="dot">✓</span><span><strong>Full scope, no gaps:</strong> 9 units per subject — 36 units a year — following Common Core Math and Reading &amp; Writing, NGSS Science, and the standard Social Studies sequence.</span></li>
-    <li><span class="dot">✓</span><span><strong>Every lesson teaches first:</strong> the standard it covers, key words, step-by-step teaching written for 2nd grade, a worked example, and the mistake to watch for.</span></li>
-    <li><span class="dot">✓</span><span><strong>Mastery, not just grades:</strong> practice, Friday quizzes, and unit tests written for 2nd grade. Score under 80% and the app gives a reteach path and a fresh retake.</span></li>
+    <li><span class="dot">✓</span><span><strong>Every lesson teaches first:</strong> the standard it covers, key words, step-by-step teaching written for your child's grade, a worked example, and the mistake to watch for.</span></li>
+    <li><span class="dot">✓</span><span><strong>Mastery, not just grades:</strong> practice, Friday quizzes, and unit tests written for your child's grade. Score under 80% and the app gives a reteach path and a fresh retake.</span></li>
   </ul>
   <p><b>$14.99 per student, per month.</b> Each student gets their own login, and their lessons, grades, and progress are tracked separately. New families get a <b>3-day free trial</b> for each student. You can subscribe during the trial — the first $14.99 charge waits until the trial ends.</p></div></div>
   <div class="card"><h2>Parent sign up / sign in</h2><div id="perr"></div>
@@ -77,9 +78,11 @@ async function parentDash() {
     <label>Student name</label><input id="stname" placeholder="Child's first name">
     <label>Student username (for their login)</label><input id="stuser" placeholder="e.g. alex2">
     <label>Student password</label><input id="stpass" type="password" placeholder="At least 4 characters">
+    <label>Grade</label><select id="stgrade"><option value="2" selected>2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option></select>
     <button onclick="addStudent()">Add student</button></div>
   ${data.students.map(s => studentCard(s, cfg)).join('') || '<div class="card">No students yet — add your first student above.</div>'}`);
 }
+const gradeLabel = g => ({ '2': '2nd Grade', '3': '3rd Grade', '4': '4th Grade' }[String(g)] || '2nd Grade');
 function studentCard(s, cfg) {
   const a = s.access;
   const sub = s.subscription;
@@ -91,7 +94,7 @@ function studentCard(s, cfg) {
   const earlyNote = (a.reason === 'trial' && !(sub && (sub.status === 'active' || sub.status === 'approved')))
     ? '<p>Subscribing now keeps the free trial — your first $14.99 charge is on ' + new Date(a.trialEndsAt).toLocaleDateString() + ', then $14.99/month after that.</p>' : '';
   return `<div class="card"><h2>${esc(s.name)}</h2>
-  <p><span class="pill">2nd Grade</span><span class="pill">Username: ${esc(s.username)}</span><span class="pill">${esc(status)}</span></p>
+  <p><span class="pill">${esc(gradeLabel(s.grade))}</span><span class="pill">Username: ${esc(s.username)}</span><span class="pill">${esc(status)}</span></p>
   ${earlyNote}
   <div id="pay-${s.id}"></div>
   <button onclick="subscribe(${s.id})">Subscribe this student — $14.99/month (PayPal)</button>
@@ -101,7 +104,7 @@ function studentCard(s, cfg) {
   <div id="prog-${s.id}"></div><div id="days-${s.id}"></div></div>`;
 }
 window.addStudent = async () => {
-  try { await api('/api/parent/students', { method: 'POST', body: JSON.stringify({ name: val('stname'), username: val('stuser'), password: val('stpass') }) }); parentDash(); }
+  try { await api('/api/parent/students', { method: 'POST', body: JSON.stringify({ name: val('stname'), username: val('stuser'), password: val('stpass'), grade: document.getElementById('stgrade').value }) }); parentDash(); }
   catch (e) { document.getElementById('aerr').innerHTML = msg(esc(e.message)); }
 };
 window.removeStudent = async (id, name) => {
@@ -172,7 +175,7 @@ async function studentDash() {
       : a.subscription && a.subscription.status === 'approved' ? msg('Subscribed — first $14.99 charge ' + (a.subscription.first_charge_at ? 'on ' + new Date(a.subscription.first_charge_at).toLocaleDateString() : 'when the free trial ends') + '. Have fun learning!', 'ok')
       : msg('Subscribed — have fun learning!', 'ok'))
     : msg('Your free trial has ended. Ask a parent to subscribe you for $14.99/month to keep going.');
-  show(`<div class="card"><h1>Hi, ${esc(me.student.name)}!</h1><p>2nd Grade — pick a subject and a unit to start, or follow the school days from Day 1 to Day 180. Any day you haven't finished yet is open — you don't have to do them in order.</p>${banner}
+  show(`<div class="card"><h1>Hi, ${esc(me.student.name)}!</h1><p>${esc(overview.grade)} — pick a subject and a unit to start, or follow the school days from Day 1 to Day 180. Any day you haven't finished yet is open — you don't have to do them in order.</p>${banner}
   <p><span class="pill">${progress.unitsCompleted} of ${progress.totalUnits} units done</span><span class="pill">${progress.daysCompleted || 0} of 180 school days done</span></p>
   <div class="tabs"><button onclick="studentDash()">Lessons</button><button onclick="dayPlan()">School days</button><button onclick="gradesHub()">My grades</button><button onclick="readingView()">Reading shelf</button><button onclick="handwritingView()">Handwriting</button></div></div>
   <div id="lessons">${overview.subjects.map(s => `<div class="card"><h2>${esc(s.label)}</h2><div class="grid">${s.units.map(u => {
@@ -228,7 +231,7 @@ window.gradesHub = async () => {
 window.readingView = async () => {
   progress = await api('/api/me/progress');
   show(`<div class="card"><h1>Reading shelf</h1><p>Reading is just for fun — it is never graded. Tap “I read it” to add a book to your log.</p><button onclick="studentDash()">Back to lessons</button>
-  ${overview.readingShelf.map(b => `<div class="card"><h3>${esc(b.title)} (${b.year})</h3><p><i>${esc(b.author)}</i> — ${esc(b.kind)}</p><p>${esc(b.blurb)}</p><p><a href="${esc(b.archiveUrl)}" target="_blank" rel="noopener">Read it free at Internet Archive</a></p><button onclick="logBook('${esc(b.key)}', '${esc(b.title.replace(/'/g, ''))}')">I read it!</button></div>`).join('')}
+  ${overview.readingShelf.map(b => { const link = b.gutenbergUrl || 'https://www.gutenberg.org/'; return `<div class="card"><h3>${esc(b.title)} (${b.year})</h3><p><i>${esc(b.author)}</i> — ${esc(b.kind)}</p><p>${esc(b.blurb)}</p><p><a href="${esc(link)}" target="_blank" rel="noopener">Read it free at Project Gutenberg</a></p><button onclick="logBook('${esc(b.key)}', '${esc(b.title.replace(/'/g, ''))}')">I read it!</button></div>`; }).join('')}
   <h3>My reading log</h3><p>${progress.reading.length ? progress.reading.map(r => esc(r.title)).join(', ') : 'No books logged yet.'}</p></div>`);
 };
 window.logBook = async (key, title) => { await api('/api/me/reading', { method: 'POST', body: JSON.stringify({ itemKey: key, title }) }); readingView(); };
