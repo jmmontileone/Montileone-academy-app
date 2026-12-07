@@ -29152,7 +29152,7 @@
                 "Only animals have cells",
                 "Cells never divide"
               ],
-              "why": "Cell theory: all living things are made of cells, the cell is the smallest unit of life, and all cells come from other cells."
+              "why": "Cell theory has three parts. All living things are made of cells. The cell is the smallest unit of life. And all cells come from other cells."
             },
             {
               "prompt": "What does the nucleus do?",
@@ -29232,7 +29232,7 @@
                 "Bacteria",
                 "Animal cells"
               ],
-              "why": "A leaf's cells are eukaryotic — they have a nucleus — and they are plant cells, with chloroplasts and a cell wall."
+              "why": "A leaf's cells are eukaryotic — they have a nucleus. They are plant cells, with chloroplasts and a cell wall."
             }
           ],
           "generatedQuestions": [],
@@ -29289,7 +29289,7 @@
                   "Only animals have cells"
                 ],
                 "answer": 2,
-                "why": "Cell theory: all living things are made of cells, the cell is the smallest unit of life, and all cells come from other cells."
+                "why": "Cell theory has three parts. All living things are made of cells. The cell is the smallest unit of life. And all cells come from other cells."
               },
               {
                 "prompt": "What does the cell membrane do?",
@@ -29379,7 +29379,7 @@
                   "Cells are made from nothing"
                 ],
                 "answer": 1,
-                "why": "Cell theory: all living things are made of cells, the cell is the smallest unit of life, and all cells come from other cells."
+                "why": "Cell theory has three parts. All living things are made of cells. The cell is the smallest unit of life. And all cells come from other cells."
               },
               {
                 "prompt": "Review: How does metamorphic rock form?",
@@ -29491,7 +29491,7 @@
                   "Animal cells"
                 ],
                 "answer": 1,
-                "why": "A leaf's cells are eukaryotic — they have a nucleus — and they are plant cells, with chloroplasts and a cell wall."
+                "why": "A leaf's cells are eukaryotic — they have a nucleus. They are plant cells, with chloroplasts and a cell wall."
               },
               {
                 "prompt": "What does the cell membrane do?",
@@ -29558,7 +29558,7 @@
                   "Cells are made from nothing"
                 ],
                 "answer": 1,
-                "why": "Cell theory: all living things are made of cells, the cell is the smallest unit of life, and all cells come from other cells."
+                "why": "Cell theory has three parts. All living things are made of cells. The cell is the smallest unit of life. And all cells come from other cells."
               },
               {
                 "prompt": "What do ribosomes do?",
@@ -29635,7 +29635,7 @@
                   "Prokaryotic cells"
                 ],
                 "answer": 1,
-                "why": "A leaf's cells are eukaryotic — they have a nucleus — and they are plant cells, with chloroplasts and a cell wall."
+                "why": "A leaf's cells are eukaryotic — they have a nucleus. They are plant cells, with chloroplasts and a cell wall."
               },
               {
                 "prompt": "What does the nucleus do?",
@@ -30315,7 +30315,7 @@
                 "The circulatory system",
                 "The skeletal system"
               ],
-              "why": "Nerves carry the signal from your hand to your brain — and the order to pull back — in a flash."
+              "why": "Nerves carry the signal from your hand to your brain in a flash. They also carry the order to pull back."
             },
             {
               "prompt": "What is homeostasis?",
@@ -30449,7 +30449,7 @@
                   "The nervous system"
                 ],
                 "answer": 3,
-                "why": "Nerves carry the signal from your hand to your brain — and the order to pull back — in a flash."
+                "why": "Nerves carry the signal from your hand to your brain in a flash. They also carry the order to pull back."
               },
               {
                 "prompt": "You run on a hot day. Your heart beats faster and you sweat. Why?",
@@ -30727,7 +30727,7 @@
                   "The nervous system"
                 ],
                 "answer": 3,
-                "why": "Nerves carry the signal from your hand to your brain — and the order to pull back — in a flash."
+                "why": "Nerves carry the signal from your hand to your brain in a flash. They also carry the order to pull back."
               },
               {
                 "prompt": "What does the nervous system do?",
@@ -36020,7 +36020,7 @@
                   "suffering is an illusion with no cause"
                 ],
                 "answer": 1,
-                "why": "Buddhism begins with diagnosis and prescription: suffering has a cause, therefore it has a cure — ethical living, meditation, and wisdom. (A quick look back keeps old learning fresh.)"
+                "why": "Buddhism begins with a diagnosis and a cure. Suffering has a cause, so it has a cure: ethical living, meditation, and wisdom. (A quick look back keeps old learning fresh.)"
               }
             ],
             "tapPrompt": null,
@@ -36885,7 +36885,7 @@
                 "papyrus scrolls",
                 "hieroglyphics carved in stone"
               ],
-              "why": "Cuneiform began as picture tokens for counting goods and grew into a full writing system — among the first on Earth."
+              "why": "Cuneiform began as picture tokens for counting goods. It grew into a full writing system — among the first on Earth."
             },
             {
               "prompt": "Hammurabi's Code is historically important because it was…",
@@ -37068,7 +37068,7 @@
                   "cuneiform — wedge-shaped writing pressed into clay tablets"
                 ],
                 "answer": 3,
-                "why": "Cuneiform began as picture tokens for counting goods and grew into a full writing system — among the first on Earth."
+                "why": "Cuneiform began as picture tokens for counting goods. It grew into a full writing system — among the first on Earth."
               },
               {
                 "prompt": "Mesopotamia developed between which two rivers?",
@@ -37224,7 +37224,7 @@
                   "papyrus scrolls"
                 ],
                 "answer": 1,
-                "why": "Cuneiform began as picture tokens for counting goods and grew into a full writing system — among the first on Earth."
+                "why": "Cuneiform began as picture tokens for counting goods. It grew into a full writing system — among the first on Earth."
               },
               {
                 "prompt": "Why did Mesopotamian farmers build canals and dikes?",
@@ -37302,7 +37302,7 @@
                   "papyrus scrolls"
                 ],
                 "answer": 2,
-                "why": "Cuneiform began as picture tokens for counting goods and grew into a full writing system — among the first on Earth."
+                "why": "Cuneiform began as picture tokens for counting goods. It grew into a full writing system — among the first on Earth."
               },
               {
                 "prompt": "Mesopotamian city-states were…",
@@ -38038,7 +38038,7 @@
                 "hiding Egypt behind mountains",
                 "making Egypt invisible on maps"
               ],
-              "why": "Egypt stayed safe for long stretches: deserts to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
+              "why": "Egypt stayed safe for long stretches. Deserts lay to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
             },
             {
               "prompt": "Papyrus, the writing material Egypt gave the world, was made from…",
@@ -38058,7 +38058,7 @@
                 "soldiers only",
                 "foreign merchants"
               ],
-              "why": "Picture a pyramid: the pharaoh at the top, then officials, priests, and nobles, then scribes and artisans, then the farmers and laborers — most of the people — at the bottom."
+              "why": "Picture a pyramid. The pharaoh is at the top. Then come officials, priests, and nobles. Then scribes and artisans. At the bottom are the farmers and laborers — most of the people."
             },
             {
               "prompt": "Which source would tell a historian the MOST about an ordinary Egyptian farmer's daily life?",
@@ -38068,7 +38068,7 @@
                 "A Greek traveler's brief description",
                 "A list of kings"
               ],
-              "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records — matching the source to the question is the skill."
+              "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records. Matching the source to the question is the skill."
             }
           ],
           "generatedQuestions": [],
@@ -38105,7 +38105,7 @@
                   "A Greek traveler's brief description"
                 ],
                 "answer": 1,
-                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records — matching the source to the question is the skill."
+                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records. Matching the source to the question is the skill."
               },
               {
                 "prompt": "A pharaoh in ancient Egypt was…",
@@ -38149,7 +38149,7 @@
                   "government officials, priests, and nobles who ran the state and temples"
                 ],
                 "answer": 3,
-                "why": "Picture a pyramid: the pharaoh at the top, then officials, priests, and nobles, then scribes and artisans, then the farmers and laborers — most of the people — at the bottom."
+                "why": "Picture a pyramid. The pharaoh is at the top. Then come officials, priests, and nobles. Then scribes and artisans. At the bottom are the farmers and laborers — most of the people."
               }
             ],
             "tapPrompt": null,
@@ -38173,7 +38173,7 @@
                   "A Greek traveler's brief description"
                 ],
                 "answer": 2,
-                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records — matching the source to the question is the skill."
+                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records. Matching the source to the question is the skill."
               },
               {
                 "prompt": "A pharaoh in ancient Egypt was…",
@@ -38217,7 +38217,7 @@
                   "soldiers only"
                 ],
                 "answer": 2,
-                "why": "Picture a pyramid: the pharaoh at the top, then officials, priests, and nobles, then scribes and artisans, then the farmers and laborers — most of the people — at the bottom."
+                "why": "Picture a pyramid. The pharaoh is at the top. Then come officials, priests, and nobles. Then scribes and artisans. At the bottom are the farmers and laborers — most of the people."
               },
               {
                 "prompt": "Review: Mesopotamia developed between which two rivers?",
@@ -38329,7 +38329,7 @@
                   "surrounding it with deserts and sea, and cataracts (rapids) guarding the south, which limited invasions"
                 ],
                 "answer": 3,
-                "why": "Egypt stayed safe for long stretches: deserts to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
+                "why": "Egypt stayed safe for long stretches. Deserts lay to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
               },
               {
                 "prompt": "Which source would tell a historian the MOST about an ordinary Egyptian farmer's daily life?",
@@ -38340,7 +38340,7 @@
                   "A tomb painting and letters showing planting, harvesting, and tax payments in kind"
                 ],
                 "answer": 3,
-                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records — matching the source to the question is the skill."
+                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records. Matching the source to the question is the skill."
               },
               {
                 "prompt": "Egyptian religion and daily life were both shaped by the belief in…",
@@ -38418,7 +38418,7 @@
                   "government officials, priests, and nobles who ran the state and temples"
                 ],
                 "answer": 3,
-                "why": "Picture a pyramid: the pharaoh at the top, then officials, priests, and nobles, then scribes and artisans, then the farmers and laborers — most of the people — at the bottom."
+                "why": "Picture a pyramid. The pharaoh is at the top. Then come officials, priests, and nobles. Then scribes and artisans. At the bottom are the farmers and laborers — most of the people."
               },
               {
                 "prompt": "Unlike Mesopotamia's rivers, the Nile's floods were…",
@@ -38462,7 +38462,7 @@
                   "A Greek traveler's brief description"
                 ],
                 "answer": 1,
-                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records — matching the source to the question is the skill."
+                "why": "Royal inscriptions celebrate kings. Daily life shows up in work scenes, letters, and village records. Matching the source to the question is the skill."
               },
               {
                 "prompt": "The Nile's geography protected Egypt by…",
@@ -38473,7 +38473,7 @@
                   "flooding every invading army"
                 ],
                 "answer": 0,
-                "why": "Egypt stayed safe for long stretches: deserts to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
+                "why": "Egypt stayed safe for long stretches. Deserts lay to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile."
               },
               {
                 "prompt": "Why did Egyptians build pyramids?",
@@ -39332,7 +39332,7 @@
                   "flooding every invading army"
                 ],
                 "answer": 2,
-                "why": "Egypt stayed safe for long stretches: deserts to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile. (A quick look back keeps old learning fresh.)"
+                "why": "Egypt stayed safe for long stretches. Deserts lay to the east and west, the sea to the north, and rocky rapids (cataracts) on the southern Nile. (A quick look back keeps old learning fresh.)"
               }
             ],
             "tapPrompt": null,
@@ -40197,7 +40197,7 @@
                 "let citizens vote on every law",
                 "depended on sea trade"
               ],
-              "why": "Athens and Sparta are the classic contrast: one prized debate, arts, and the navy; the other, obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
+              "why": "Athens and Sparta are the classic contrast. Athens prized debate, arts, and the navy. Sparta prized obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
             },
             {
               "prompt": "Greek city-states (poleis) developed separately mainly because…",
@@ -40227,7 +40227,7 @@
                 "leading armies against Persia",
                 "building the Parthenon"
               ],
-              "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic and sorting of ideas — the habits of careful thinking that still anchor Western education — begin here."
+              "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic begin here. These are the habits of careful thinking that still anchor Western education."
             },
             {
               "prompt": "The Parthenon in Athens was built as…",
@@ -40257,7 +40257,7 @@
                 "the novel",
                 "silent film"
               ],
-              "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences; the theater's shape, chorus, and genres still echo in drama today."
+              "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences. The theater's shape, chorus, and genres still echo in drama today."
             },
             {
               "prompt": "Athenian juries and assemblies relied on rhetoric — skill in public speaking — because…",
@@ -40267,7 +40267,7 @@
                 "written ballots didn't exist anywhere",
                 "only poets could hold office"
               ],
-              "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public, and critics like Plato worried that a skilled speaker could beat the truth with smooth words."
+              "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public. Critics like Plato worried that a skilled speaker could beat the truth with smooth words."
             },
             {
               "prompt": "Which Greek achievement most directly affects a modern math class?",
@@ -40324,7 +40324,7 @@
                   "the novel"
                 ],
                 "answer": 2,
-                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences; the theater's shape, chorus, and genres still echo in drama today."
+                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences. The theater's shape, chorus, and genres still echo in drama today."
               },
               {
                 "prompt": "Greek philosophers like Socrates, Plato, and Aristotle changed thinking by…",
@@ -40335,7 +40335,7 @@
                   "leading armies against Persia"
                 ],
                 "answer": 1,
-                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic and sorting of ideas — the habits of careful thinking that still anchor Western education — begin here."
+                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic begin here. These are the habits of careful thinking that still anchor Western education."
               },
               {
                 "prompt": "In the Persian Wars, Athens and Sparta — normally rivals — cooperated because…",
@@ -40414,7 +40414,7 @@
                   "lawyers did all the speaking"
                 ],
                 "answer": 1,
-                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public, and critics like Plato worried that a skilled speaker could beat the truth with smooth words."
+                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public. Critics like Plato worried that a skilled speaker could beat the truth with smooth words."
               },
               {
                 "prompt": "Sparta differed from Athens most sharply in that Sparta…",
@@ -40425,7 +40425,7 @@
                   "organized its whole society around military training and discipline, with boys taken into barracks at age seven"
                 ],
                 "answer": 3,
-                "why": "Athens and Sparta are the classic contrast: one prized debate, arts, and the navy; the other, obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
+                "why": "Athens and Sparta are the classic contrast. Athens prized debate, arts, and the navy. Sparta prized obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
               },
               {
                 "prompt": "Review: Which Chinese invention most changed record-keeping and government?",
@@ -40537,7 +40537,7 @@
                   "tragedy and comedy, performed in open-air theaters as part of religious festivals"
                 ],
                 "answer": 3,
-                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences; the theater's shape, chorus, and genres still echo in drama today."
+                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences. The theater's shape, chorus, and genres still echo in drama today."
               },
               {
                 "prompt": "Sparta differed from Athens most sharply in that Sparta…",
@@ -40548,7 +40548,7 @@
                   "let citizens vote on every law"
                 ],
                 "answer": 1,
-                "why": "Athens and Sparta are the classic contrast: one prized debate, arts, and the navy; the other, obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
+                "why": "Athens and Sparta are the classic contrast. Athens prized debate, arts, and the navy. Sparta prized obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
               },
               {
                 "prompt": "Which Greek achievement most directly affects a modern math class?",
@@ -40570,7 +40570,7 @@
                   "building the Parthenon"
                 ],
                 "answer": 2,
-                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic and sorting of ideas — the habits of careful thinking that still anchor Western education — begin here."
+                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic begin here. These are the habits of careful thinking that still anchor Western education."
               },
               {
                 "prompt": "Athens is remembered as the birthplace of democracy because…",
@@ -40637,7 +40637,7 @@
                   "insisting that claims be tested with reason, evidence, and argument rather than accepted on tradition alone"
                 ],
                 "answer": 3,
-                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic and sorting of ideas — the habits of careful thinking that still anchor Western education — begin here."
+                "why": "Socrates' questioning, Plato's Academy, and Aristotle's logic begin here. These are the habits of careful thinking that still anchor Western education."
               },
               {
                 "prompt": "Sparta differed from Athens most sharply in that Sparta…",
@@ -40648,7 +40648,7 @@
                   "depended on sea trade"
                 ],
                 "answer": 0,
-                "why": "Athens and Sparta are the classic contrast: one prized debate, arts, and the navy; the other, obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
+                "why": "Athens and Sparta are the classic contrast. Athens prized debate, arts, and the navy. Sparta prized obedience, endurance, and the army. Both were Greek — “Greece” was never one country."
               },
               {
                 "prompt": "In the Persian Wars, Athens and Sparta — normally rivals — cooperated because…",
@@ -40681,7 +40681,7 @@
                   "silent film"
                 ],
                 "answer": 1,
-                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences; the theater's shape, chorus, and genres still echo in drama today."
+                "why": "Playwrights like Sophocles and Aristophanes wrote for huge public audiences. The theater's shape, chorus, and genres still echo in drama today."
               },
               {
                 "prompt": "Athenian juries and assemblies relied on rhetoric — skill in public speaking — because…",
@@ -40692,7 +40692,7 @@
                   "only poets could hold office"
                 ],
                 "answer": 2,
-                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public, and critics like Plato worried that a skilled speaker could beat the truth with smooth words."
+                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public. Critics like Plato worried that a skilled speaker could beat the truth with smooth words."
               },
               {
                 "prompt": "The Parthenon in Athens was built as…",
@@ -41541,7 +41541,7 @@
                   "lawyers did all the speaking"
                 ],
                 "answer": 1,
-                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public, and critics like Plato worried that a skilled speaker could beat the truth with smooth words. (A quick look back keeps old learning fresh.)"
+                "why": "Democracy ran on persuasion. Schools taught citizens how to argue in public. Critics like Plato worried that a skilled speaker could beat the truth with smooth words. (A quick look back keeps old learning fresh.)"
               }
             ],
             "tapPrompt": null,
@@ -42416,7 +42416,7 @@
                 "silk clothing",
                 "iron plows"
               ],
-              "why": "Aqueducts carried water for miles on gentle slopes; Roman concrete built the Pantheon's dome, still the largest unreinforced concrete dome in the world."
+              "why": "Aqueducts carried water for miles on gentle slopes. Roman concrete built the Pantheon's dome. It is still the largest unreinforced concrete dome in the world."
             },
             {
               "prompt": "Historians debate Rome's fall, but most agree it resulted from…",
@@ -42456,7 +42456,7 @@
                 "only citizens of Rome deserve trials",
                 "punishments should be secret"
               ],
-              "why": "Roman law — written down as one code under Justinian in the east — is the base of the legal systems of much of Europe and Latin America today."
+              "why": "Roman law was written down as one code under Justinian in the east. It is the base of the legal systems of much of Europe and Latin America today."
             },
             {
               "prompt": "Which evidence best supports the claim that the empire was overextended by the 3rd century CE?",
@@ -42476,7 +42476,7 @@
                 "invasions from across the Atlantic",
                 "rebellions by Roman citizens only"
               ],
-              "why": "Many Gothic groups asked to settle as allies; Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
+              "why": "Many Gothic groups asked to settle as allies. Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
             },
             {
               "prompt": "Why do historians say Rome “fell” in 476 CE, even though Roman life continued?",
@@ -42555,7 +42555,7 @@
                   "laws should be written and public, the accused are presumed innocent until proven guilty, and like cases should be judged alike"
                 ],
                 "answer": 3,
-                "why": "Roman law — written down as one code under Justinian in the east — is the base of the legal systems of much of Europe and Latin America today."
+                "why": "Roman law was written down as one code under Justinian in the east. It is the base of the legal systems of much of Europe and Latin America today."
               },
               {
                 "prompt": "Roman engineering most visibly survives in…",
@@ -42566,7 +42566,7 @@
                   "roads, aqueducts, concrete domes, and bridges — some still standing or in use after 2,000 years"
                 ],
                 "answer": 3,
-                "why": "Aqueducts carried water for miles on gentle slopes; Roman concrete built the Pantheon's dome, still the largest unreinforced concrete dome in the world."
+                "why": "Aqueducts carried water for miles on gentle slopes. Roman concrete built the Pantheon's dome. It is still the largest unreinforced concrete dome in the world."
               }
             ],
             "tapPrompt": null,
@@ -42590,7 +42590,7 @@
                   "emperors are above the law"
                 ],
                 "answer": 1,
-                "why": "Roman law — written down as one code under Justinian in the east — is the base of the legal systems of much of Europe and Latin America today."
+                "why": "Roman law was written down as one code under Justinian in the east. It is the base of the legal systems of much of Europe and Latin America today."
               },
               {
                 "prompt": "The Republic became an Empire when…",
@@ -42623,7 +42623,7 @@
                   "rebellions by Roman citizens only"
                 ],
                 "answer": 2,
-                "why": "Many Gothic groups asked to settle as allies; Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
+                "why": "Many Gothic groups asked to settle as allies. Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
               },
               {
                 "prompt": "The Pax Romana (“Roman Peace”), lasting about 200 years, was…",
@@ -42779,7 +42779,7 @@
                   "rebellions by Roman citizens only"
                 ],
                 "answer": 0,
-                "why": "Many Gothic groups asked to settle as allies; Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
+                "why": "Many Gothic groups asked to settle as allies. Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
               },
               {
                 "prompt": "Roman engineering most visibly survives in…",
@@ -42790,7 +42790,7 @@
                   "iron plows"
                 ],
                 "answer": 2,
-                "why": "Aqueducts carried water for miles on gentle slopes; Roman concrete built the Pantheon's dome, still the largest unreinforced concrete dome in the world."
+                "why": "Aqueducts carried water for miles on gentle slopes. Roman concrete built the Pantheon's dome. It is still the largest unreinforced concrete dome in the world."
               }
             ],
             "tapPrompt": null,
@@ -42813,7 +42813,7 @@
                   "attacks by a single united enemy"
                 ],
                 "answer": 2,
-                "why": "Many Gothic groups asked to settle as allies; Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
+                "why": "Many Gothic groups asked to settle as allies. Rome's mishandling of them (as at Adrianople, 378 CE) turned refugees into enemies. Migration pressure, not a single invasion, is the modern picture."
               },
               {
                 "prompt": "Which evidence best supports the claim that the empire was overextended by the 3rd century CE?",
@@ -42857,7 +42857,7 @@
                   "silk clothing"
                 ],
                 "answer": 2,
-                "why": "Aqueducts carried water for miles on gentle slopes; Roman concrete built the Pantheon's dome, still the largest unreinforced concrete dome in the world."
+                "why": "Aqueducts carried water for miles on gentle slopes. Roman concrete built the Pantheon's dome. It is still the largest unreinforced concrete dome in the world."
               },
               {
                 "prompt": "The Pax Romana (“Roman Peace”), lasting about 200 years, was…",
@@ -42901,7 +42901,7 @@
                   "emperors are above the law"
                 ],
                 "answer": 1,
-                "why": "Roman law — written down as one code under Justinian in the east — is the base of the legal systems of much of Europe and Latin America today."
+                "why": "Roman law was written down as one code under Justinian in the east. It is the base of the legal systems of much of Europe and Latin America today."
               },
               {
                 "prompt": "Constantine's most consequential decisions included…",
@@ -44643,7 +44643,7 @@
                 "worshipping in temples",
                 "being older than them"
               ],
-              "why": "Hinduism — the world's oldest major living religion — has no single founder; it grew over millennia in India around texts like the Vedas and ideas like dharma and moksha (liberation)."
+              "why": "Hinduism is the world's oldest major living religion. It has no single founder. It grew over thousands of years in India, around texts like the Vedas and ideas like dharma and moksha (liberation)."
             },
             {
               "prompt": "The Buddha's Four Noble Truths teach that…",
@@ -44653,7 +44653,7 @@
                 "wealth ends all suffering",
                 "desire should always be followed"
               ],
-              "why": "Buddhism begins with diagnosis and prescription: suffering has a cause, therefore it has a cure — ethical living, meditation, and wisdom."
+              "why": "Buddhism begins with a diagnosis and a cure. Suffering has a cause, so it has a cure: ethical living, meditation, and wisdom."
             },
             {
               "prompt": "Historians and geographers study world religions in a social-studies class mainly in order to…",
@@ -44673,7 +44673,7 @@
                 "it began in the 1900s",
                 "it forbids all ritual"
               ],
-              "why": "Confucius taught reverence for ancestors and ritual propriety, but his system answers “how should we live together?” more than “what gods exist?” — a useful borderline case for defining “religion.”"
+              "why": "Confucius taught respect for ancestors and proper ritual. But his system answers “how should we live together?” more than “what gods exist?” That makes it a useful borderline case for defining “religion.”"
             },
             {
               "prompt": "Sacred texts matter to historians because they…",
@@ -44750,7 +44750,7 @@
                   "it focuses on conduct, family duty, and good government in this life rather than worship of gods"
                 ],
                 "answer": 3,
-                "why": "Confucius taught reverence for ancestors and ritual propriety, but his system answers “how should we live together?” more than “what gods exist?” — a useful borderline case for defining “religion.”"
+                "why": "Confucius taught respect for ancestors and proper ritual. But his system answers “how should we live together?” more than “what gods exist?” That makes it a useful borderline case for defining “religion.”"
               },
               {
                 "prompt": "Which pairing of belief system and place of origin is correct?",
@@ -44796,7 +44796,7 @@
                   "worshipping in temples"
                 ],
                 "answer": 1,
-                "why": "Hinduism — the world's oldest major living religion — has no single founder; it grew over millennia in India around texts like the Vedas and ideas like dharma and moksha (liberation)."
+                "why": "Hinduism is the world's oldest major living religion. It has no single founder. It grew over thousands of years in India, around texts like the Vedas and ideas like dharma and moksha (liberation)."
               },
               {
                 "prompt": "Judaism, Christianity, and Islam are often grouped together because all three…",
@@ -44840,7 +44840,7 @@
                   "suffering is an illusion with no cause"
                 ],
                 "answer": 1,
-                "why": "Buddhism begins with diagnosis and prescription: suffering has a cause, therefore it has a cure — ethical living, meditation, and wisdom."
+                "why": "Buddhism begins with a diagnosis and a cure. Suffering has a cause, so it has a cure: ethical living, meditation, and wisdom."
               },
               {
                 "prompt": "Review: A Roman general who won a great victory could be granted a “triumphus” — a triumph — which was…",
@@ -44941,7 +44941,7 @@
                   "it began in the 1900s"
                 ],
                 "answer": 1,
-                "why": "Confucius taught reverence for ancestors and ritual propriety, but his system answers “how should we live together?” more than “what gods exist?” — a useful borderline case for defining “religion.”"
+                "why": "Confucius taught respect for ancestors and proper ritual. But his system answers “how should we live together?” more than “what gods exist?” That makes it a useful borderline case for defining “religion.”"
               },
               {
                 "prompt": "For Christians, the New Testament centers on…",
@@ -45030,7 +45030,7 @@
                   "it focuses on conduct, family duty, and good government in this life rather than worship of gods"
                 ],
                 "answer": 3,
-                "why": "Confucius taught reverence for ancestors and ritual propriety, but his system answers “how should we live together?” more than “what gods exist?” — a useful borderline case for defining “religion.”"
+                "why": "Confucius taught respect for ancestors and proper ritual. But his system answers “how should we live together?” more than “what gods exist?” That makes it a useful borderline case for defining “religion.”"
               },
               {
                 "prompt": "Historians and geographers study world religions in a social-studies class mainly in order to…",
@@ -45052,7 +45052,7 @@
                   "being older than them"
                 ],
                 "answer": 2,
-                "why": "Hinduism — the world's oldest major living religion — has no single founder; it grew over millennia in India around texts like the Vedas and ideas like dharma and moksha (liberation)."
+                "why": "Hinduism is the world's oldest major living religion. It has no single founder. It grew over thousands of years in India, around texts like the Vedas and ideas like dharma and moksha (liberation)."
               },
               {
                 "prompt": "The Quran is the holy book of Islam, believed by Muslims to be…",
@@ -45085,7 +45085,7 @@
                   "desire should always be followed"
                 ],
                 "answer": 2,
-                "why": "Buddhism begins with diagnosis and prescription: suffering has a cause, therefore it has a cure — ethical living, meditation, and wisdom."
+                "why": "Buddhism begins with a diagnosis and a cure. Suffering has a cause, so it has a cure: ethical living, meditation, and wisdom."
               },
               {
                 "prompt": "Sacred texts matter to historians because they…",
