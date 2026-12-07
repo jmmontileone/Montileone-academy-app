@@ -19,3 +19,12 @@ services:
       # - key: PAYPAL_PLAN_ID        # PayPal Subscriptions plan for $14.99/month, if using the API flow
       # - key: PAYPAL_SUBSCRIBE_URL  # OR a PayPal Subscriptions payment link, e.g. https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=...
       # - key: PUBLIC_URL            # e.g. https://montileone-academy-app.onrender.com
+      # Postgres (see README.md "Database"): do NOT add a database resource
+      # here — that would create a paid Postgres automatically. Create the
+      # paid Postgres manually in the Render dashboard (about $6/month;
+      # do NOT use the free Postgres, it expires after 30 days), then set
+      # its Internal Database URL as DATABASE_URL on this web service in
+      # the dashboard, run scripts/migrate-sqlite-to-postgres.js once,
+      # and redeploy. Without DATABASE_URL the app falls back to a local
+      # SQLite file, which is lost on redeploy.
+      # - key: DATABASE_URL

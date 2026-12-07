@@ -52,14 +52,67 @@ Until either is set, the app runs on the 3-day free trial per student and the
 Subscribe button explains what is still missing. **No live money is taken
 until Joanie connects her PayPal account and switches the mode to live.**
 
+## Database — Postgres on Render, SQLite only for local development
+
+Student progress (logins, lessons done, grades, days, reading log) is
+stored in a database. The app uses **Postgres when `DATABASE_URL` is
+set** (the `pg` package, connection pool, SSL as Render requires) and
+falls back to a local SQLite file (`data/app.db`, created on first run)
+only when `DATABASE_URL` is **not** set — so it still runs on a laptop
+with no Postgres server. **The SQLite fallback is not the live data:**
+on Render's free web service the disk is ephemeral, so anything saved
+in `data/app.db` is lost on a restart/redeploy. Once `DATABASE_URL`
+is set, progress survives restarts and redeploys.
+
+### Moving the live app to Postgres (one-time, Joanie's approval needed)
+
+This costs money and is **not** done yet — do not do these steps until
+Joanie approves the paid database:
+
+1. **Create a paid Postgres on Render** — in the Render dashboard,
+   New → PostgreSQL, pick the paid plan (**about $6/month** for the
+   smallest paid Postgres, 1 GB storage). A card is required on the
+   Render account for a paid database. **Do not use Render's free
+   Postgres** — it expires 30 days after creation (plus 14 days grace)
+   and then the data is deleted, which defeats the whole point.
+2. **Copy the database URL into the web service** — on the
+   `Montileone-academy-app` web service, Environment, add
+   `DATABASE_URL` and paste the Postgres **Internal Database URL**
+   (the web service and the database are in the same Render account,
+   so the internal URL is the right one).
+3. **Copy the existing data over, once** — the live SQLite file
+   (`data/app.db` from the current Render service) has Joanie's test
+   parent/student in it. Run the migration script once, from a machine
+   that has that SQLite file and the Postgres **External** Database
+   URL (the internal URL only works from inside Render):
+   ```bash
+   DATABASE_URL=<External Database URL> npm run migrate
+   # or: DATABASE_URL=<External Database URL> node scripts/migrate-sqlite-to-postgres.js
+   ```
+   It copies parents, students, subscriptions, completions, days,
+   activity/test results, and reading log, keeping the original ids,
+   skipping rows already in Postgres (safe to run twice), and resets
+   the id sequences. It does not change the SQLite file and does not
+   touch PayPal.
+4. **Redeploy the web service** (manual redeploy in the Render
+   dashboard — this service does not auto-deploy). On startup the app
+   creates the tables in Postgres if they are missing, then serves
+   from Postgres. Check `/api/health` and sign in as the existing
+   parent to confirm the students and progress are still there.
+5. After the switch is verified, the old SQLite file is no longer
+   used. Keep a copy of it until then, just in case.
+
 ## Run it locally
 
 ```bash
 npm install
-node server.js   # http://localhost:3000
+node server.js   # http://localhost:3000 — SQLite fallback (data/app.db)
+# or, against a local Postgres:
+DATABASE_URL=postgres://user:password@localhost:5432/dbname node server.js
 ```
 
-Data lives in `data/app.db` (SQLite, created on first run). It is git-ignored.
+Data lives in `data/app.db` (SQLite, created on first run) when
+`DATABASE_URL` is not set. It is git-ignored.
 
 ## Deploy (free)
 
@@ -75,14 +128,12 @@ Data lives in `data/app.db` (SQLite, created on first run). It is git-ignored.
 - Grades K, 1, 5–12 (only Grades 2, 3, and 4 content are in this repo).
 - Language add-ons (Spanish/German/Latin) — Grade 2 has none.
 - Email/password reset, persistent sessions across server restarts (sessions
-  are in-memory here; a restart just signs everyone out), and a persistent
-  database — Render's free web service disk is ephemeral, so student data
-  resets if the service is redeployed or sleeps long enough to lose the disk.
-  Before real paying families rely on it, move the database to Render's free
-  Postgres (note: free Postgres expires after 30 days) or a paid Postgres.
+  are in-memory here; a restart just signs everyone out).
+- The live app still runs on the SQLite file until Joanie approves the
+  paid Postgres and the steps above are done — see "Database" above.
 - Real PayPal plan/link — see above; nothing is connected yet.
-- **PayPal plan name:** the live PayPal plan is still named
-  "Montileone Academy Grade 2 — Monthly" (Plan ID
-  P-6E334715GK140042GNMLONSQ) and is used for Grade 3 and Grade 4 students
-  too, at the same $14.99/student/month. Joanie still needs to decide whether
-  to create separate Grade 3 / Grade 4 plans — no new plan was created here.
+- **PayPal plan name:** the live PayPal plan is now the generic
+  "Montileone Academy — Monthly" (Plan ID P-0GG102640T279573LNMLP2DA),
+  used for Grades 2, 3, and 4 at the same $14.99/student/month. The old
+  Grade 2 plan (P-6E334715GK140042GNMLONSQ) was not deleted and remains
+  ON with 0 subscribers.
