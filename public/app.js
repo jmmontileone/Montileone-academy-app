@@ -30,8 +30,8 @@ async function landing() {
   show(`
   <div class="mascot-strip"><span class="mascot-img" aria-hidden="true">${snarky}</span><div><h2>Meet Snarky — the skunk in charge of morale</h2><p>Every school needs a mascot with opinions. Snarky cheers kids on in every lesson and celebrates every score. Pink bow, sage scarf, zero tolerance for boring schoolwork.</p><div class="mascot-chips"><span>Big pink bow</span><span>Bigger tail</span><span>Biggest encouragement</span><span>Retake cheerleader</span></div></div></div>
   <div class="card gingham"><div class="hero"><h1>Welcome to <span class="accent">Montileone Academy</span></h1>
-  <p class="lede">Real homeschool lessons for Grades 2, 3, and 4 — Math, Reading &amp; Writing, Science, and Social Studies, 180 days, taught in place of a teacher.</p>
-  <p><span class="pill">2nd Grade</span> <span class="pill">3rd Grade</span> <span class="pill">4th Grade</span></p>
+  <p class="lede">Real homeschool lessons for Grades 2, 3, 4, 5, and 6 — Math, Reading &amp; Writing, Science, and Social Studies, 180 days, taught in place of a teacher.</p>
+  <p><span class="pill">2nd Grade</span> <span class="pill">3rd Grade</span> <span class="pill">4th Grade</span> <span class="pill">5th Grade</span> <span class="pill">6th Grade</span></p>
   <ul class="hero-points">
     <li><span class="dot">✓</span><span><strong>Full scope, no gaps:</strong> 9 units per subject — 36 units a year — following Common Core Math and Reading &amp; Writing, NGSS Science, and the standard Social Studies sequence.</span></li>
     <li><span class="dot">✓</span><span><strong>Every lesson teaches first:</strong> the standard it covers, key words, step-by-step teaching written for your child's grade, a worked example, and the mistake to watch for.</span></li>
@@ -78,11 +78,11 @@ async function parentDash() {
     <label>Student name</label><input id="stname" placeholder="Child's first name">
     <label>Student username (for their login)</label><input id="stuser" placeholder="e.g. alex2">
     <label>Student password</label><input id="stpass" type="password" placeholder="At least 4 characters">
-    <label>Grade</label><select id="stgrade"><option value="2" selected>2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option></select>
+    <label>Grade</label><select id="stgrade"><option value="2" selected>2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option><option value="5">5th Grade</option><option value="6">6th Grade</option></select>
     <button onclick="addStudent()">Add student</button></div>
   ${data.students.map(s => studentCard(s, cfg)).join('') || '<div class="card">No students yet — add your first student above.</div>'}`);
 }
-const gradeLabel = g => ({ '2': '2nd Grade', '3': '3rd Grade', '4': '4th Grade' }[String(g)] || '2nd Grade');
+const gradeLabel = g => ({ '2': '2nd Grade', '3': '3rd Grade', '4': '4th Grade', '5': '5th Grade', '6': '6th Grade' }[String(g)] || '2nd Grade');
 function studentCard(s, cfg) {
   const a = s.access;
   const sub = s.subscription;
@@ -274,12 +274,14 @@ window.showActivity = (key) => {
   if (!current) return;
   const act = current[key];
   if (!act) { box.innerHTML = '<p>No activity here.</p>'; return; }
-  if (key === 'tapActivity') {
+  if (key === 'tapActivity' && (act.tapItems || []).length) {
     box.innerHTML = `<h2>${esc(act.title)}</h2><p>${esc(act.intro)}</p><p><b>${esc(act.tapPrompt || '')}</b></p>
     <div>${(act.tapItems || []).map((t, i) => `<span class="tap" data-i="${i}" onclick="toggleTap(this)">${esc(t.label)}</span>`).join('')}</div>
     <button onclick="submitTap()">Check my taps</button><div id="res"></div>`;
     return;
   }
+  // Some grades' tapActivity slot holds a quiz (5 questions) instead of a
+  // tap set — render those as a quiz so the Tap game tab is never empty.
   const qs = act.questions || [];
   box.innerHTML = `<h2>${esc(act.title)}</h2><p>${esc(act.intro)}</p>
   ${qs.map((q, i) => `<div class="card"><p><b>Q${i + 1}.</b> ${esc(q.prompt)}</p>${q.choices.map((c, j) => `<button class="choice" data-q="${i}" data-j="${j}" onclick="pickChoice(this)">${esc(c)}</button>`).join('')}</div>`).join('')}

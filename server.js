@@ -1,4 +1,4 @@
-// Montileone Academy — Grades 2, 3, and 4
+// Montileone Academy — Grades 2, 3, 4, 5, and 6
 // Real app: parent signup, per-student logins, per-student progress/grades,
 // lessons/quizzes/tests from the per-grade exported content, PayPal $14.99/student/month.
 // Stripe is NOT used (account locked out Dec 2026). Free tier: Render web service.
@@ -25,7 +25,7 @@ const MASTERY_PERCENT = 80;
 // ---- content ----
 // One content file per grade. Every content lookup is keyed by the
 // signed-in student's grade, so a student only ever sees their own grade.
-const GRADES = ['2', '3', '4'];
+const GRADES = ['2', '3', '4', '5', '6'];
 const CONTENTS = {};
 for (const g of GRADES) CONTENTS[g] = JSON.parse(fs.readFileSync(path.join(__dirname, 'server', 'grade' + g + '-content.json'), 'utf8'));
 function contentFor(grade) { return CONTENTS[GRADES.includes(String(grade)) ? String(grade) : '2']; }
@@ -310,7 +310,7 @@ app.post('/api/unit/:subject/:unit/submit', requireStudent, asyncH(async (req, r
   const act = map[activity];
   if (!act) return res.status(400).json({ error: 'Unknown activity.' });
   let score = 0, total = 0, feedback = [];
-  if (act.kind === 'tap' || activity === 'tapActivity') {
+  if (act.kind === 'tap') {
     const correct = new Set((act.tapItems || []).filter(t => t.correct).map(t => t.label));
     const picked = new Set(Array.isArray(selected) ? selected : []);
     total = correct.size;
@@ -487,11 +487,11 @@ app.post('/api/paypal/confirm-subscription', requireParent, asyncH(async (req, r
   res.json({ ok: true, status, firstChargeAt, verified: true });
 }));
 
-app.get('/api/health', (req, res) => res.json({ ok: true, grades: ['2', '3', '4'], price: PRICE_LABEL }));
+app.get('/api/health', (req, res) => res.json({ ok: true, grades: ['2', '3', '4', '5', '6'], price: PRICE_LABEL }));
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Something went wrong. Please try again.' }); });
 
 // Start only after the database is ready (tables created, connection
 // checked) — otherwise the first request would hit a missing table.
 db.init().then(() => {
-  app.listen(PORT, () => console.log('Montileone Academy (Grades 2-4) listening on port ' + PORT + ' (' + (db.usePostgres ? 'Postgres' : 'SQLite fallback') + ')'));
+  app.listen(PORT, () => console.log('Montileone Academy (Grades 2-6) listening on port ' + PORT + ' (' + (db.usePostgres ? 'Postgres' : 'SQLite fallback') + ')'));
 }).catch((err) => { console.error('Database failed to start:', err); process.exit(1); });

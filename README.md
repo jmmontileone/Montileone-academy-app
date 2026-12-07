@@ -1,8 +1,8 @@
-# Montileone Academy — real app (Grades 2, 3, and 4)
+# Montileone Academy — real app (Grades 2–6)
 
-A real, chargeable homeschool app for Grades 2, 3, and 4, rebuilt outside Muse
-from the per-grade content exports (`server/grade2-content.json`,
-`server/grade3-content.json`, `server/grade4-content.json` — each 36 units:
+A real, chargeable homeschool app for Grades 2, 3, 4, 5, and 6, rebuilt outside Muse
+from the per-grade content exports (`server/grade2-content.json`, `server/grade3-content.json`,
+`server/grade4-content.json`, `server/grade5-content.json`, `server/grade6-content.json` — each 36 units:
 9 each Math, Reading & Writing, Science, Social Studies — teaching text,
 worked examples, practice, tap games, Friday quizzes, unit tests,
 handwriting sheets, reading shelf). Each student is enrolled in one grade and
@@ -16,7 +16,7 @@ in this app.
 
 - **Parent signup / sign in** — a parent creates one account.
 - **Per-student logins** — the parent adds each child with their own username
-  and password, picking 2nd, 3rd, or 4th Grade for that student. Students sign
+  and password, picking 2nd, 3rd, 4th, 5th, or 6th Grade for that student. Students sign
   in separately and only see their own grade's content.
 - **Separate progress & grades per student** — completions, practice/quiz
   results, unit tests, and reading log are all keyed by student id. Best
@@ -125,7 +125,7 @@ Data lives in `data/app.db` (SQLite, created on first run) when
 
 ## Still missing (not in this MVP)
 
-- Grades K, 1, 5–12 (only Grades 2, 3, and 4 content are in this repo).
+- Grades K, 1, 7–12 (only Grades 2–6 content are in this repo).
 - Language add-ons (Spanish/German/Latin) — Grade 2 has none.
 - Email/password reset, persistent sessions across server restarts (sessions
   are in-memory here; a restart just signs everyone out).
@@ -134,6 +134,6 @@ Data lives in `data/app.db` (SQLite, created on first run) when
 - Real PayPal plan/link — see above; nothing is connected yet.
 - **PayPal plan name:** the live PayPal plan is now the generic
   "Montileone Academy — Monthly" (Plan ID P-0GG102640T279573LNMLP2DA),
-  used for Grades 2, 3, and 4 at the same $14.99/student/month. The old
+  used for Grades 2, 3, 4, 5, and 6 at the same $14.99/student/month. The old
   Grade 2 plan (P-6E334715GK140042GNMLONSQ) was not deleted and remains
   ON with 0 subscribers.
