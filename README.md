@@ -82,6 +82,17 @@ parent/student sessions cannot open any `/api/admin/*` endpoint (401).
   and "why" explanations shown so the owner can check them (the student
   version hides answers). The reading shelf (Project Gutenberg links) and
   handwriting sheets for the grade are shown there too.
+- **Student preview tab** — see the site exactly as a student sees it.
+  Pick a real student (or a fresh student for any grade 2–6) and preview
+  their lessons, school days, grades, reading shelf, and handwriting —
+  with their real trial/subscription status, days completed, and progress,
+  and with lessons locked exactly as they would be if the trial had
+  ended. No answers are shown anywhere in the preview (it serves the
+  same answer-stripped lesson data the student app gets), and it is
+  read-only: there is no way to answer, complete, or mark anything done
+  from preview, and previewing never logs the admin in as the student.
+  Endpoints: `GET /api/admin/preview?studentId=…` or `?grade=…`, and
+  `GET /api/admin/preview/unit/:grade/:subject/:unit?studentId=…`.
 - **Read-only** — the admin dashboard has no way to edit or delete members
   or content. It never shows any password, password hash, or salt, and
   never returns PayPal secrets (only the PayPal mode, whether a plan is

@@ -577,6 +577,92 @@ app.get('/api/admin/content/unit/:grade/:subject/:unit', requireAdmin, (req, res
   });
 });
 
+// ---- admin: student preview (read-only) ----
+// Lets the owner see exactly what a student sees — same stripped lesson
+// payloads the student endpoints serve (stripQuiz/stripWrite remove the
+// correct answers and "why" explanations), same trial/locked states, same
+// progress and days. There is NO write here: preview has no submit,
+// complete, or mark-done endpoint of its own, and it never touches the
+// admin session (no parentId/studentId is ever set), so previewing can
+// never log the admin in as a student or change any student data.
+app.get('/api/admin/preview', requireAdmin, asyncH(async (req, res) => {
+  const studentId = req.query.studentId ? Number(req.query.studentId) : null;
+  if (studentId) {
+    const s = await db.get('SELECT id, name, username, grade, created_at FROM students WHERE id = $1', [studentId]);
+    if (!s) return res.status(404).json({ error: 'Student not found.' });
+    const access = await studentAccess(s.id);
+    const prog = await progressFor(s.id);
+    const content = contentFor(s.grade);
+    return res.json({
+      student: { id: s.id, name: s.name, username: s.username, grade: s.grade, createdAt: s.created_at, trialEndsAt: trialEndsAt(s).toISOString() },
+      grade: s.grade, gradeLabel: gradeLabel(s.grade),
+      access: { allowed: access.allowed, reason: access.reason, trialEndsAt: access.trialEndsAt || trialEndsAt(s).toISOString(), subscription: access.subscription || null },
+      progress: prog,
+      days: daysPlan(s.grade),
+      overview: {
+        grade: content.gradeLabel,
+        subjects: content.subjects.map(x => ({
+          subject: x.subject, label: x.label,
+          units: x.units.map(u => ({ unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus })),
+        })),
+        readingShelf: content.readingShelf,
+        handwriting: content.handwriting,
+      },
+    });
+  }
+  // No student chosen: a fresh student for the picked grade — free trial
+  // in progress, nothing completed, nothing graded, no books logged.
+  const grade = GRADES.includes(String(req.query.grade)) ? String(req.query.grade) : '2';
+  const content = contentFor(grade);
+  const freshTrialEnds = new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  res.json({
+    student: null,
+    grade, gradeLabel: gradeLabel(grade),
+    access: { allowed: true, reason: 'trial', trialEndsAt: freshTrialEnds, subscription: null },
+    progress: { completions: [], activities: [], tests: [], reading: [], unitsCompleted: 0, totalUnits: 36, dayCompletions: [], daysCompleted: 0, totalDays: 180 },
+    days: daysPlan(grade),
+    overview: {
+      grade: content.gradeLabel,
+      subjects: content.subjects.map(x => ({
+        subject: x.subject, label: x.label,
+        units: x.units.map(u => ({ unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus })),
+      })),
+      readingShelf: content.readingShelf,
+      handwriting: content.handwriting,
+    },
+  });
+}));
+// One lesson, exactly as the student sees it — answers stripped. If the
+// preview is of a real student whose trial has ended with no subscription,
+// the student would be locked out of lessons, so the preview is too
+// (same 402 the student endpoint returns).
+app.get('/api/admin/preview/unit/:grade/:subject/:unit', requireAdmin, asyncH(async (req, res) => {
+  const grade = GRADES.includes(String(req.params.grade)) ? String(req.params.grade) : null;
+  if (!grade) return res.status(404).json({ error: 'Grade not found.' });
+  const studentId = req.query.studentId ? Number(req.query.studentId) : null;
+  if (studentId) {
+    const s = await db.get('SELECT id, grade FROM students WHERE id = $1', [studentId]);
+    if (!s) return res.status(404).json({ error: 'Student not found.' });
+    if (String(s.grade) !== grade) return res.status(400).json({ error: 'That student is in a different grade.' });
+    const access = await studentAccess(s.id);
+    if (!access.allowed) return res.status(402).json({ error: 'This student’s free trial has ended. A parent needs to subscribe ($14.99/month) to keep going.', reason: access.reason });
+  }
+  const u = getUnit(req.params.subject, req.params.unit, grade);
+  if (!u) return res.status(404).json({ error: 'Unit not found.' });
+  res.json({
+    preview: true,
+    subject: req.params.subject, label: SUBJECT_LABELS[req.params.subject],
+    unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus,
+    teach: u.teach,
+    practice: stripQuiz(u.practice),
+    tapActivity: stripQuiz(u.tapActivity),
+    fridayQuiz: stripQuiz(u.fridayQuiz),
+    reteachPractice: stripQuiz(u.reteachPractice),
+    writeActivity: stripWrite(u.writeActivity),
+    unitTest: { title: u.unitTest.title, intro: u.unitTest.intro, passPercent: u.unitTest.passPercent, questions: u.unitTest.questions.map(q => ({ prompt: q.prompt, choices: q.choices })) },
+  });
+}));
+
 // ---- blog ----
 // Public blog: anyone can read. Only the admin (Joanie) can write —
 // posts are created/edited/deleted from the admin dashboard (/admin.html).
