@@ -60,6 +60,16 @@ page). Anyone can read it; nobody can comment or post except Joanie.
   `POST /api/admin/blog`, `PUT /api/admin/blog/:id`,
   `DELETE /api/admin/blog/:id`.
 
+## Reading Library — free for everyone
+
+The Reading Library is at **`/library.html`** (linked in the nav on every
+page). Anyone can open it with no login, no trial, and no subscription —
+it lists every grade's reading shelf (Grades 2–6) with each book's title,
+author, and its own Project Gutenberg link. Public API: `GET /api/library`
+(anyone). Only the list is public: lessons, quizzes, tests, grades,
+progress, and the student reading log stay behind the student login and
+the trial/subscription paywall.
+
 ## Admin (owner only) — members and content
 
 Joanie logs in as admin at **`/admin.html`** (linked from the Home page nav).

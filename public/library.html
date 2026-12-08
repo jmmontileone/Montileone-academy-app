@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Library — Montileone Academy Online Homeschool</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top brandbar">
+  <div class="brandbar-in">
+    <div>
+      <div class="brand-name">Montileone Academy <span class="brand-oh">Online Homeschool</span></div>
+      <div class="brand-sub">Grades 2&ndash;6 &middot; $14.99 per student / month &middot; 3-day free trial</div>
+    </div>
+    <div class="who"></div>
+  </div>
+  <nav class="mainnav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a href="/library.html" class="active">Library</a><a href="/blog.html">Updates From Joanie</a><a href="/signup.html">Sign Up</a></nav>
+</header>
+<main class="wrap">
+  <div class="card gingham"><div class="hero"><h1>Reading Library</h1>
+  <p class="lede">Free for everyone — no sign-up needed. Classic books for Grades 2&ndash;6, each one free to read at Project Gutenberg. Students signed in to Montileone Academy can also log the books they read in their own reading log.</p></div></div>
+  <div id="shelves"><p>Loading…</p></div>
+  <div class="card"><p>Want the lessons that go with the reading? <a href="/signup.html">Sign up for Montileone Academy</a> — Grades 2&ndash;6, $14.99 per student a month, first 3 days free.</p></div>
+</main>
+<footer class="foot"><p>Montileone Academy Online Homeschool &middot; Grades 2, 3, 4, 5, and 6 &middot; Real homeschool lessons for Grades 2, 3, 4, 5, and 6 — Math, Reading &amp; Writing, Science, and Social Studies, 180 days. Each student has their own login, and progress and grades are tracked separately per student.</p></footer>
+<script>
+'use strict';
+var esc = function (s) { return String(s ?? '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+fetch('/api/library').then(function (r) { return r.json(); }).then(function (d) {
+  var box = document.getElementById('shelves');
+  var grades = (d && d.grades) || [];
+  if (!grades.length) {
+    box.innerHTML = '<div class="card"><p>No books listed right now. Please try again in a bit.</p></div>';
+    return;
+  }
+  box.innerHTML = grades.map(function (g) {
+    var books = (g.books || []).map(function (b) {
+      var link = b.gutenbergUrl || 'https://www.gutenberg.org/';
+      var year = b.year ? ' (' + esc(b.year) + ')' : '';
+      return '<div class="card"><h3>' + esc(b.title) + year + '</h3><p><i>' + esc(b.author) + '</i> — ' + esc(b.kind || '') + '</p>' +
+        (b.blurb ? '<p>' + esc(b.blurb) + '</p>' : '') +
+        '<p><a href="' + esc(link) + '" target="_blank" rel="noopener">Read it free at Project Gutenberg</a></p></div>';
+    }).join('');
+    return '<section><h2>' + esc(g.gradeLabel) + '</h2>' + books + '</section>';
+  }).join('');
+}).catch(function () {
+  document.getElementById('shelves').innerHTML = '<div class="card"><p>Could not load the library right now. Please try again in a bit.</p></div>';
+});
+</script>
+</body>
+</html>

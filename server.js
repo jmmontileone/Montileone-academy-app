@@ -671,6 +671,28 @@ app.get('/api/blog', asyncH(async (req, res) => {
   const posts = await db.all('SELECT id, title, body, created_at, updated_at FROM blog_posts ORDER BY created_at DESC, id DESC');
   res.json({ posts });
 }));
+// ---- public reading library ----
+// The book LIST is free for everyone: anyone can open /library.html and
+// see every grade's reading shelf with its Project Gutenberg links, with
+// no login, no trial, and no subscription. Only the list is public —
+// lessons, quizzes, tests, grades, progress, and the student reading
+// log stay behind the student login and the trial/subscription paywall.
+app.get('/api/library', (req, res) => {
+  res.json({
+    grades: GRADES.map(g => {
+      const c = CONTENTS[g];
+      return {
+        grade: g,
+        gradeLabel: c.gradeLabel,
+        books: (c.readingShelf || []).map(b => ({
+          title: b.title, author: b.author, kind: b.kind,
+          year: b.year || null, blurb: b.blurb || null,
+          gutenbergUrl: b.gutenbergUrl || null,
+        })),
+      };
+    }),
+  });
+});
 app.post('/api/admin/blog', requireAdmin, asyncH(async (req, res) => {
   const title = String((req.body || {}).title || '').trim();
   const body = String((req.body || {}).body || '').trim();
