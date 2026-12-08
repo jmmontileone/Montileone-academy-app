@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — Montileone Academy Online Homeschool</title>
+<title>Updates From Joanie — Montileone Academy Online Homeschool</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -16,10 +16,10 @@
     </div>
     <div class="who"></div>
   </div>
-  <nav class="mainnav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a href="/blog.html" class="active">Blog</a><a href="/signup.html">Sign Up</a></nav>
+  <nav class="mainnav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About Us</a><a href="/blog.html" class="active">Updates From Joanie</a><a href="/signup.html">Sign Up</a></nav>
 </header>
 <main class="wrap">
-  <div class="card gingham"><div class="hero"><h1>Blog</h1>
+  <div class="card gingham"><div class="hero"><h1>Updates From Joanie</h1>
   <p class="lede">Updates from Joanie at Montileone Academy Online Homeschool — what's new, what's coming, and what's happening in the app.</p></div></div>
   <div id="posts"><p>Loading…</p></div>
 </main>
@@ -39,7 +39,7 @@ fetch('/api/blog').then(function (r) { return r.json(); }).then(function (d) {
     return '<article class="card blog-post"><h2>' + esc(p.title) + '</h2><p class="tag">' + esc(when) + '</p><p>' + esc(p.body) + '</p></article>';
   }).join('');
 }).catch(function () {
-  document.getElementById('posts').innerHTML = '<div class="card"><p>Could not load the blog right now. Please try again in a bit.</p></div>';
+  document.getElementById('posts').innerHTML = '<div class="card"><p>Could not load the updates right now. Please try again in a bit.</p></div>';
 });
 </script>
 </body>

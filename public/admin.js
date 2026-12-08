@@ -146,14 +146,14 @@ function activityHtml(act, title) {
   return h;
 }
 // ---------- blog ----------
-// Only the admin can write. Posts show up on the public Blog page
+// Only the admin can write. Posts show up on Updates From Joanie
 // (/blog.html) for families to read — no comments, no reader accounts.
 async function showBlog() {
   let posts = [];
   try { posts = (await api('/api/blog')).posts || []; } catch (e) { return show(msg(esc(e.message))); }
   show(`<div class="card"><h1>Blog</h1>
-  <p>Write a post for families — it shows up on the public Blog page, newest first. Only you can post here.</p>
-  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button> <button class="ghost" onclick="showBlog()">Blog</button> <a href="/blog.html" target="_blank" rel="noopener"><button class="ghost">View the public blog</button></a></p></div>
+  <p>Write a post for families — it shows up on Updates From Joanie, newest first. Only you can post here.</p>
+  <p><button class="ghost" onclick="showMembers()">Members</button> <button class="ghost" onclick="showContent()">Browse content</button> <button class="ghost" onclick="showBlog()">Blog</button> <a href="/blog.html" target="_blank" rel="noopener"><button class="ghost">View Updates From Joanie</button></a></p></div>
   <div class="card"><h2 id="blog-form-title">Write a new post</h2><div id="berr"></div>
   <label>Title</label><input id="btitle" placeholder="e.g. What is new this week">
   <label>Post</label><textarea id="bbody" rows="8" placeholder="Write your update for families here…"></textarea>
@@ -187,7 +187,7 @@ window.editBlogPost = async (id) => {
   } catch (e) { show(msg(esc(e.message))); }
 };
 window.deleteBlogPost = async (id) => {
-  if (!window.confirm('Delete this post? It will disappear from the public blog.')) return;
+  if (!window.confirm('Delete this post? It will disappear from Updates From Joanie.')) return;
   try { await api('/api/admin/blog/' + id, { method: 'DELETE' }); showBlog(); }
   catch (e) { show(msg(esc(e.message))); }
 };

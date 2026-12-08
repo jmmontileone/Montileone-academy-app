@@ -40,12 +40,12 @@ in this app.
   all parents and students with grades, trial/subscription status, days and
   units done, and latest test results, plus a content browser for every
   grade/subject/unit with answers shown. The admin dashboard also has the
-  **blog** — Joanie writes posts there and they show up on the public Blog
-  page (`/blog.html`). See "Admin (owner only)" and "Blog" below.
+  **blog** — Joanie writes posts there and they show up on Updates From Joanie
+  (`/blog.html`). See "Admin (owner only)" and "Updates From Joanie" below.
 
-## Blog — updates for families
+## Updates From Joanie — updates for families
 
-The public Blog page is at **`/blog.html`** (linked in the nav on every
+The Updates From Joanie page is at **`/blog.html`** (linked in the nav on every
 page). Anyone can read it; nobody can comment or post except Joanie.
 
 - Posts live in the database (`blog_posts` table — created by `db.js` on
@@ -86,7 +86,7 @@ parent/student sessions cannot open any `/api/admin/*` endpoint (401).
   or content. It never shows any password, password hash, or salt, and
   never returns PayPal secrets (only the PayPal mode, whether a plan is
   set, and the plan ID). The one exception is the **Blog** tab, where
-  Joanie can create, edit, and delete her own blog posts (see "Blog").
+  Joanie can create, edit, and delete her own blog posts (see "Updates From Joanie").
 
 ### Setting the admin password (Joanie does this herself, in Render)
 
