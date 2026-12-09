@@ -4,8 +4,8 @@ h1,h2,h3,.brand-name{font-family:"Baloo 2","Nunito",system-ui,sans-serif}
 /* Sticky brand bar, like the old preview */
 .top{background:var(--rose-soft);border-bottom:3px solid var(--rose);box-shadow:0 2px 12px rgba(178,58,95,.12);position:sticky;top:0;z-index:40;padding:0}
 .brandbar-in{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.brand-skunk{width:62px;height:62px;flex:none;overflow:visible;background:#fff9f3;border:2.5px solid var(--rose);border-radius:50%;padding:5px}
-.brand-skunk svg{width:100%;height:100%;display:block}
+.brand-skunk{width:62px;height:62px;flex:none;overflow:hidden;background:#fff9f3;border:2.5px solid var(--rose);border-radius:50%;padding:5px}
+.brand-skunk img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
 .brand-name{font-weight:800;font-size:1.35rem;color:var(--rose-deep);letter-spacing:.2px;line-height:1.1}
 .brand-oh{display:block;font-size:.8rem;font-weight:900;color:var(--sage-deep);letter-spacing:2px;text-transform:uppercase}
 .brand-sub{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
@@ -53,8 +53,8 @@ button:disabled{opacity:.5;cursor:default}
 .hero-points li{display:flex;gap:10px;align-items:flex-start}
 .hero-points .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--sage)}
 .mascot-strip{display:flex;gap:14px;align-items:center;background:var(--rose-soft);border:2px solid var(--rose);border-radius:18px;padding:10px 16px 10px 10px;margin:0 0 18px;box-shadow:0 2px 12px rgba(178,58,95,.08)}
-.mascot-strip .mascot-img{width:118px;height:118px;flex:none;background:#fff9f3;border:2.5px solid var(--rose);border-radius:50%;padding:6px}
-.mascot-strip .mascot-img svg{width:100%;height:100%;display:block}
+.mascot-strip .mascot-img{width:118px;height:118px;flex:none;overflow:hidden;background:#fff9f3;border:2.5px solid var(--rose);border-radius:50%;padding:6px}
+.mascot-strip .mascot-img img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
 .mascot-strip h2{margin:0 0 4px}
 .mascot-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .mascot-chips span{font-weight:900;font-size:.82rem;padding:5px 12px;border-radius:999px;background:var(--rose-soft);color:var(--rose-deep);border:1.5px solid var(--rose)}
