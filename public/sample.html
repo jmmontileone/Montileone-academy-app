@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Free Sample Lesson — Grade 2, Day 1 | Montileone Academy</title>
+<meta name="description" content="Try a real Grade 2, Day 1 lesson from Montileone Academy Online Homeschool — math, reading, science, and social studies. Free, no login needed." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,500;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fdf1f3; --bg2:#eef4ea; --card:#ffffff; --ink:#3d2b33; --muted:#75616a;
+    --rose:#b84a6e; --rose-deep:#9c3659; --rose-soft:#fbe3ea; --rose-line:#efc3d2;
+    --sage:#5c7f57; --sage-deep:#45663f; --sage-soft:#e3efe0; --sage-line:#bfd6ba;
+    --gold:#e59a2f; --good-bg:#e6f2e1; --good-line:#7fae76; --bad-bg:#fde8ee; --bad-line:#d97b99;
+    --shadow:0 10px 30px rgba(156,54,89,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#22181d; --bg2:#1c241b; --card:#2f2229; --ink:#f8e9ee; --muted:#cdb4bd;
+      --rose:#f2a7bf; --rose-deep:#f7c2d3; --rose-soft:#422b36; --rose-line:#6b4356;
+      --sage:#aecfa8; --sage-deep:#c6e0c1; --sage-soft:#2c3a2a; --sage-line:#4d654a;
+      --gold:#f2b75c; --good-bg:#2c3f2a; --good-line:#8fbf87; --bad-bg:#472b36; --bad-line:#c97b97;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg) 420px,var(--bg2) 100%);color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif;font-size:18px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:var(--rose-deep)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 56px}
+
+  /* free sample banner */
+  .banner{background:var(--sage-deep);color:#fff;text-align:center;padding:12px 16px;font-weight:900;font-size:16.5px}
+  @media (prefers-color-scheme: dark){ .banner{background:#33482f;color:#eef6ea} }
+  .banner strong{background:#fff;color:#45663f;border-radius:999px;padding:2px 12px;margin-right:8px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .banner strong{background:#eef6ea} }
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:34px 0 8px}
+  .school{font-weight:900;color:var(--sage);letter-spacing:.04em;text-transform:uppercase;font-size:14.5px}
+  h1{font-size:clamp(36px,6vw,56px);font-weight:800;margin:8px 0 12px}
+  h1 .pink{color:var(--rose)}
+  .lede{font-size:20px;font-weight:700;color:var(--muted);max-width:34em}
+  .lede b{color:var(--ink)}
+  .hero img{width:100%;height:auto;border-radius:28px;border:4px solid var(--card);box-shadow:var(--shadow);display:block}
+  .hero figcaption{text-align:center;font-weight:800;color:var(--muted);font-size:15px;margin-top:10px}
+  figure{margin:0}
+  .how{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .how span{background:var(--card);border:2px solid var(--rose-line);border-radius:999px;padding:8px 16px;font-weight:900;font-size:15.5px}
+  .how span:nth-child(2){border-color:var(--sage-line)}
+  .start{display:inline-flex;align-items:center;min-height:54px;margin-top:22px;background:var(--rose);color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;text-decoration:none;border-radius:999px;padding:12px 30px;
+    box-shadow:0 8px 20px rgba(184,74,110,.35)}
+  @media (prefers-color-scheme: dark){ .start{background:#b84a6e;color:#fff} }
+  .start:active{transform:translateY(1px)}
+
+  /* sticky subject nav + stars */
+  .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--rose-line);margin:26px -18px 0;padding:10px 18px}
+  .bar-in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--card);
+    border:2px solid var(--sage-line);color:var(--ink);text-decoration:none;font-weight:900;font-size:15.5px}
+  .bar a:nth-child(even){border-color:var(--rose-line)}
+  .stars{margin-left:auto;display:flex;align-items:center;gap:3px;font-weight:900;font-size:15px}
+  .stars svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2}
+  .stars svg.on{fill:var(--gold)}
+  .stars .count{margin-left:6px;color:var(--muted);white-space:nowrap}
+
+  /* lessons */
+  .lesson{background:var(--card);border-radius:30px;box-shadow:var(--shadow);margin-top:34px;overflow:hidden;scroll-margin-top:84px}
+  .lesson-head{display:flex;gap:16px;align-items:center;padding:24px 28px 20px;background:var(--rose-soft)}
+  .lesson.sage .lesson-head{background:var(--sage-soft)}
+  .num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px}
+  .lesson.sage .num{background:var(--sage)}
+  @media (prefers-color-scheme: dark){ .num{background:#b84a6e} .lesson.sage .num{background:#5c7f57} }
+  .subject{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--rose-deep)}
+  .lesson.sage .subject{color:var(--sage-deep)}
+  .lesson h2{font-size:clamp(27px,4.5vw,38px);font-weight:800}
+  .lesson-body{padding:24px 28px 30px}
+  .intro{font-size:19.5px;font-weight:700;max-width:62ch}
+
+  /* little visual helpers */
+  .visual{margin:22px 0 6px;border:2px dashed var(--rose-line);border-radius:22px;padding:18px;background:var(--bg)}
+  .lesson.sage .visual{border-color:var(--sage-line);background:var(--bg2)}
+  .visual .cap{text-align:center;font-weight:900;color:var(--muted);font-size:15px;margin-top:12px}
+  .houses{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:0 auto}
+  .house{text-align:center;border-radius:18px;padding:14px 6px 12px;background:var(--card);border:2px solid var(--rose-line)}
+  .house .digit{font-family:"Baloo 2",sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--rose)}
+  .house:nth-child(2) .digit{color:var(--sage)} .house:nth-child(3) .digit{color:var(--gold)}
+  .house .place{font-weight:900;text-transform:uppercase;font-size:13.5px;letter-spacing:.05em;color:var(--muted)}
+  .house .worth{font-weight:900;font-size:19px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .chip{background:var(--card);border:2px solid var(--sage-line);border-radius:16px;padding:10px 20px;font-family:"Baloo 2",sans-serif;
+    font-weight:800;font-size:30px}
+  .chip b{color:var(--rose);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:4px;text-underline-offset:5px}
+  .chip small{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:900;color:var(--muted);text-align:center}
+  .states{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .state{text-align:center;background:var(--card);border:2px solid var(--rose-line);border-radius:18px;padding:16px 8px 12px}
+  .state svg{width:64px;height:64px}
+  .state .name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:23px}
+  .state .desc{font-weight:800;color:var(--muted);font-size:15.5px;line-height:1.35}
+  .mapwrap{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center}
+  .compass{text-align:center}
+  .compass svg{width:128px;height:128px}
+  .gridmap{border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+  .gridmap th,.gridmap td{width:52px;height:52px;text-align:center;font-weight:900;border:2px solid var(--sage-line);font-size:19px}
+  .gridmap th{background:var(--sage-soft);color:var(--sage-deep)}
+  .gridmap td.star{background:var(--rose-soft);color:var(--rose);font-size:28px}
+
+  h3{font-size:24px;font-weight:800;margin:26px 0 12px}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0;padding:0}
+  .keys li{border-radius:18px;padding:14px 18px;background:var(--rose-soft);font-weight:700}
+  .lesson.sage .keys li{background:var(--sage-soft)}
+  .keys b{display:block;font-family:"Baloo 2",sans-serif;font-size:20px}
+  .keys .ex{color:var(--muted);font-weight:800}
+
+  /* practice */
+  .practice{margin-top:8px}
+  .q{border:2px solid var(--rose-line);border-radius:22px;padding:20px;margin-top:16px}
+  .lesson.sage .q{border-color:var(--sage-line)}
+  .q .qtag{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:13.5px;color:var(--rose-deep)}
+  .lesson.sage .q .qtag{color:var(--sage-deep)}
+  .q .qtext{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:23px;line-height:1.3;margin:4px 0 16px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choices.wide{grid-template-columns:1fr}
+  .choice{display:flex;align-items:center;gap:12px;min-height:60px;text-align:left;cursor:pointer;
+    background:var(--card);color:var(--ink);border:3px solid var(--rose-line);border-radius:18px;
+    padding:12px 16px;font-family:"Nunito",sans-serif;font-weight:900;font-size:19px;line-height:1.3}
+  .lesson.sage .choice{border-color:var(--sage-line)}
+  .choice .letter{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);
+    display:grid;place-items:center;font-size:16px}
+  .lesson.sage .choice .letter{background:var(--sage-soft);color:var(--sage-deep)}
+  .choice:hover{border-color:var(--rose)}
+  .lesson.sage .choice:hover{border-color:var(--sage)}
+  .choice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .choice.right{background:var(--good-bg);border-color:var(--good-line)}
+  .choice.right .letter{background:var(--good-line);color:#fff}
+  .choice.wrong{background:var(--bad-bg);border-color:var(--bad-line);animation:shake .35s}
+  .choice.wrong .letter{background:var(--bad-line);color:#fff}
+  .choice:disabled{cursor:default;opacity:.75;color:var(--ink);-webkit-text-fill-color:var(--ink);background:var(--card)}
+  .choice.right:disabled{opacity:1;background:var(--good-bg)}
+  .choice.wrong:disabled{background:var(--bad-bg)}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .feedback{display:none;margin-top:16px;border-radius:18px;padding:16px 18px;font-weight:800;font-size:17.5px}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg);border:2px solid var(--good-line)}
+  .feedback.try{background:var(--bad-bg);border:2px solid var(--bad-line)}
+  .feedback .verdict{font-family:"Baloo 2",sans-serif;font-size:21px;display:block;margin-bottom:2px}
+
+  /* finish + signup */
+  .finish{display:none;margin-top:38px;text-align:center;background:var(--sage-soft);border:3px solid var(--sage-line);
+    border-radius:30px;padding:30px 24px}
+  .finish.show{display:block}
+  .finish h2{font-size:34px;font-weight:800}
+  .finish p{font-weight:800;color:var(--muted);margin-top:8px;font-size:18.5px}
+  .signup{margin-top:38px;background:var(--rose-soft);border:3px solid var(--rose-line);border-radius:30px;
+    padding:34px 28px;text-align:center}
+  .signup h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+  .signup p{font-weight:800;color:var(--muted);font-size:19px;max-width:38em;margin:12px auto 0}
+  .signup p b{color:var(--ink)}
+  .price{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 6px}
+  .price span{background:var(--card);border:2px solid var(--sage-line);border-radius:18px;padding:12px 20px;font-weight:900;font-size:17.5px}
+  .signup .cta{display:inline-flex;align-items:center;min-height:58px;margin-top:20px;background:var(--rose);color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;text-decoration:none;border-radius:999px;padding:14px 36px;
+    box-shadow:0 8px 20px rgba(184,74,110,.35)}
+  @media (prefers-color-scheme: dark){ .signup .cta{background:#b84a6e} }
+  .signup .site{display:block;margin-top:14px;font-weight:900;font-size:17px;padding:8px}
+  footer{text-align:center;color:var(--muted);font-weight:800;font-size:15px;margin-top:34px}
+
+  @media (max-width:720px){
+    body{font-size:17px}
+    .hero{grid-template-columns:1fr;padding-top:26px;gap:20px}
+    .hero figure{max-width:420px;margin:0 auto;width:100%}
+    .lesson-head{padding:20px 20px 16px}
+    .lesson-body{padding:20px 18px 24px}
+    .keys{grid-template-columns:1fr}
+    .choices{grid-template-columns:1fr}
+    .states{grid-template-columns:1fr}
+    .state{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px}
+    .state svg{width:52px;height:52px;flex:none}
+    .stars{margin-left:0;width:100%}
+    .house .digit{font-size:42px}
+    .gridmap th,.gridmap td{width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px 14px;background:#fff7f9;border-bottom:2px solid #efc3d2;font-family:'Nunito',system-ui,sans-serif;font-weight:800">
+<a href="/" style="color:#9c3659;text-decoration:none;padding:6px 12px;border-radius:999px">Home</a>
+<a href="/about.html" style="color:#9c3659;text-decoration:none;padding:6px 12px;border-radius:999px">About Us</a>
+<a href="/sample.html" aria-current="page" style="color:#fff;background:#b84a6e;text-decoration:none;padding:6px 12px;border-radius:999px">Free Sample Lesson</a>
+<a href="/library.html" style="color:#9c3659;text-decoration:none;padding:6px 12px;border-radius:999px">Library</a>
+<a href="/blog.html" style="color:#9c3659;text-decoration:none;padding:6px 12px;border-radius:999px">Updates From Joanie</a>
+<a href="/signup.html" style="color:#9c3659;text-decoration:none;padding:6px 12px;border-radius:999px">Sign Up</a>
+</nav>
+
+<div class="banner"><strong>FREE SAMPLE</strong> One whole day of Grade 2 — try it with your child. No login needed.</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="school">Montileone Academy · Online Homeschool</p>
+      <h1>Grade 2, Day 1 — <span class="pink">come try a real school day!</span></h1>
+      <p class="lede">This is a <b>free sample of one day</b> at Montileone Academy. Sit with your child, read each little lesson out loud together, then tap an answer to each practice question. You will see right away if it is right — and why.</p>
+      <div class="how">
+        <span>4 subjects</span><span>8 practice questions</span><span>About 20 minutes</span>
+      </div>
+      <a class="start" href="#math">Start with Math ↓</a>
+    </div>
+    <figure>
+      <img src="/snarky.svg" alt="Snarky the skunk, with a pink flower behind her ear, reading a book with a number block, a water droplet, and a compass rose floating nearby" />
+      <figcaption>Snarky will learn right along with you.</figcaption>
+    </figure>
+  </header>
+
+  <nav class="bar" aria-label="Subjects and your stars">
+    <div class="bar-in">
+      <a href="#math">1 · Math</a>
+      <a href="#reading">2 · Reading</a>
+      <a href="#science">3 · Science</a>
+      <a href="#social">4 · Social Studies</a>
+      <div class="stars" aria-label="Stars earned">
+        <span id="starRow" aria-hidden="true"></span>
+        <span class="count" id="starCount">0 of 8 stars</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1 MATH -->
+  <section class="lesson" id="math">
+    <div class="lesson-head">
+      <div class="num" aria-hidden="true">1</div>
+      <div><p class="subject">Math</p><h2>Place Value to 1,000</h2></div>
+    </div>
+    <div class="lesson-body">
+      <p class="intro">Numbers can grow all the way to 1,000, and every digit has a home that tells its value. In 347, the 3 lives in the hundreds place, so it is worth 300 — not 3. The 4 is worth 40, and the 7 is worth just 7.</p>
+
+      <div class="visual" aria-label="The number 347 broken into hundreds, tens, and ones">
+        <div class="houses">
+          <div class="house"><div class="digit">3</div><div class="place">Hundreds</div><div class="worth">worth 300</div></div>
+          <div class="house"><div class="digit">4</div><div class="place">Tens</div><div class="worth">worth 40</div></div>
+          <div class="house"><div class="digit">7</div><div class="place">Ones</div><div class="worth">worth 7</div></div>
+        </div>
+        <p class="cap">347 = 300 + 40 + 7 — every digit's home tells its value.</p>
+      </div>
+
+      <h3>Key ideas</h3>
+      <ul class="keys">
+        <li><b>Hundreds place</b>The third place from the right. <span class="ex">The 5 in 512 is worth 500.</span></li>
+        <li><b>Tens and ones</b><span class="ex">In 512, the 1 is worth 10 and the 2 is worth 2.</span></li>
+        <li><b>Expanded form</b>A number stretched out into its parts. <span class="ex">512 = 500 + 10 + 2.</span></li>
+        <li><b>Zero the place-holder</b><span class="ex">In 405, the 0 holds the tens place.</span> Without it, 405 would collapse into 45.</li>
+      </ul>
+
+      <div class="practice">
+        <h3>Your turn — tap an answer</h3>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 1 of 2</p>
+          <p class="qtext">What number is 4 hundreds, 1 tens, and 3 ones?</p>
+          <div class="choices">
+            <button class="choice" data-correct="1"><span class="letter">A</span>413</button>
+            <button class="choice"><span class="letter">B</span>420</button>
+            <button class="choice"><span class="letter">C</span>417</button>
+            <button class="choice"><span class="letter">D</span>422</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="4 hundreds = 400, 1 tens = 10, 3 ones = 3. Add them up: 413."></div>
+        </div>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 2 of 2</p>
+          <p class="qtext">In the number 413, what is the value of the digit 4?</p>
+          <div class="choices">
+            <button class="choice"><span class="letter">A</span>410</button>
+            <button class="choice"><span class="letter">B</span>40</button>
+            <button class="choice"><span class="letter">C</span>4</button>
+            <button class="choice" data-correct="1"><span class="letter">D</span>400</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="The digit 4 sits in the hundreds place, so it is worth 400."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 READING -->
+  <section class="lesson sage" id="reading">
+    <div class="lesson-head">
+      <div class="num" aria-hidden="true">2</div>
+      <div><p class="subject">Reading &amp; Writing</p><h2>Long Vowels &amp; Word Patterns</h2></div>
+    </div>
+    <div class="lesson-body">
+      <p class="intro">Long vowels say their own names — the A in “cake,” the E in “tree,” the O in “boat.” English spells those sounds in teams: two vowels working together (ai, ee, oa), a vowel with a silent e helper, or a vowel bossed by an r (ar, or, er).</p>
+
+      <div class="visual" aria-label="Long vowel words: cake, tree, and boat">
+        <div class="chips">
+          <span class="chip">c<b>a</b>ke<small>A says its name</small></span>
+          <span class="chip">tr<b>ee</b><small>E says its name</small></span>
+          <span class="chip">b<b>oa</b>t<small>O says its name</small></span>
+        </div>
+        <p class="cap">Say each word out loud. Hear the vowel say its own name?</p>
+      </div>
+
+      <h3>Key ideas</h3>
+      <ul class="keys">
+        <li><b>Vowel team</b>Two vowels together that make one sound. <span class="ex">ai in rain, ee in tree, oa in boat.</span></li>
+        <li><b>Silent e</b>The e at the end of a word that stays quiet but makes the first vowel long. <span class="ex">cap → cape.</span></li>
+        <li><b>R-controlled vowel</b>A vowel followed by r changes its sound. <span class="ex">ar in car, or in corn, er in fern.</span></li>
+        <li><b>Two-syllable word</b>A word with two beats. <span class="ex">rain-bow, bas-ket, sun-set.</span></li>
+      </ul>
+
+      <div class="practice">
+        <h3>Your turn — tap an answer</h3>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 1 of 2</p>
+          <p class="qtext">Which word has an r-controlled vowel (the r bosses the vowel)?</p>
+          <div class="choices">
+            <button class="choice"><span class="letter">A</span>cone</button>
+            <button class="choice"><span class="letter">B</span>cape</button>
+            <button class="choice" data-correct="1"><span class="letter">C</span>corn</button>
+            <button class="choice"><span class="letter">D</span>cat</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="In corn, the or makes the r-controlled sound — the vowel doesn't say its name."></div>
+        </div>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 2 of 2</p>
+          <p class="qtext">Which word uses silent e to make a long vowel?</p>
+          <div class="choices">
+            <button class="choice"><span class="letter">A</span>pink</button>
+            <button class="choice"><span class="letter">B</span>pig</button>
+            <button class="choice"><span class="letter">C</span>pin</button>
+            <button class="choice" data-correct="1"><span class="letter">D</span>pine</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="pin + silent e = pine. The e stays quiet but makes the i long."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SCIENCE -->
+  <section class="lesson" id="science">
+    <div class="lesson-head">
+      <div class="num" aria-hidden="true">3</div>
+      <div><p class="subject">Science</p><h2>Matter: Solids, Liquids &amp; Gases</h2></div>
+    </div>
+    <div class="lesson-body">
+      <p class="intro">Everything you can touch is matter, and matter comes in three states. Solids keep their own shape (a block stays a block). Liquids pour and take the shape of their container (water becomes cup-shaped, puddle-shaped). Gases spread out to fill all the space they can — the air in a balloon is a gas, stretched thin across the whole balloon. Heat and cold can move matter from one state to another.</p>
+
+      <div class="visual" aria-label="The three states of matter: solid, liquid, and gas">
+        <div class="states">
+          <div class="state">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="18" width="40" height="34" rx="4" fill="#bfd6ba" stroke="#5c7f57" stroke-width="3"/><path d="M12 30h40M32 18v34" stroke="#5c7f57" stroke-width="3"/></svg>
+            <div><div class="name">Solid</div><div class="desc">Keeps its own shape</div></div>
+          </div>
+          <div class="state">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10h28l-4 42a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#fbe3ea" stroke="#b84a6e" stroke-width="3"/><path d="M20.5 26h23l-2.2 24a3 3 0 0 1-3 2.7h-12.6a3 3 0 0 1-3-2.7z" fill="#e88bab"/></svg>
+            <div><div class="name">Liquid</div><div class="desc">Pours and takes its container's shape</div></div>
+          </div>
+          <div class="state">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="26" rx="18" ry="20" fill="#fdeecb" stroke="#e59a2f" stroke-width="3"/><path d="M32 46l-3 6h6zM32 52c-4 4 4 6 0 10" fill="none" stroke="#e59a2f" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><div class="name">Gas</div><div class="desc">Spreads out to fill its space</div></div>
+          </div>
+        </div>
+        <p class="cap">A block, a cup of water, and the air in a balloon.</p>
+      </div>
+
+      <h3>Key ideas</h3>
+      <ul class="keys">
+        <li><b>Matter</b>Anything that takes up space. <span class="ex">Rocks, water, air.</span></li>
+        <li><b>Solid</b>Matter that keeps its own shape. <span class="ex">Wood, ice, a crayon.</span></li>
+        <li><b>Liquid</b>Matter that pours and takes its container's shape. <span class="ex">Water, milk, juice.</span></li>
+        <li><b>Gas</b>Matter that spreads out to fill its space. <span class="ex">The air inside a balloon or a bubble.</span></li>
+        <li><b>Property</b>Something you can observe about a material. <span class="ex">Hard, soft, bendy, rough, smooth, heavy.</span></li>
+      </ul>
+
+      <div class="practice">
+        <h3>Your turn — tap an answer</h3>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 1 of 2</p>
+          <p class="qtext">Steam rising from hot soup is…</p>
+          <div class="choices wide">
+            <button class="choice" data-correct="1"><span class="letter">A</span>water that heated into a gas (water vapor)</button>
+            <button class="choice"><span class="letter">B</span>a solid</button>
+            <button class="choice"><span class="letter">C</span>smoke</button>
+            <button class="choice"><span class="letter">D</span>proof the water disappeared</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="Heated water can become a gas called water vapor. The matter didn't disappear — it changed state."></div>
+        </div>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 2 of 2</p>
+          <p class="qtext">Which material would you test if you wanted to know which is most FLEXIBLE (bendy)?</p>
+          <div class="choices wide">
+            <button class="choice" data-correct="1"><span class="letter">A</span>Bend each one the same way and compare</button>
+            <button class="choice"><span class="letter">B</span>Weigh them</button>
+            <button class="choice"><span class="letter">C</span>Drop them in water</button>
+            <button class="choice"><span class="letter">D</span>Smell them</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="To compare a property, test it the same way for each material — bending tests flexibility."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 SOCIAL STUDIES -->
+  <section class="lesson sage" id="social">
+    <div class="lesson-head">
+      <div class="num" aria-hidden="true">4</div>
+      <div><p class="subject">Social Studies</p><h2>Map Skills &amp; Continents</h2></div>
+    </div>
+    <div class="lesson-body">
+      <p class="intro">A map is a drawing of a place from above, and it comes with tools. The compass rose shows directions — north, east, south, west. The map key (or legend) explains the symbols. A grid of rows and columns helps you name exactly where things are. With those tools you can find the seven continents and five oceans — the whole world on one page.</p>
+
+      <div class="visual" aria-label="A compass rose and a map grid with a star in square B-4">
+        <div class="mapwrap">
+          <div class="compass">
+            <svg viewBox="0 0 128 128" role="img" aria-label="Compass rose pointing north, east, south, and west">
+              <circle cx="64" cy="64" r="40" fill="#e3efe0" stroke="#5c7f57" stroke-width="3"/>
+              <path d="M64 14 L74 64 L64 54 L54 64 Z" fill="#b84a6e"/>
+              <path d="M64 114 L54 64 L64 74 L74 64 Z" fill="#5c7f57"/>
+              <path d="M114 64 L64 74 L74 64 L64 54 Z" fill="#e59a2f"/>
+              <path d="M14 64 L64 54 L54 64 L64 74 Z" fill="#8fae89"/>
+              <text x="64" y="12" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="currentColor">N</text>
+              <text x="64" y="126" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="currentColor">S</text>
+              <text x="121" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="currentColor">E</text>
+              <text x="8" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="currentColor">W</text>
+            </svg>
+            <p class="cap" style="margin-top:2px">The compass rose</p>
+          </div>
+          <div>
+            <table class="gridmap" aria-label="Map grid. A star sits in square B-4.">
+              <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+              <tr><th>3</th><td></td><td></td><td></td></tr>
+              <tr><th>4</th><td></td><td class="star">★</td><td></td></tr>
+              <tr><th>5</th><td></td><td></td><td></td></tr>
+            </table>
+            <p class="cap">Can you find the ★? It is in square B-4.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Key ideas</h3>
+      <ul class="keys">
+        <li><b>Compass rose</b>The star on a map that points out north, east, south, and west.</li>
+        <li><b>Map key / legend</b>The box that explains what each symbol and color on the map means.</li>
+        <li><b>Grid</b>Rows and columns <span class="ex">like B-3</span> that name squares on a map so you can locate things.</li>
+        <li><b>Continent</b>One of Earth's seven great land masses. <span class="ex">North America, South America, Africa, Europe, Asia, Australia, Antarctica.</span></li>
+        <li><b>Ocean</b>One of five great salt-water bodies. <span class="ex">Pacific, Atlantic, Indian, Southern, Arctic.</span></li>
+      </ul>
+
+      <div class="practice">
+        <h3>Your turn — tap an answer</h3>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 1 of 2</p>
+          <p class="qtext">A map's star symbol ★ means “capital city,” says the key. You find a ★ in square B-4. What did you find?</p>
+          <div class="choices wide">
+            <button class="choice"><span class="letter">A</span>A star in the sky</button>
+            <button class="choice" data-correct="1"><span class="letter">B</span>The capital city, in square B-4</button>
+            <button class="choice"><span class="letter">C</span>A river in B-4</button>
+            <button class="choice"><span class="letter">D</span>A mountain in B-4</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="Use the key for the symbol's meaning and the grid for its place."></div>
+        </div>
+
+        <div class="q" data-q>
+          <p class="qtag">Practice 2 of 2</p>
+          <p class="qtext">Which continent is covered in ice and has no permanent towns or cities?</p>
+          <div class="choices">
+            <button class="choice"><span class="letter">A</span>Australia</button>
+            <button class="choice"><span class="letter">B</span>Asia</button>
+            <button class="choice"><span class="letter">C</span>Africa</button>
+            <button class="choice" data-correct="1"><span class="letter">D</span>Antarctica</button>
+          </div>
+          <div class="feedback" role="status" aria-live="polite" data-why="Antarctica, at the South Pole, hosts scientists but no permanent residents."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="finish" id="finish" role="status">
+    <h2>You finished Day 1 — all 8 stars!</h2>
+    <p>Math, reading, science, and social studies, done. That is exactly what a day at Montileone Academy feels like.</p>
+  </div>
+
+  <section class="signup" aria-label="Sign up for Montileone Academy">
+    <h2>Like what you see? Come learn with us.</h2>
+    <p><b>Montileone Academy Online Homeschool</b> has lessons that teach your child — reading, math, science, and social studies, step by step, with practice just like this every day.</p>
+    <div class="price">
+      <span>Grades 2–6</span>
+      <span>First 3 days free</span>
+      <span>Then $14.99 per child a month</span>
+    </div>
+    <a class="cta" href="/signup.html">Start your free 3 days</a>
+    <a class="site" href="/">montileoneacademy.com</a>
+  </section>
+
+  <footer>Montileone Academy Online Homeschool · Free sample — Grade 2, Day 1</footer>
+</div>
+
+<script>
+(function(){
+  var starPath = "M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z";
+  var row = document.getElementById('starRow');
+  var count = document.getElementById('starCount');
+  var questions = Array.prototype.slice.call(document.querySelectorAll('[data-q]'));
+  var total = questions.length, earned = 0, stars = [];
+  for (var i = 0; i < total; i++){
+    var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24');
+    var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', starPath);
+    s.appendChild(p); row.appendChild(s); stars.push(s);
+  }
+  function updateStars(){
+    stars.forEach(function(s,i){ s.classList.toggle('on', i < earned); });
+    count.textContent = earned + ' of ' + total + ' stars';
+    if (earned === total) document.getElementById('finish').classList.add('show');
+  }
+  var praise = ['Yes! That is right.','You got it!','Great thinking!','Exactly right!'];
+  questions.forEach(function(q, qi){
+    var feedback = q.querySelector('.feedback');
+    var why = feedback.getAttribute('data-why');
+    var done = false;
+    q.querySelectorAll('.choice').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        if (btn.hasAttribute('data-correct')){
+          done = true; earned++;
+          btn.classList.add('right');
+          q.querySelectorAll('.choice').forEach(function(b){ b.disabled = true; });
+          feedback.className = 'feedback show good';
+          feedback.innerHTML = '';
+          var v = document.createElement('span'); v.className = 'verdict';
+          v.textContent = '★ ' + praise[qi % praise.length];
+          feedback.appendChild(v);
+          feedback.appendChild(document.createTextNode(why));
+          updateStars();
+        } else {
+          btn.classList.add('wrong');
+          btn.disabled = true;
+          feedback.className = 'feedback show try';
+          feedback.innerHTML = '';
+          var v2 = document.createElement('span'); v2.className = 'verdict';
+          v2.textContent = 'Not quite — good try! Here is a clue:';
+          feedback.appendChild(v2);
+          feedback.appendChild(document.createTextNode(why + ' Now tap the answer that fits.'));
+        }
+      });
+    });
+  });
+  updateStars();
+})();
+</script>
+</body>
+</html>
