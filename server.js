@@ -47,6 +47,33 @@ function adminCheckPassword(password) {
 const GRADES = ['2', '3', '4', '5', '6'];
 const CONTENTS = {};
 for (const g of GRADES) CONTENTS[g] = JSON.parse(fs.readFileSync(path.join(__dirname, 'server', 'grade' + g + '-content.json'), 'utf8'));
+// Reading Library expansion (approved Dec 14, 2026): 4 new books per grade,
+// LibriVox listen links + tags/length/parent notes for existing titles, and
+// a Poetry & Short Stories shelf. Existing readingShelf entries and their
+// `key` values are untouched, so student reading logs still match.
+const LIBRARY_EXPANSION = JSON.parse(fs.readFileSync(path.join(__dirname, 'server', 'library-expansion.json'), 'utf8'));
+for (const g of GRADES) {
+  const shelf = CONTENTS[g].readingShelf || (CONTENTS[g].readingShelf = []);
+  for (const b of shelf) {
+    const extra = (LIBRARY_EXPANSION.enrichment || {})[b.title];
+    if (extra) Object.assign(b, extra);
+    if (b.isNew === undefined) b.isNew = false;
+  }
+  for (const b of (LIBRARY_EXPANSION.additions || {})[g] || []) {
+    if (!shelf.some(x => x.key === b.key)) shelf.push(b);
+  }
+}
+const POETRY_SHELF = LIBRARY_EXPANSION.poetryShelf || [];
+function bookOut(b) {
+  return {
+    key: b.key || null, title: b.title, author: b.author, kind: b.kind,
+    year: b.year || null, blurb: b.blurb || null,
+    gutenbergUrl: b.gutenbergUrl || null,
+    librivoxUrl: b.librivoxUrl || null,
+    tags: b.tags || [], length: b.length || null,
+    isNew: !!b.isNew, note: b.note || null,
+  };
+}
 function contentFor(grade) { return CONTENTS[GRADES.includes(String(grade)) ? String(grade) : '2']; }
 function gradeLabel(grade) { return contentFor(grade).gradeLabel; }
 const SUBJECT_LABELS = { math: 'Math', ela: 'Reading & Writing', science: 'Science', social: 'Social Studies' };
@@ -554,7 +581,7 @@ app.get('/api/admin/content/overview', requireAdmin, (req, res) => {
           subject: s.subject, label: s.label,
           units: s.units.map(u => ({ unit: u.unit, title: u.title, strand: u.strand, days: u.days, weeks: u.weeks, focus: u.focus })),
         })),
-        readingShelf: (c.readingShelf || []).map(b => ({ title: b.title, author: b.author, kind: b.kind, year: b.year, gutenbergUrl: b.gutenbergUrl || null })),
+        readingShelf: (c.readingShelf || []).map(bookOut),
         handwriting: c.handwriting ? { bandLabel: c.handwriting.bandLabel, sheets: (c.handwriting.sheets || []).map(x => x.title) } : null,
       };
     }),
@@ -684,13 +711,13 @@ app.get('/api/library', (req, res) => {
       return {
         grade: g,
         gradeLabel: c.gradeLabel,
-        books: (c.readingShelf || []).map(b => ({
-          title: b.title, author: b.author, kind: b.kind,
-          year: b.year || null, blurb: b.blurb || null,
-          gutenbergUrl: b.gutenbergUrl || null,
-        })),
+        books: (c.readingShelf || []).map(bookOut),
       };
     }),
+    poetryShelf: POETRY_SHELF.map(band => ({
+      band: band.band,
+      books: (band.books || []).map(bookOut),
+    })),
   });
 });
 app.post('/api/admin/blog', requireAdmin, asyncH(async (req, res) => {

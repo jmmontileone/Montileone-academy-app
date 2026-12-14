@@ -10,7 +10,13 @@ only ever sees that grade's lessons, days, reading shelf, and handwriting.
 
 The reading shelf links each book to its own Project Gutenberg page
 (`gutenbergUrl` in the content files); there are no Internet Archive links
-in this app.
+in this app. The Dec 14, 2026 library expansion
+(`server/library-expansion.json`, merged into each grade's shelf at startup)
+adds 4 new books per grade (52 listings in all: 11/10/10/10/11), free
+LibriVox listen links (`librivoxUrl`; only *The Mysterious Affair at
+Styles* has no free audio), interest/length tags, NEW badges, parent
+notes, and a Poetry & Short Stories shelf. Existing shelf entries and
+their `key` values are unchanged, so student reading logs still match.
 
 ## What it does
 
@@ -64,9 +70,11 @@ page). Anyone can read it; nobody can comment or post except Joanie.
 
 The Reading Library is at **`/library.html`** (linked in the nav on every
 page). Anyone can open it with no login, no trial, and no subscription —
-it lists every grade's reading shelf (Grades 2–6) with each book's title,
-author, and its own Project Gutenberg link. Public API: `GET /api/library`
-(anyone). Only the list is public: lessons, quizzes, tests, grades,
+it lists every grade's reading shelf (Grades 2–6, 52 listings) with each
+book's title, author, Project Gutenberg read link, and LibriVox listen
+link where one exists, plus interest filters and a Poetry & Short
+Stories shelf. Public API: `GET /api/library` (anyone), returning
+`grades` and `poetryShelf`. Only the list is public: lessons, quizzes, tests, grades,
 progress, and the student reading log stay behind the student login and
 the trial/subscription paywall.
 

@@ -1,0 +1,635 @@
+{
+  "_comment": "Reading Library expansion approved by Joanie Dec 14, 2026. Additions append to each grade readingShelf; enrichment adds LibriVox/tags/length/note to existing titles (matched by exact title, existing keys untouched); poetryShelf is the Poetry & Short Stories section. Styles has librivoxUrl null: no free audio found.",
+  "additions": {
+    "2": [
+      {
+        "key": "the-tale-of-peter-rabbit",
+        "title": "The Tale of Peter Rabbit",
+        "author": "Beatrix Potter",
+        "kind": "Picture tale",
+        "year": 1902,
+        "blurb": "Peter disobeys his mother, squeezes into Mr. McGregor's garden, and has to run for his life. The Potter story that started them all.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/14838",
+        "librivoxUrl": "https://librivox.org/the-tale-of-peter-rabbit-and-others-by-beatrix-potter/",
+        "tags": [
+          "Animals"
+        ],
+        "length": "Short",
+        "isNew": true,
+        "note": "Audio is Section 01 of a Potter collection."
+      },
+      {
+        "key": "raggedy-ann-stories",
+        "title": "Raggedy Ann Stories",
+        "author": "Johnny Gruelle",
+        "kind": "Chapter stories",
+        "year": 1918,
+        "blurb": "A kind rag doll with a candy heart has gentle adventures in the nursery and beyond. Sweet, silly, and easy to read a chapter at a time.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/18190",
+        "librivoxUrl": "https://librivox.org/raggedy-ann-stories-by-johnny-gruelle/",
+        "tags": [
+          "Funny"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "old-mother-west-wind",
+        "title": "Old Mother West Wind",
+        "author": "Thornton W. Burgess",
+        "kind": "Animal tales",
+        "year": 1910,
+        "blurb": "Peter Rabbit, Reddy Fox, and their Green Forest neighbors learn how the wild world works, one short tale at a time.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/2557",
+        "librivoxUrl": "https://librivox.org/old-mother-west-wind-by-thornton-w-burgess/",
+        "tags": [
+          "Animals"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "Nature is honest here: predators hunt prey, and one chapter has a fish get eaten."
+      },
+      {
+        "key": "a-childs-garden-of-verses",
+        "title": "A Child's Garden of Verses",
+        "author": "Robert Louis Stevenson",
+        "kind": "Poetry",
+        "year": 1885,
+        "blurb": "Short poems about swings, shadows, rain, and bedtime, written in a child's own voice. Perfect for one poem before bed.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/25617",
+        "librivoxUrl": "https://librivox.org/a-childs-garden-of-verses-by-robert-louis-stevenson-4/",
+        "tags": [
+          "Poetry"
+        ],
+        "length": "Short",
+        "isNew": true,
+        "note": null
+      }
+    ],
+    "3": [
+      {
+        "key": "the-adventures-of-pinocchio",
+        "title": "The Adventures of Pinocchio",
+        "author": "Carlo Collodi",
+        "kind": "Fantasy novel",
+        "year": 1883,
+        "blurb": "A wooden puppet who wants to be a real boy keeps making the wrong choice, and learning the hard way. Much wilder than the movie.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/500",
+        "librivoxUrl": "https://librivox.org/adventures-of-pinocchio-by-c-collodi/",
+        "tags": [
+          "Adventure",
+          "Funny"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "Guided reading: harsher punishments and scary moments than the Disney version."
+      },
+      {
+        "key": "five-children-and-it",
+        "title": "Five Children and It",
+        "author": "E. Nesbit",
+        "kind": "Fantasy novel",
+        "year": 1902,
+        "blurb": "Five children find a sand fairy who grants one wish a day, and every wish goes sideways by sunset. Funny and full of trouble.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/17314",
+        "librivoxUrl": "https://librivox.org/five-children-and-it-by-edith-nesbit/",
+        "tags": [
+          "Funny",
+          "Adventure"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "A stretch to read alone at this grade; great read-aloud. One chapter has dated stereotypes."
+      },
+      {
+        "key": "hans-andersens-fairy-tales-first-series",
+        "title": "Hans Andersen's Fairy Tales, First Series",
+        "author": "Hans Christian Andersen",
+        "kind": "Fairy tales",
+        "year": 1886,
+        "blurb": "The Ugly Duckling, Little Thumbelina, and The Snow Queen, in an edition picked to be easy for eight- and nine-year-olds.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/32571",
+        "librivoxUrl": "https://librivox.org/andersens-fairy-tales-by-hc-andersen/",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "Audio is a different Andersen collection; some tales have sad endings. Start with The Snow Queen."
+      },
+      {
+        "key": "grimms-fairy-tales-selected-for-children",
+        "title": "Grimm's Fairy Tales (selected for children)",
+        "author": "Jacob & Wilhelm Grimm",
+        "kind": "Fairy tales",
+        "year": 1927,
+        "blurb": "A selected edition of 51 tales chosen as suitable for children. Start with The Elves and the Shoemaker, The Bremen Town-Musicians, and The Golden Goose.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/52521",
+        "librivoxUrl": "https://librivox.org/grimms-fairy-tales-version-2-by-jacob-wilhelm-grimm/",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": "Audio is a fuller 62-tale set with darker stories; steer listening to the milder tales named here."
+      }
+    ],
+    "4": [
+      {
+        "key": "a-little-princess",
+        "title": "A Little Princess",
+        "author": "Frances Hodgson Burnett",
+        "kind": "Novel",
+        "year": 1905,
+        "blurb": "Sara Crewe goes from rich pupil to penniless servant at her boarding school, and keeps her kind, brave heart through all of it.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/146",
+        "librivoxUrl": "https://librivox.org/a-little-princess-by-frances-hodgson-burnett-3",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "through-the-looking-glass",
+        "title": "Through the Looking-Glass",
+        "author": "Lewis Carroll",
+        "kind": "Fantasy novel",
+        "year": 1871,
+        "blurb": "Alice steps through the mirror into a chessboard world of talking flowers, the Jabberwocky, and a race where everyone wins.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/12",
+        "librivoxUrl": "https://librivox.org/through-the-looking-glass-version-7-by-lewis-carroll/",
+        "tags": [
+          "Funny",
+          "Adventure",
+          "Poetry"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "pollyanna",
+        "title": "Pollyanna",
+        "author": "Eleanor H. Porter",
+        "kind": "Novel",
+        "year": 1913,
+        "blurb": "Pollyanna plays the Glad Game, finding something to be glad about in everything, and slowly changes a whole grumpy town.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/1450",
+        "librivoxUrl": "https://librivox.org/pollyanna-by-eleanor-h-porter",
+        "tags": [
+          "Funny"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "the-merry-adventures-of-robin-hood",
+        "title": "The Merry Adventures of Robin Hood",
+        "author": "Howard Pyle",
+        "kind": "Adventure tales",
+        "year": 1883,
+        "blurb": "Robin Hood and his Merry Men outwit the Sheriff of Nottingham in Sherwood Forest. Archery contests, disguises, and narrow escapes.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/964",
+        "librivoxUrl": "https://librivox.org/the-merry-adventures-of-robin-hood-by-howard-pyle",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": "Old-fashioned thee-and-thou language; fighting and outlawry."
+      }
+    ],
+    "5": [
+      {
+        "key": "the-railway-children",
+        "title": "The Railway Children",
+        "author": "E. Nesbit",
+        "kind": "Novel",
+        "year": 1906,
+        "blurb": "Roberta, Peter, and Phyllis move to a house by the railway and befriend the station staff, the trains, and a mysterious old gentleman.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/1874",
+        "librivoxUrl": "https://librivox.org/railway-children-by-e-nesbit/",
+        "tags": [
+          "Adventure",
+          "Mystery"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "the-prince-and-the-pauper",
+        "title": "The Prince and the Pauper",
+        "author": "Mark Twain",
+        "kind": "Historical novel",
+        "year": 1881,
+        "blurb": "A prince and a poor boy who look exactly alike trade places, and each learns how the other half really lives.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/1837",
+        "librivoxUrl": "https://librivox.org/the-prince-and-the-pauper-version-3-by-mark-twain/",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": "Harsh Tudor punishments and poverty shown plainly."
+      },
+      {
+        "key": "around-the-world-in-eighty-days",
+        "title": "Around the World in Eighty Days",
+        "author": "Jules Verne",
+        "kind": "Adventure novel",
+        "year": 1873,
+        "blurb": "Phileas Fogg bets he can circle the whole world in 80 days, with trains, steamships, an elephant, and a detective on his trail.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/103",
+        "librivoxUrl": "https://librivox.org/around-the-world-in-eighty-days-by-jules-verne-2/",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "Dated colonial attitudes and stereotypes in the original."
+      },
+      {
+        "key": "the-story-of-my-life",
+        "title": "The Story of My Life",
+        "author": "Helen Keller",
+        "kind": "Autobiography",
+        "year": 1903,
+        "blurb": "Helen Keller tells how she learned language, reading, and the whole world after losing her sight and hearing as a small child. A true story.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/2397",
+        "librivoxUrl": "https://librivox.org/the-story-of-my-life-by-helen-keller/",
+        "tags": [
+          "True Stories"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "Audio covers Part I, the autobiography itself. Some vocabulary is a stretch; good with a parent nearby."
+      }
+    ],
+    "6": [
+      {
+        "key": "the-adventures-of-sherlock-holmes",
+        "title": "The Adventures of Sherlock Holmes",
+        "author": "Arthur Conan Doyle",
+        "kind": "Detective stories",
+        "year": 1892,
+        "blurb": "Twelve short cases, including A Scandal in Bohemia and The Red-Headed League. One mystery per sitting, perfect for new Holmes readers.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/1661",
+        "librivoxUrl": "https://librivox.org/the-adventures-of-sherlock-holmes/",
+        "tags": [
+          "Mystery"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": null
+      },
+      {
+        "key": "the-mysterious-affair-at-styles",
+        "title": "The Mysterious Affair at Styles",
+        "author": "Agatha Christie",
+        "kind": "Detective novel",
+        "year": 1920,
+        "blurb": "Christie's very first mystery, and Hercule Poirot's first case: a poisoning at a country house, and everyone is a suspect.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/863",
+        "librivoxUrl": null,
+        "tags": [
+          "Mystery"
+        ],
+        "length": "Medium",
+        "isNew": true,
+        "note": "No free LibriVox audio found for this title."
+      },
+      {
+        "key": "kidnapped",
+        "title": "Kidnapped",
+        "author": "Robert Louis Stevenson",
+        "kind": "Adventure novel",
+        "year": 1886,
+        "blurb": "David Balfour is kidnapped, shipwrecked, and hunted across the Scottish Highlands with the daring Alan Breck Stewart.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/421",
+        "librivoxUrl": "https://librivox.org/kidnapped-by-robert-louis-stevenson",
+        "tags": [
+          "Adventure"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": "Scots dialect in dialogue; violence and a murder."
+      },
+      {
+        "key": "the-works-of-edgar-allan-poe-volume-1",
+        "title": "The Works of Edgar Allan Poe, Volume 1",
+        "author": "Edgar Allan Poe",
+        "kind": "Spooky tales",
+        "year": 1903,
+        "blurb": "Start with The Gold-Bug, a treasure-hunt mystery with a secret code. Other tales in this volume are much spookier, so pick together.",
+        "gutenbergUrl": "https://www.gutenberg.org/ebooks/2147",
+        "librivoxUrl": "https://librivox.org/the-works-of-edgar-allan-poe-raven-edition-volume-1/",
+        "tags": [
+          "Mystery"
+        ],
+        "length": "Long",
+        "isNew": true,
+        "note": "Parent discretion: graphic murder and death in other tales; dated racial dialect in The Gold-Bug."
+      }
+    ]
+  },
+  "enrichment": {
+    "Winnie-the-Pooh": {
+      "librivoxUrl": "https://librivox.org/winnie-the-pooh-version-6-by-a-a-milne/",
+      "tags": [
+        "Funny",
+        "Animals"
+      ],
+      "length": "Medium",
+      "note": null
+    },
+    "The Velveteen Rabbit": {
+      "librivoxUrl": "https://librivox.org/the-velveteen-rabbit-by-margery-williams",
+      "tags": [
+        "Animals"
+      ],
+      "length": "Short",
+      "note": null
+    },
+    "The Tale of Benjamin Bunny": {
+      "librivoxUrl": "https://librivox.org/the-tale-of-peter-rabbit-and-others-by-beatrix-potter/",
+      "tags": [
+        "Animals",
+        "Funny"
+      ],
+      "length": "Short",
+      "note": "Audio is Section 04 of a Potter collection."
+    },
+    "The Tale of Mr. Jeremy Fisher": {
+      "librivoxUrl": "https://librivox.org/the-tale-of-peter-rabbit-and-others-by-beatrix-potter/",
+      "tags": [
+        "Animals",
+        "Funny"
+      ],
+      "length": "Short",
+      "note": "Audio is Section 10 of a Potter collection."
+    },
+    "Just So Stories": {
+      "librivoxUrl": "https://librivox.org/just-so-stories-version-4-by-rudyard-kipling/",
+      "tags": [
+        "Animals",
+        "Funny"
+      ],
+      "length": "Medium",
+      "note": "Parent preview: one story uses a racial slur in the original text and audio."
+    },
+    "Aesop's Fables (read-it-yourself)": {
+      "librivoxUrl": "https://librivox.org/the-aesop-for-children-by-aesop",
+      "tags": [
+        "Animals"
+      ],
+      "length": "Short",
+      "note": "Audio is The Aesop for Children, 146 fables chosen for children."
+    },
+    "The Wind in the Willows (first chapters)": {
+      "librivoxUrl": "https://librivox.org/the-wind-in-the-willows-by-kenneth-grahame-4/",
+      "tags": [
+        "Animals",
+        "Adventure"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "The Tale of Benjamin Bunny & The Tale of Mr. Jeremy Fisher": {
+      "librivoxUrl": "https://librivox.org/the-tale-of-peter-rabbit-and-others-by-beatrix-potter/",
+      "tags": [
+        "Animals",
+        "Funny"
+      ],
+      "length": "Short",
+      "note": "Audio sections 04 and 10 of a Potter collection."
+    },
+    "Alice's Adventures in Wonderland": {
+      "librivoxUrl": "https://librivox.org/alices-adventures-in-wonderland-version-7-by-lewis-carroll/",
+      "tags": [
+        "Funny",
+        "Adventure"
+      ],
+      "length": "Medium",
+      "note": null
+    },
+    "The Wonderful Wizard of Oz": {
+      "librivoxUrl": "https://librivox.org/the-wonderful-wizard-of-oz-version-7-by-l-frank-baum",
+      "tags": [
+        "Adventure",
+        "Funny"
+      ],
+      "length": "Medium",
+      "note": null
+    },
+    "The Secret Garden": {
+      "librivoxUrl": "https://librivox.org/the-secret-garden-by-frances-hodgson-burnett-version-2/",
+      "tags": [
+        "Adventure"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "Peter Pan": {
+      "librivoxUrl": "https://librivox.org/peter-pan-by-j-m-barrie-5/",
+      "tags": [
+        "Adventure"
+      ],
+      "length": "Medium",
+      "note": "Dated stereotypes and pirate violence in the original."
+    },
+    "Heidi": {
+      "librivoxUrl": "https://librivox.org/heidi-by-johanna-spyri-solo",
+      "tags": [
+        "Animals"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "Black Beauty": {
+      "librivoxUrl": "https://librivox.org/black-beauty-by-anna-sewell/",
+      "tags": [
+        "Animals",
+        "True Stories"
+      ],
+      "length": "Medium",
+      "note": "Animal cruelty is shown to teach kindness; some sad chapters."
+    },
+    "The Adventures of Tom Sawyer": {
+      "librivoxUrl": "https://librivox.org/tom-sawyer-by-mark-twain",
+      "tags": [
+        "Adventure",
+        "Funny"
+      ],
+      "length": "Long",
+      "note": "Racial slurs and period attitudes; parent guidance advised."
+    },
+    "Treasure Island": {
+      "librivoxUrl": "https://librivox.org/treasure-island-by-robert-louis-stevenson-2/",
+      "tags": [
+        "Adventure"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "Anne of Green Gables": {
+      "librivoxUrl": "https://librivox.org/anne-of-green-gables-by-lucy-maud-montgomery/",
+      "tags": [
+        "Funny"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "Little Women": {
+      "librivoxUrl": "https://librivox.org/little-women-by-louisa-may-alcott",
+      "tags": [
+        "True Stories"
+      ],
+      "length": "Long",
+      "note": null
+    },
+    "The Call of the Wild": {
+      "librivoxUrl": "https://librivox.org/call-of-the-wild-by-jack-london/",
+      "tags": [
+        "Animals",
+        "Adventure"
+      ],
+      "length": "Medium",
+      "note": "Brutal animal violence and dated racial language."
+    },
+    "The Jungle Book": {
+      "librivoxUrl": "https://librivox.org/the-jungle-book-by-rudyard-kipling/",
+      "tags": [
+        "Animals",
+        "Adventure"
+      ],
+      "length": "Medium",
+      "note": null
+    },
+    "The Hound of the Baskervilles": {
+      "librivoxUrl": "https://librivox.org/the-hound-of-the-baskervilles-version-2-by-sir-arthur-conan-doyle/",
+      "tags": [
+        "Mystery"
+      ],
+      "length": "Medium",
+      "note": null
+    }
+  },
+  "poetryShelf": [
+    {
+      "band": "Grades 2–3",
+      "books": [
+        {
+          "key": "a-childs-garden-of-verses",
+          "title": "A Child's Garden of Verses",
+          "author": "Robert Louis Stevenson",
+          "kind": "Poetry",
+          "year": 1885,
+          "blurb": "Short poems about swings, shadows, rain, and bedtime, written in a child's own voice. Perfect for one poem before bed.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/25617",
+          "librivoxUrl": "https://librivox.org/a-childs-garden-of-verses-by-robert-louis-stevenson-4/",
+          "tags": [
+            "Poetry"
+          ],
+          "length": "Short",
+          "isNew": true,
+          "note": null
+        },
+        {
+          "key": "hans-andersens-fairy-tales-first-series",
+          "title": "Hans Andersen's Fairy Tales, First Series",
+          "author": "Hans Christian Andersen",
+          "kind": "Fairy tales",
+          "year": 1886,
+          "blurb": "The Ugly Duckling, Little Thumbelina, and The Snow Queen, in an edition picked to be easy for eight- and nine-year-olds.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/32571",
+          "librivoxUrl": "https://librivox.org/andersens-fairy-tales-by-hc-andersen/",
+          "tags": [
+            "Adventure"
+          ],
+          "length": "Medium",
+          "isNew": true,
+          "note": "Audio is a different Andersen collection; some tales have sad endings. Start with The Snow Queen."
+        }
+      ]
+    },
+    {
+      "band": "Grades 4–5",
+      "books": [
+        {
+          "key": "poems-every-child-should-know",
+          "title": "Poems Every Child Should Know",
+          "author": "ed. Mary E. Burt",
+          "kind": "Poetry collection",
+          "year": 1904,
+          "blurb": "A big basket of classic poems picked for children, from funny verses to famous lines kids will meet again in school.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/16436",
+          "librivoxUrl": "https://librivox.org/poems-every-child-should-know-edited-by-mary-e-burt/",
+          "tags": [
+            "Poetry"
+          ],
+          "length": "Long",
+          "isNew": true,
+          "note": "Selections vary; preview individual poems for death, war, and old-fashioned language."
+        },
+        {
+          "key": "the-happy-prince-and-other-tales",
+          "title": "The Happy Prince and Other Tales",
+          "author": "Oscar Wilde",
+          "kind": "Short tales",
+          "year": 1888,
+          "blurb": "A golden statue and a little swallow give everything away to help the poor. Beautiful, and some endings will make you cry.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/30120",
+          "librivoxUrl": "https://librivox.org/the-happy-prince-and-other-tales-by-oscar-wilde",
+          "tags": [
+            "Adventure"
+          ],
+          "length": "Short",
+          "isNew": true,
+          "note": null
+        }
+      ]
+    },
+    {
+      "band": "Grade 6",
+      "books": [
+        {
+          "key": "the-adventures-of-sherlock-holmes",
+          "title": "The Adventures of Sherlock Holmes",
+          "author": "Arthur Conan Doyle",
+          "kind": "Detective stories",
+          "year": 1892,
+          "blurb": "Twelve short cases, including A Scandal in Bohemia and The Red-Headed League. One mystery per sitting, perfect for new Holmes readers.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/1661",
+          "librivoxUrl": "https://librivox.org/the-adventures-of-sherlock-holmes/",
+          "tags": [
+            "Mystery"
+          ],
+          "length": "Long",
+          "isNew": true,
+          "note": null
+        },
+        {
+          "key": "the-four-million",
+          "title": "The Four Million",
+          "author": "O. Henry",
+          "kind": "Short stories",
+          "year": 1906,
+          "blurb": "Short stories of New York with surprise endings, including The Gift of the Magi, the famous Christmas story about giving.",
+          "gutenbergUrl": "https://www.gutenberg.org/ebooks/2776",
+          "librivoxUrl": "https://librivox.org/the-four-million-by-o-henry",
+          "tags": [
+            "Funny"
+          ],
+          "length": "Medium",
+          "isNew": true,
+          "note": "Some stories touch poverty, alcohol, and a suicide theme; dated ethnic dialect. Pick stories together."
+        }
+      ]
+    }
+  ]
+}
